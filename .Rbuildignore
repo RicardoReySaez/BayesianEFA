@@ -3,7 +3,15 @@
 ^\.github$
 ^_pkgdown\.yml$
 ^README\.Rmd$
+^RELEASING\.md$
 ^LICENSE$
 ^\.gitignore$
 ^docs$
 ^pkgdown$
+^notes$
+^bench$
+^\.vscode$
+^\.Rhistory$
+^codecov\.yml$
+^vignettes/.*\.Rmd\.orig$
+^vignettes/precompile\.R$

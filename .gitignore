@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+src/*.o
+src/*.so
+src/*.dll
+src/*.gcno
+src/*.gcda
+*.gcov
+tests/testthat/_problems/
+.vscode/
+bench/.exe/

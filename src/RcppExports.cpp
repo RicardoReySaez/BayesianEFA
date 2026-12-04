@@ -2,7 +2,6 @@
 // Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 #include <RcppArmadillo.h>
-#include <RcppEigen.h>
 #include <Rcpp.h>
 
 using namespace Rcpp;
@@ -12,36 +11,122 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
-// compute_factor_scores_cpp
-arma::cube compute_factor_scores_cpp(const arma::cube& post_draws, const arma::mat& data, const arma::uvec& lambda_idx, const arma::uvec& sig_idx, const arma::uvec& nu_idx, int J, int M, int N, bool has_missing, const Rcpp::List& obs_patterns);
-RcppExport SEXP _BayesianEFA_compute_factor_scores_cpp(SEXP post_drawsSEXP, SEXP dataSEXP, SEXP lambda_idxSEXP, SEXP sig_idxSEXP, SEXP nu_idxSEXP, SEXP JSEXP, SEXP MSEXP, SEXP NSEXP, SEXP has_missingSEXP, SEXP obs_patternsSEXP) {
+// em_h1_moments_cpp
+Rcpp::List em_h1_moments_cpp(const arma::mat& Y, int max_iter, double tol);
+RcppExport SEXP _BayesianEFA_em_h1_moments_cpp(SEXP YSEXP, SEXP max_iterSEXP, SEXP tolSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const arma::cube& >::type post_draws(post_drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type Y(YSEXP);
+    Rcpp::traits::input_parameter< int >::type max_iter(max_iterSEXP);
+    Rcpp::traits::input_parameter< double >::type tol(tolSEXP);
+    rcpp_result_gen = Rcpp::wrap(em_h1_moments_cpp(Y, max_iter, tol));
+    return rcpp_result_gen;
+END_RCPP
+}
+// compute_factor_scores_cpp
+arma::mat compute_factor_scores_cpp(const arma::mat& lambda, const arma::mat& psi, const arma::mat& nu, const arma::mat& data, int J, int M, bool has_missing, const Rcpp::List& obs_patterns);
+RcppExport SEXP _BayesianEFA_compute_factor_scores_cpp(SEXP lambdaSEXP, SEXP psiSEXP, SEXP nuSEXP, SEXP dataSEXP, SEXP JSEXP, SEXP MSEXP, SEXP has_missingSEXP, SEXP obs_patternsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat& >::type lambda(lambdaSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type psi(psiSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type nu(nuSEXP);
     Rcpp::traits::input_parameter< const arma::mat& >::type data(dataSEXP);
-    Rcpp::traits::input_parameter< const arma::uvec& >::type lambda_idx(lambda_idxSEXP);
-    Rcpp::traits::input_parameter< const arma::uvec& >::type sig_idx(sig_idxSEXP);
-    Rcpp::traits::input_parameter< const arma::uvec& >::type nu_idx(nu_idxSEXP);
     Rcpp::traits::input_parameter< int >::type J(JSEXP);
     Rcpp::traits::input_parameter< int >::type M(MSEXP);
-    Rcpp::traits::input_parameter< int >::type N(NSEXP);
     Rcpp::traits::input_parameter< bool >::type has_missing(has_missingSEXP);
     Rcpp::traits::input_parameter< const Rcpp::List& >::type obs_patterns(obs_patternsSEXP);
-    rcpp_result_gen = Rcpp::wrap(compute_factor_scores_cpp(post_draws, data, lambda_idx, sig_idx, nu_idx, J, M, N, has_missing, obs_patterns));
+    rcpp_result_gen = Rcpp::wrap(compute_factor_scores_cpp(lambda, psi, nu, data, J, M, has_missing, obs_patterns));
+    return rcpp_result_gen;
+END_RCPP
+}
+// befa_density_cpp
+SEXP befa_density_cpp(const Rcpp::List& model, const Rcpp::List& data);
+RcppExport SEXP _BayesianEFA_befa_density_cpp(SEXP modelSEXP, SEXP dataSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type model(modelSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type data(dataSEXP);
+    rcpp_result_gen = Rcpp::wrap(befa_density_cpp(model, data));
+    return rcpp_result_gen;
+END_RCPP
+}
+// befa_log_density_cpp
+double befa_log_density_cpp(SEXP density, const arma::vec& u);
+RcppExport SEXP _BayesianEFA_befa_log_density_cpp(SEXP densitySEXP, SEXP uSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type density(densitySEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type u(uSEXP);
+    rcpp_result_gen = Rcpp::wrap(befa_log_density_cpp(density, u));
+    return rcpp_result_gen;
+END_RCPP
+}
+// bridge_map_cpp
+SEXP bridge_map_cpp(const Rcpp::List& map);
+RcppExport SEXP _BayesianEFA_bridge_map_cpp(SEXP mapSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type map(mapSEXP);
+    rcpp_result_gen = Rcpp::wrap(bridge_map_cpp(map));
+    return rcpp_result_gen;
+END_RCPP
+}
+// bridge_coords_to_T_cpp
+arma::mat bridge_coords_to_T_cpp(SEXP map, const arma::vec& phi);
+RcppExport SEXP _BayesianEFA_bridge_coords_to_T_cpp(SEXP mapSEXP, SEXP phiSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type map(mapSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type phi(phiSEXP);
+    rcpp_result_gen = Rcpp::wrap(bridge_coords_to_T_cpp(map, phi));
+    return rcpp_result_gen;
+END_RCPP
+}
+// bridge_log_posterior_cpp
+double bridge_log_posterior_cpp(SEXP density, SEXP map, const arma::vec& x);
+RcppExport SEXP _BayesianEFA_bridge_log_posterior_cpp(SEXP densitySEXP, SEXP mapSEXP, SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type density(densitySEXP);
+    Rcpp::traits::input_parameter< SEXP >::type map(mapSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(bridge_log_posterior_cpp(density, map, x));
+    return rcpp_result_gen;
+END_RCPP
+}
+// null_loglik_cpp
+arma::mat null_loglik_cpp(const arma::mat& Y, const arma::mat& nu_draws, const arma::mat& sigma_draws);
+RcppExport SEXP _BayesianEFA_null_loglik_cpp(SEXP YSEXP, SEXP nu_drawsSEXP, SEXP sigma_drawsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat& >::type Y(YSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type nu_draws(nu_drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type sigma_draws(sigma_drawsSEXP);
+    rcpp_result_gen = Rcpp::wrap(null_loglik_cpp(Y, nu_draws, sigma_draws));
     return rcpp_result_gen;
 END_RCPP
 }
 // compute_posterior_metrics_cpp
-Rcpp::List compute_posterior_metrics_cpp(const arma::cube& post_draws, const arma::mat& data, const arma::uvec& sig_idx, const arma::uvec& nu_idx, const arma::vec& M_sat, const arma::mat& S_sat, double ll_saturated, int model_type, bool has_missing, const arma::mat& Y_comp, const arma::mat& Y_miss, const arma::uvec& comp_idx_0, const arma::uvec& miss_idx_0, const Rcpp::List& obs_patterns_miss);
-RcppExport SEXP _BayesianEFA_compute_posterior_metrics_cpp(SEXP post_drawsSEXP, SEXP dataSEXP, SEXP sig_idxSEXP, SEXP nu_idxSEXP, SEXP M_satSEXP, SEXP S_satSEXP, SEXP ll_saturatedSEXP, SEXP model_typeSEXP, SEXP has_missingSEXP, SEXP Y_compSEXP, SEXP Y_missSEXP, SEXP comp_idx_0SEXP, SEXP miss_idx_0SEXP, SEXP obs_patterns_missSEXP) {
+Rcpp::List compute_posterior_metrics_cpp(const arma::mat& lambda, const arma::mat& psi, const arma::mat& nu, int M, int n_iter, const arma::mat& data, const arma::vec& M_sat, const arma::mat& S_sat, double ll_saturated, int model_type, bool has_missing, const arma::mat& Y_comp, const arma::mat& Y_miss, const arma::uvec& comp_idx_0, const arma::uvec& miss_idx_0, const Rcpp::List& obs_patterns_miss);
+RcppExport SEXP _BayesianEFA_compute_posterior_metrics_cpp(SEXP lambdaSEXP, SEXP psiSEXP, SEXP nuSEXP, SEXP MSEXP, SEXP n_iterSEXP, SEXP dataSEXP, SEXP M_satSEXP, SEXP S_satSEXP, SEXP ll_saturatedSEXP, SEXP model_typeSEXP, SEXP has_missingSEXP, SEXP Y_compSEXP, SEXP Y_missSEXP, SEXP comp_idx_0SEXP, SEXP miss_idx_0SEXP, SEXP obs_patterns_missSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const arma::cube& >::type post_draws(post_drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type lambda(lambdaSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type psi(psiSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type nu(nuSEXP);
+    Rcpp::traits::input_parameter< int >::type M(MSEXP);
+    Rcpp::traits::input_parameter< int >::type n_iter(n_iterSEXP);
     Rcpp::traits::input_parameter< const arma::mat& >::type data(dataSEXP);
-    Rcpp::traits::input_parameter< const arma::uvec& >::type sig_idx(sig_idxSEXP);
-    Rcpp::traits::input_parameter< const arma::uvec& >::type nu_idx(nu_idxSEXP);
     Rcpp::traits::input_parameter< const arma::vec& >::type M_sat(M_satSEXP);
     Rcpp::traits::input_parameter< const arma::mat& >::type S_sat(S_satSEXP);
     Rcpp::traits::input_parameter< double >::type ll_saturated(ll_saturatedSEXP);
@@ -52,7 +137,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< const arma::uvec& >::type comp_idx_0(comp_idx_0SEXP);
     Rcpp::traits::input_parameter< const arma::uvec& >::type miss_idx_0(miss_idx_0SEXP);
     Rcpp::traits::input_parameter< const Rcpp::List& >::type obs_patterns_miss(obs_patterns_missSEXP);
-    rcpp_result_gen = Rcpp::wrap(compute_posterior_metrics_cpp(post_draws, data, sig_idx, nu_idx, M_sat, S_sat, ll_saturated, model_type, has_missing, Y_comp, Y_miss, comp_idx_0, miss_idx_0, obs_patterns_miss));
+    rcpp_result_gen = Rcpp::wrap(compute_posterior_metrics_cpp(lambda, psi, nu, M, n_iter, data, M_sat, S_sat, ll_saturated, model_type, has_missing, Y_comp, Y_miss, comp_idx_0, miss_idx_0, obs_patterns_miss));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -72,16 +157,34 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-
-RcppExport SEXP _rcpp_module_boot_stan_fit4befa_efa_mod();
-RcppExport SEXP _rcpp_module_boot_stan_fit4befa_null_mod();
+// varimax_draws_cpp
+arma::mat varimax_draws_cpp(const arma::mat& draws, int J, int M, double eps, int max_iter);
+RcppExport SEXP _BayesianEFA_varimax_draws_cpp(SEXP drawsSEXP, SEXP JSEXP, SEXP MSEXP, SEXP epsSEXP, SEXP max_iterSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat& >::type draws(drawsSEXP);
+    Rcpp::traits::input_parameter< int >::type J(JSEXP);
+    Rcpp::traits::input_parameter< int >::type M(MSEXP);
+    Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
+    Rcpp::traits::input_parameter< int >::type max_iter(max_iterSEXP);
+    rcpp_result_gen = Rcpp::wrap(varimax_draws_cpp(draws, J, M, eps, max_iter));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_BayesianEFA_compute_factor_scores_cpp", (DL_FUNC) &_BayesianEFA_compute_factor_scores_cpp, 10},
-    {"_BayesianEFA_compute_posterior_metrics_cpp", (DL_FUNC) &_BayesianEFA_compute_posterior_metrics_cpp, 14},
+    {"_BayesianEFA_em_h1_moments_cpp", (DL_FUNC) &_BayesianEFA_em_h1_moments_cpp, 3},
+    {"_BayesianEFA_compute_factor_scores_cpp", (DL_FUNC) &_BayesianEFA_compute_factor_scores_cpp, 8},
+    {"_BayesianEFA_befa_density_cpp", (DL_FUNC) &_BayesianEFA_befa_density_cpp, 2},
+    {"_BayesianEFA_befa_log_density_cpp", (DL_FUNC) &_BayesianEFA_befa_log_density_cpp, 2},
+    {"_BayesianEFA_bridge_map_cpp", (DL_FUNC) &_BayesianEFA_bridge_map_cpp, 1},
+    {"_BayesianEFA_bridge_coords_to_T_cpp", (DL_FUNC) &_BayesianEFA_bridge_coords_to_T_cpp, 2},
+    {"_BayesianEFA_bridge_log_posterior_cpp", (DL_FUNC) &_BayesianEFA_bridge_log_posterior_cpp, 3},
+    {"_BayesianEFA_null_loglik_cpp", (DL_FUNC) &_BayesianEFA_null_loglik_cpp, 3},
+    {"_BayesianEFA_compute_posterior_metrics_cpp", (DL_FUNC) &_BayesianEFA_compute_posterior_metrics_cpp, 16},
     {"_BayesianEFA_rsp_exact_eff", (DL_FUNC) &_BayesianEFA_rsp_exact_eff, 6},
-    {"_rcpp_module_boot_stan_fit4befa_efa_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4befa_efa_mod, 0},
-    {"_rcpp_module_boot_stan_fit4befa_null_mod", (DL_FUNC) &_rcpp_module_boot_stan_fit4befa_null_mod, 0},
+    {"_BayesianEFA_varimax_draws_cpp", (DL_FUNC) &_BayesianEFA_varimax_draws_cpp, 5},
     {NULL, NULL, 0}
 };
 
