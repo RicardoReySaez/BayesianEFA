@@ -18,6 +18,7 @@ jobs:
     # Only restrict concurrency for non-PR jobs
     concurrency:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
+      cancel-in-progress: true
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     permissions:
@@ -34,8 +35,10 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          # Tutorials are precomputed and examples do not run Stan.
-          extra-packages: any::pkgdown, local::., cmdstanr=?ignore, stanr=?ignore, rstan=?ignore
+          # Tutorials are precomputed. Optional samplers and pkgdown's
+          # own suggested packages are not needed to build this site.
+          dependencies: '"hard"'
+          extra-packages: any::pkgdown, any::knitr, any::rmarkdown, any::bridgesampling, any::coda, local::.
           needs: website
 
       - name: Build site
