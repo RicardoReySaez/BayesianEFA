@@ -1,0 +1,155 @@
+---
+title: "Choosing the Number of Factors"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Choosing the Number of Factors}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+<!-- This vignette is precomputed: edit model_comparison.Rmd.orig and run
+     vignettes/precompile.R from the package root. -->
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", error = FALSE)
+options(width = 100)
+```
+
+How many factors do the data support? This example fits one-, two- and
+three-factor models to the nine items in `HS_data`, then compares their fit,
+predictive performance and model evidence.
+
+## Fit three candidate models
+
+Fitting needs one working Stan backend: stanli, cmdstanr, stanr
+or rstan. With `backend = "auto"`, the package uses the first available
+one in that order. You can choose one explicitly, for example
+`backend = "cmdstanr"`; see [Getting Started](getting_started.html#stan-backends)
+for setup. All four support the MCMC estimation used here. Evidence also
+needs the optional `bridgesampling` (version 1.2.1 or later) and `coda`
+packages:
+
+```{r install-evidence, eval=FALSE}
+install.packages(c("bridgesampling", "coda"))
+```
+
+Pass `1:3` to `n_factors` to fit all three candidates with the same data and
+settings. Evidence is not part of the automatic comparison by default:
+include `"evidence"` in `compare_criteria` to obtain it and the posterior
+model probabilities. We retain more MCMC draws than the default because
+estimating evidence can require more precision than estimating loadings.
+
+```{r fit-models}
+library(BayesianEFA)
+
+fits <- befa(
+  data = HS_data,
+  n_factors = 1:3,
+  backend = "auto",
+  method = "mcmc",
+  compare_criteria = c("fit", "loo", "ic", "evidence"),
+  iter_warmup = 1000,
+  iter_sampling = 5000,
+  seed = 17,
+  verbose = FALSE
+)
+```
+
+Typing `fits` gives a compact overview, with one row per model:
+
+```{r overview}
+fits
+```
+
+`P(M|y)` is the posterior probability of model `M` given the observed
+data `y`, among the compared models and under the specified priors.
+
+The object contains three ordinary `befa` objects: `fits$nf1`, `fits$nf2`
+and `fits$nf3`. To inspect the comparison alone, reuse the result already
+computed during fitting:
+
+```{r comparison}
+comparison <- befa_compare(fits)
+comparison
+```
+
+## Read the comparison
+
+The tables answer different questions:
+
+| Question | What to read |
+|:---------|:-------------|
+| Does the model reproduce the observed associations? | BRMSEA and SRMR: smaller is better. Inspect uncertainty with `befa_fit_measures(fits$nf3)`. |
+| How well does it predict a left-out person? | Larger ELPD is better. Read `elpd_diff` alongside `se_diff`; a small difference relative to its error gives little reason to prefer the more complex model. Check PSIS-LOO warnings. |
+| What do the information criteria suggest? | Smaller WAIC, DIC and BPIC are better. Their weights summarize relative support under each criterion. |
+| How much posterior probability does each candidate receive? | Read `Estimate` in the evidence table, alongside `log_ML` and `MC_SE`. |
+
+Here the three-factor model has the smallest BRMSEA and SRMR and the
+highest ELPD. Its predictive advantage over two factors is about 48 ELPD
+units (SE about 11), so the extra factor brings a clear improvement.
+
+Evidence averages the likelihood over a model's parameter prior. By
+default the three models have equal prior probability, so their posterior
+probabilities are their evidences normalized to sum to one:
+
+```{r evidence-table}
+comparison$evidence$table
+```
+
+Here `nf3` receives essentially all the posterior model probability
+among these three candidates, under these parameter and model priors.
+Its log evidence exceeds that of `nf2` by about 40 units. Probabilities
+printed as zero or one are rounded numerical results.
+It does not establish that the model fits well in absolute terms.
+Stacking, pseudo-BMA+ and information-criterion weights are not posterior
+model probabilities.
+
+`MC_SE` measures numerical uncertainty in `log_ML`; values above 0.3 are
+flagged as unreliable. The `CI_Low` and `CI_High` columns propagate this
+Monte Carlo error to the model probabilities. They describe the precision
+of the evidence calculation. If that precision is poor, increase
+`iter_sampling` and check stability before interpreting the probabilities.
+Also inspect convergence warnings, R-hat, ESS and divergences for every
+candidate.
+
+## Interpret a candidate's factors
+
+```{r loadings}
+summary(fits$nf3)$estimates[, c("Variable", "F1", "F2", "F3", "h2", "u2")]
+```
+
+Read the largest loadings to identify which items define each factor,
+and the communalities (`h2`) to see how much item variance the factors
+explain. Here F1 is mainly defined by the textual items x4-x6, F2 by the
+speed items x7-x9, and F3 by the visual items x1-x3, with some cross-loadings.
+For example, `h2 = 0.75` means that the factors explain 75% of that item's
+variance. Use `posterior_summaries(fits$nf3, pars = "Lambda_std")` to inspect
+uncertainty in the loadings.
+
+Already fitted the models without evidence? Add it without sampling again:
+
+```{r add-evidence, eval=FALSE}
+comparison <- befa_compare(fits, criteria = "evidence", seed = 17)
+```
+
+Parameter priors matter for Bayes factors. Our aim is to maximize
+interpretability: the one-factor prior is uniform on the loadings, while
+multifactor priors use a common LKJ-like marginal reference for item
+correlations. This avoids a shift toward weaker prior correlations simply
+from adding factors; see [The Unit-Vector Prior](unit_vector_prior.html).
+
+To change the prior probabilities of the models, supply `model_prior`
+to `befa_compare()` in the order of the models in `fits`.
+
+## The complete summary
+
+Finally, `summary(fits)` brings together the overview, all comparison
+tables and the loadings and explained variance of the highest-ELPD model.
+That model need not have the largest posterior model probability, and
+showing it does not select it: combine the comparison, diagnostics and
+substantive interpretation. Use `summary(fits, show = 2)` to inspect the
+two-factor solution, or `summary(fits, show = "all")` to see every candidate.
+
+```{r full-summary}
+summary(fits)
+```

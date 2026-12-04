@@ -10,4 +10,5 @@ src/*.gcda
 *.gcov
 tests/testthat/_problems/
 .vscode/
+/docs/
 bench/.exe/

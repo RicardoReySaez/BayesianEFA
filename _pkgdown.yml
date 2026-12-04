@@ -33,6 +33,10 @@ navbar:
     examples:
       text: Examples
       menu:
+        - text: "Choosing the Number of Factors"
+          href: articles/model_comparison.html
+        - text: "The Unit-Vector Prior"
+          href: articles/unit_vector_prior.html
         - text: "Fixing Rotational Indeterminacy"
           href: articles/alignment.html
         - text: "Migrating to 0.2.0"
@@ -49,8 +53,10 @@ articles:
     navbar: ~
     contents:
       - getting_started
+      - model_comparison
   - title: Advanced Topics
     contents:
+      - unit_vector_prior
       - alignment
   - title: Release guides
     contents:

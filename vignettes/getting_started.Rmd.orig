@@ -57,9 +57,12 @@ one of four interfaces to Stan, all optional:
   sessions start at once. `befa_compile_models()` compiles every program in
   advance, and `befa_clear_cache()` removes them.
 
-With `backend = "auto"` (the default), `befa()` uses the first one installed
-among stanli, cmdstanr, stanr and rstan; `backend = "cmdstanr"`, for instance,
-chooses one.
+With `backend = "auto"` (the default), `befa()` uses the first available
+backend that supports the estimation method, in the order stanli, cmdstanr,
+stanr and rstan; `backend = "cmdstanr"`, for instance, chooses one explicitly.
+All four support MCMC and ADVI; Pathfinder is available with stanli,
+cmdstanr and stanr. Choosing a backend explicitly keeps the interface fixed
+when other backends are installed later.
 
 ## Fitting a model
 
@@ -73,6 +76,7 @@ library(BayesianEFA)
 befa_fit <- befa(
   data = HS_data,        # one row per person, one column per item
   n_factors = 3,         # number of latent factors
+  backend = "auto",     # or choose an installed Stan backend explicitly
   factor_scores = TRUE,  # also draw the factor scores
   seed = 17              # for reproducible results
 )
@@ -152,8 +156,13 @@ about as well, and `summary(fits, show = 2)` or `summary(fits, show = "all")`
 shows others. Each fit is a usual `befa` object (`fits$nf2`). To also compare
 the model evidence, add
 `compare_criteria = c("fit", "loo", "ic", "evidence")` to the call.
+See [Choosing the Number of Factors](model_comparison.html) for a complete
+example with evidence and posterior model probabilities.
 
 ## Other models
+
+See [The Unit-Vector Prior](unit_vector_prior.html) for a short explanation
+of the default prior and its implications for observed correlations.
 
 - `model = "cov"` fits the covariance matrix and `model = "raw"` also the item
   means. Their draws are in the units of the items;
