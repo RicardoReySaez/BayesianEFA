@@ -14,6 +14,13 @@ vignette: >
 
 Bayesian EFA models suffer from rotational indeterminacy, causing MCMC chains to "jump" between equivalent modes. This leads to label and sign switching across iterations which, if left uncorrected, causes posterior means to cancel out and results to become uninterpretable. To resolve this, `BayesianEFA` provides the `rsp_align()` function. This implements the Efficient Rotation-Sign-Permutation (E-RSP) algorithm proposed by Rey-Sáez & Revuelta (2026), an exact alignment method that recovers the underlying factor structure in seconds, even for high-dimensional models.
 
+The fitting example works with **stanli**, **cmdstanr**, **stanr** or
+**rstan**. With `backend = "auto"`, `befa()` chooses the first available
+one in that order; set, for example, `backend = "cmdstanr"` to choose one
+explicitly. See [Getting Started](getting_started.html#stan-backends) for
+installation. Alignment happens after sampling and works the same way
+with every backend; `rsp_align()` itself does not need a Stan backend.
+
 Let's begin by generating a dataset from a simple, two-dimensional latent structure. This will serve as our ground truth.
 
 
@@ -51,6 +58,7 @@ We will fit the Bayesian EFA model using `befa()`. To illustrate the pathology o
 fit_unaligned <- befa(
   data = X,
   n_factors = 2,
+  backend = "auto",
   compute_fit_indices = FALSE,
   compute_reliability = FALSE,
   rotate = "none",
@@ -59,7 +67,7 @@ fit_unaligned <- befa(
   chains = 4
 )
 #> BayesianEFA: using the stanli backend.
-#> Warning: the posterior may be unreliable: R-hat reaches 1.011; the effective sample size falls to 360.
+#> Warning: the posterior may be unreliable: R-hat reaches 1.016; the effective sample size falls to 329.
 #>   To fix it, increase `iter_sampling`.
 
 # Save posterior draws
@@ -80,20 +88,20 @@ As we will see below, attempting to summarize the posterior distributions at thi
 ``` r
 posterior_summaries(fit_unaligned, pars = "Lambda_std")
 #> # A tibble: 12 × 10
-#>    variable            mean   median    sd   mad     q5   q95  rhat ess_bulk ess_tail
-#>    <chr>              <dbl>    <dbl> <dbl> <dbl>  <dbl> <dbl> <dbl>    <dbl>    <dbl>
-#>  1 Lambda_std[1,1] -0.0440  -0.0947  0.482 0.689 -0.679 0.667  1.01     380.    1377.
-#>  2 Lambda_std[2,1] -0.0536  -0.108   0.570 0.828 -0.803 0.788  1.01     360.    1038.
-#>  3 Lambda_std[3,1] -0.0483  -0.0996  0.519 0.754 -0.730 0.715  1.01     395.    1615.
-#>  4 Lambda_std[4,1]  0.00636  0.0219  0.481 0.695 -0.680 0.682  1.01     450.    1075.
-#>  5 Lambda_std[5,1]  0.00346  0.00671 0.480 0.691 -0.682 0.686  1.01     465.    1315.
-#>  6 Lambda_std[6,1]  0.00515  0.0165  0.484 0.697 -0.685 0.684  1.01     466.    1456.
-#>  7 Lambda_std[1,2]  0.00365  0.00893 0.474 0.689 -0.667 0.674  1.01     454.    1333.
-#>  8 Lambda_std[2,2] -0.00368  0.00750 0.559 0.806 -0.794 0.788  1.01     450.    1438.
-#>  9 Lambda_std[3,2] -0.00426 -0.00376 0.508 0.738 -0.727 0.713  1.01     461.    1380.
-#> 10 Lambda_std[4,2] -0.0447  -0.0941  0.490 0.705 -0.692 0.669  1.01     376.    1481.
-#> 11 Lambda_std[5,2] -0.0462  -0.0901  0.488 0.706 -0.689 0.672  1.01     395.    1400.
-#> 12 Lambda_std[6,2] -0.0460  -0.102   0.492 0.701 -0.694 0.677  1.01     367.    1582.
+#>    variable           mean  median    sd   mad     q5   q95  rhat ess_bulk ess_tail
+#>    <chr>             <dbl>   <dbl> <dbl> <dbl>  <dbl> <dbl> <dbl>    <dbl>    <dbl>
+#>  1 Lambda_std[1,1]  0.0607  0.129  0.476 0.650 -0.666 0.676  1.01     384.    1348.
+#>  2 Lambda_std[2,1]  0.0783  0.162  0.562 0.768 -0.782 0.797  1.01     401.    1504.
+#>  3 Lambda_std[3,1]  0.0721  0.146  0.512 0.700 -0.715 0.726  1.01     404.    1269.
+#>  4 Lambda_std[4,1]  0.0346  0.0669 0.483 0.693 -0.674 0.687  1.01     329.    1229.
+#>  5 Lambda_std[5,1]  0.0395  0.0774 0.483 0.687 -0.672 0.688  1.01     329.    1410.
+#>  6 Lambda_std[6,1]  0.0369  0.0715 0.486 0.694 -0.684 0.686  1.01     337.    1548.
+#>  7 Lambda_std[1,2] -0.0488 -0.0871 0.476 0.683 -0.679 0.661  1.01     348.    1377.
+#>  8 Lambda_std[2,2] -0.0467 -0.0851 0.561 0.804 -0.792 0.784  1.01     339.    1560.
+#>  9 Lambda_std[3,2] -0.0412 -0.0790 0.511 0.728 -0.726 0.714  1.02     335.    1294.
+#> 10 Lambda_std[4,2]  0.0696  0.144  0.483 0.654 -0.678 0.690  1.01     418.    1218.
+#> 11 Lambda_std[5,2]  0.0681  0.138  0.481 0.654 -0.674 0.694  1.01     402.    1056.
+#> 12 Lambda_std[6,2]  0.0701  0.145  0.486 0.657 -0.676 0.699  1.01     411.    1535.
 ```
 
 A visual inspection of the posterior draws for a specific parameter (e.g., `Lambda_std[1,1]`) makes the severity of this unidentified parameter space immediately apparent:
@@ -197,20 +205,20 @@ By aligning the posterior draws, rotational indeterminacy is fully resolved. The
 # Now, aligned posterior summaries are interpretable
 aligned_res$summary
 #> # A tibble: 12 × 10
-#>    variable            mean   median     sd    mad      q5     q95  rhat ess_bulk ess_tail
-#>    <chr>              <dbl>    <dbl>  <dbl>  <dbl>   <dbl>   <dbl> <dbl>    <dbl>    <dbl>
-#>  1 Lambda_std[1,1]  0.667    0.668   0.0412 0.0408  0.597   0.731  1.00     3240.    2721.
-#>  2 Lambda_std[2,1]  0.798    0.798   0.0396 0.0398  0.732   0.861  1.00     2589.    2223.
-#>  3 Lambda_std[3,1]  0.725    0.726   0.0400 0.0403  0.657   0.787  1.00     2502.    2196.
-#>  4 Lambda_std[4,1] -0.0499  -0.0506  0.0465 0.0464 -0.124   0.0258 1.000    4431.    3474.
-#>  5 Lambda_std[5,1] -0.00304 -0.00358 0.0464 0.0464 -0.0797  0.0739 1.00     4091.    3408.
-#>  6 Lambda_std[6,1] -0.0332  -0.0322  0.0464 0.0452 -0.111   0.0434 1.00     4621.    3176.
-#>  7 Lambda_std[1,2] -0.0966  -0.0966  0.0488 0.0486 -0.178  -0.0164 1.00     4322.    3564.
-#>  8 Lambda_std[2,2] -0.0136  -0.0128  0.0405 0.0399 -0.0804  0.0518 1.00     4399.    3472.
-#>  9 Lambda_std[3,2]  0.00849  0.00860 0.0447 0.0442 -0.0654  0.0819 1.00     4342.    3600.
-#> 10 Lambda_std[4,2]  0.683    0.684   0.0469 0.0462  0.602   0.757  1.00     2652.    2192.
-#> 11 Lambda_std[5,2]  0.683    0.684   0.0472 0.0457  0.603   0.760  1.00     2919.    2737.
-#> 12 Lambda_std[6,2]  0.687    0.688   0.0471 0.0472  0.608   0.763  1.00     2909.    2280.
+#>    variable            mean    median     sd    mad      q5     q95  rhat ess_bulk ess_tail
+#>    <chr>              <dbl>     <dbl>  <dbl>  <dbl>   <dbl>   <dbl> <dbl>    <dbl>    <dbl>
+#>  1 Lambda_std[1,1]  0.668    0.669    0.0409 0.0397  0.595   0.731  1.00     2895.    2271.
+#>  2 Lambda_std[2,1]  0.797    0.798    0.0395 0.0378  0.728   0.860  1.00     2911.    2334.
+#>  3 Lambda_std[3,1]  0.725    0.725    0.0387 0.0386  0.660   0.786  1.00     3102.    2516.
+#>  4 Lambda_std[4,1] -0.0488  -0.0489   0.0473 0.0474 -0.125   0.0291 1.00     4553.    3353.
+#>  5 Lambda_std[5,1] -0.00154 -0.000629 0.0480 0.0476 -0.0798  0.0750 1.00     3973.    3053.
+#>  6 Lambda_std[6,1] -0.0342  -0.0349   0.0464 0.0455 -0.108   0.0424 1.00     4232.    3638.
+#>  7 Lambda_std[1,2] -0.0971  -0.0971   0.0489 0.0485 -0.177  -0.0166 1.00     4216.    3392.
+#>  8 Lambda_std[2,2] -0.0119  -0.0119   0.0413 0.0405 -0.0784  0.0536 1.00     4012.    3208.
+#>  9 Lambda_std[3,2]  0.00925  0.00906  0.0456 0.0449 -0.0661  0.0817 1.00     4161.    3358.
+#> 10 Lambda_std[4,2]  0.682    0.683    0.0473 0.0465  0.602   0.759  1.000    3143.    2212.
+#> 11 Lambda_std[5,2]  0.683    0.684    0.0466 0.0473  0.604   0.757  1.00     2627.    2267.
+#> 12 Lambda_std[6,2]  0.688    0.689    0.0481 0.0469  0.607   0.764  1.00     3045.    2575.
 ```
 
 Re-visualizing the posterior distribution for `Lambda_std[1,1]` after alignment provides clear visual proof that the parameter is now identified. The formerly erratic, multimodal draws have successfully resolved into a clean, unimodal distribution, confirming that rotational indeterminacy has been completely eliminated.

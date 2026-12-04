@@ -21,7 +21,8 @@ if (status != 0) stop("The package could not be installed.")
 
 callr::r(function(root) {
   setwd(file.path(root, "vignettes"))
-  for (name in c("getting_started", "alignment")) {
+  for (name in c("getting_started", "alignment", "model_comparison",
+                 "unit_vector_prior")) {
     knitr::knit(paste0(name, ".Rmd.orig"), paste0(name, ".Rmd"), quiet = TRUE)
   }
   setwd(root)

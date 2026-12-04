@@ -24,6 +24,13 @@ options(width = 100)
 
 Bayesian EFA models suffer from rotational indeterminacy, causing MCMC chains to "jump" between equivalent modes. This leads to label and sign switching across iterations which, if left uncorrected, causes posterior means to cancel out and results to become uninterpretable. To resolve this, `BayesianEFA` provides the `rsp_align()` function. This implements the Efficient Rotation-Sign-Permutation (E-RSP) algorithm proposed by Rey-Sáez & Revuelta (2026), an exact alignment method that recovers the underlying factor structure in seconds, even for high-dimensional models.
 
+The fitting example works with **stanli**, **cmdstanr**, **stanr** or
+**rstan**. With `backend = "auto"`, `befa()` chooses the first available
+one in that order; set, for example, `backend = "cmdstanr"` to choose one
+explicitly. See [Getting Started](getting_started.html#stan-backends) for
+installation. Alignment happens after sampling and works the same way
+with every backend; `rsp_align()` itself does not need a Stan backend.
+
 Let's begin by generating a dataset from a simple, two-dimensional latent structure. This will serve as our ground truth.
 
 ```{r}
@@ -59,6 +66,7 @@ We will fit the Bayesian EFA model using `befa()`. To illustrate the pathology o
 fit_unaligned <- befa(
   data = X,
   n_factors = 2,
+  backend = "auto",
   compute_fit_indices = FALSE,
   compute_reliability = FALSE,
   rotate = "none",
