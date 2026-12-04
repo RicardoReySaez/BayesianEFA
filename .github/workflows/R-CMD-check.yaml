@@ -20,7 +20,9 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - {os: macos-latest,   r: 'release'}
+          # macos-latest uses ARM, whose hosted runners can queue for a
+          # long time. Keep macOS 26 coverage on the standard Intel pool.
+          - {os: macos-26-intel, r: 'release'}
           - {os: windows-latest, r: 'release'}
           # Keep the Linux image stable when ubuntu-latest changes release.
           - {os: ubuntu-24.04,   r: 'devel', http-user-agent: 'release'}

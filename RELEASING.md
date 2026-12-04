@@ -47,6 +47,9 @@ Stan interfaces from the general checks and website builds. Those jobs
 do not run compiled-backend integration tests; run the opt-in suite
 locally before release. Missing optional interfaces are allowed by
 `_R_CHECK_FORCE_SUGGESTS_=false` in the check matrix.
+The macOS check uses the standard `macos-26-intel` runner to avoid relying
+on the ARM pool selected by `macos-latest`, which encountered provisioning
+queues during this release. Earlier candidate checks also passed on ARM.
 
 These are historical results for that commit, not validation of the final
 release commit. Check the exact release candidate again before merging.
