@@ -15,6 +15,7 @@ Let’s begin by generating a dataset from a simple, two-dimensional
 latent structure. This will serve as our ground truth.
 
 ``` r
+
 # Load BayesianEFA
 library(BayesianEFA)
 
@@ -43,9 +44,11 @@ colnames(X) <- paste0("Item_", 1:6)
 We will fit the Bayesian EFA model using
 [`befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/befa.md).
 To illustrate the pathology of rotational indeterminacy, we explicitly
-disable the internal alignment process by setting `rotate = "none"`.
+disable the internal alignment process by setting `rotate = "none"`;
+`refresh = 0` hides the progress bar.
 
 ``` r
+
 # Fit the model without automatic post-processing
 fit_unaligned <- befa(
   data = X,
@@ -53,29 +56,18 @@ fit_unaligned <- befa(
   compute_fit_indices = FALSE,
   compute_reliability = FALSE,
   rotate = "none",
-  backend = "rstan",
   seed = 17,
   refresh = 0,
-  show_message = FALSE,
-  show_exceptions = FALSE,
-  chains = 4,
-  parallel_chains = 1
+  chains = 4
 )
-#> 
-#> Bayesian Exploratory Factor Analysis (BEFA)
-#> ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗
-#>    Model : 2 Factors | COR | UNIT_VECTOR Prior
-#>    Data  : N = 300 observations | J = 6 items
-#>    Engine: RStan
-#> ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗
-#>    Sampling posterior draws...
-#> Skipping alignment (rotate = 'none')...
-#> Bayesian Estimation Process Ended!
+#> BayesianEFA: using the stanli backend.
+#> Warning: the posterior may be unreliable: R-hat reaches 1.011; the effective sample size falls to 360.
+#>   To fix it, increase `iter_sampling`.
 
 # Save posterior draws
 draws_unaligned <- extract_posterior_draws(
   fit_unaligned,
-  pars = "Lambda",
+  pars = "Lambda_std",
   format = "matrix"
 )
 ```
@@ -96,39 +88,43 @@ parameter space, generating several obvious anomalies in the summaries:
   low effective sample sizes, as indicated by the output warning.
 
 ``` r
-posterior_summaries(fit_unaligned, pars = "Lambda")
+
+posterior_summaries(fit_unaligned, pars = "Lambda_std")
 #> # A tibble: 12 × 10
-#>    variable       mean   median    sd   mad     q5   q95  rhat ess_bulk ess_tail
-#>    <chr>         <dbl>    <dbl> <dbl> <dbl>  <dbl> <dbl> <dbl>    <dbl>    <dbl>
-#>  1 Lambda[1,…  5.97e-3  0.0219  0.480 0.710 -0.666 0.674  1.00     483.    1583.
-#>  2 Lambda[2,…  2.98e-4  0.0140  0.570 0.846 -0.790 0.792  1.00     491.    1400.
-#>  3 Lambda[3,… -8.31e-4  0.0114  0.515 0.767 -0.717 0.720  1.00     478.    1441.
-#>  4 Lambda[4,… -5.40e-2 -0.126   0.483 0.667 -0.689 0.679  1.01     487.    1169.
-#>  5 Lambda[5,… -5.41e-2 -0.121   0.479 0.659 -0.689 0.676  1.01     515.    1781.
-#>  6 Lambda[6,… -5.43e-2 -0.126   0.483 0.661 -0.692 0.678  1.01     507.    1696.
-#>  7 Lambda[1,…  3.64e-3  0.00348 0.476 0.695 -0.665 0.676  1.01     508.    1603.
-#>  8 Lambda[2,…  1.47e-3  0.0151  0.563 0.823 -0.789 0.788  1.01     489.    1415.
-#>  9 Lambda[3,…  7.78e-4  0.0173  0.512 0.749 -0.721 0.719  1.01     491.    1588.
-#> 10 Lambda[4,… -4.39e-3 -0.0155  0.488 0.723 -0.684 0.682  1.00     494.    1470.
-#> 11 Lambda[5,… -3.58e-3 -0.0151  0.485 0.712 -0.680 0.679  1.00     500.    1470.
-#> 12 Lambda[6,… -2.59e-3 -0.0163  0.489 0.717 -0.687 0.687  1.00     489.    1273.
+#>    variable            mean   median    sd   mad     q5   q95  rhat ess_bulk ess_tail
+#>    <chr>              <dbl>    <dbl> <dbl> <dbl>  <dbl> <dbl> <dbl>    <dbl>    <dbl>
+#>  1 Lambda_std[1,1] -0.0440  -0.0947  0.482 0.689 -0.679 0.667  1.01     380.    1377.
+#>  2 Lambda_std[2,1] -0.0536  -0.108   0.570 0.828 -0.803 0.788  1.01     360.    1038.
+#>  3 Lambda_std[3,1] -0.0483  -0.0996  0.519 0.754 -0.730 0.715  1.01     395.    1615.
+#>  4 Lambda_std[4,1]  0.00636  0.0219  0.481 0.695 -0.680 0.682  1.01     450.    1075.
+#>  5 Lambda_std[5,1]  0.00346  0.00671 0.480 0.691 -0.682 0.686  1.01     465.    1315.
+#>  6 Lambda_std[6,1]  0.00515  0.0165  0.484 0.697 -0.685 0.684  1.01     466.    1456.
+#>  7 Lambda_std[1,2]  0.00365  0.00893 0.474 0.689 -0.667 0.674  1.01     454.    1333.
+#>  8 Lambda_std[2,2] -0.00368  0.00750 0.559 0.806 -0.794 0.788  1.01     450.    1438.
+#>  9 Lambda_std[3,2] -0.00426 -0.00376 0.508 0.738 -0.727 0.713  1.01     461.    1380.
+#> 10 Lambda_std[4,2] -0.0447  -0.0941  0.490 0.705 -0.692 0.669  1.01     376.    1481.
+#> 11 Lambda_std[5,2] -0.0462  -0.0901  0.488 0.706 -0.689 0.672  1.01     395.    1400.
+#> 12 Lambda_std[6,2] -0.0460  -0.102   0.492 0.701 -0.694 0.677  1.01     367.    1582.
 ```
 
 A visual inspection of the posterior draws for a specific parameter
-(e.g., `Lambda[1,2]`) makes the severity of this unidentified parameter
-space immediately apparent:
+(e.g., `Lambda_std[1,1]`) makes the severity of this unidentified
+parameter space immediately apparent:
 
 ``` r
-hist(draws_unaligned[, "Lambda[1,2]"],
+
+hist(draws_unaligned[, "Lambda_std[1,1]"],
   breaks = 50,
   col = "#2780e3",
   border = "white",
-  main = "Raw Posterior Distribution (Lambda[1,2])",
+  main = "Raw Posterior Distribution (Lambda_std[1,1])",
   xlab = "Sampled Value"
 )
 ```
 
-![](alignment_files/figure-html/unnamed-chunk-6-1.png)
+![plot of chunk hist-unaligned](figures/alignment-hist-unaligned-1.png)
+
+plot of chunk hist-unaligned
 
 Instead of a clean, unimodal distribution centered around the true value
 of \\0.7\\ (their true simulated value), we have a bimodal shape caused
@@ -192,20 +188,21 @@ We can easily visualize this difference by looking at the column names
 of our extracted draws. For an \\6 \times 2\\ loading matrix:
 
 ``` r
+
 # 1. Draws in column-major order (Stan's default)
 # Notice how it fills Factor 1 completely before moving to Factor 2
 colnames(draws_unaligned)
-#>  [1] "Lambda[1,1]" "Lambda[2,1]" "Lambda[3,1]" "Lambda[4,1]" "Lambda[5,1]"
-#>  [6] "Lambda[6,1]" "Lambda[1,2]" "Lambda[2,2]" "Lambda[3,2]" "Lambda[4,2]"
-#> [11] "Lambda[5,2]" "Lambda[6,2]"
+#>  [1] "Lambda_std[1,1]" "Lambda_std[2,1]" "Lambda_std[3,1]" "Lambda_std[4,1]" "Lambda_std[5,1]"
+#>  [6] "Lambda_std[6,1]" "Lambda_std[1,2]" "Lambda_std[2,2]" "Lambda_std[3,2]" "Lambda_std[4,2]"
+#> [11] "Lambda_std[5,2]" "Lambda_std[6,2]"
 
 # 2. Draws in row-major order
 # We can simulate this order by transposing the index matrix
 rw_ord <- rep(1:6, each = 2) + rep(c(0, 6), times = 2)
 colnames(draws_unaligned)[rw_ord]
-#>  [1] "Lambda[1,1]" "Lambda[1,2]" "Lambda[2,1]" "Lambda[2,2]" "Lambda[3,1]"
-#>  [6] "Lambda[3,2]" "Lambda[4,1]" "Lambda[4,2]" "Lambda[5,1]" "Lambda[5,2]"
-#> [11] "Lambda[6,1]" "Lambda[6,2]"
+#>  [1] "Lambda_std[1,1]" "Lambda_std[1,2]" "Lambda_std[2,1]" "Lambda_std[2,2]" "Lambda_std[3,1]"
+#>  [6] "Lambda_std[3,2]" "Lambda_std[4,1]" "Lambda_std[4,2]" "Lambda_std[5,1]" "Lambda_std[5,2]"
+#> [11] "Lambda_std[6,1]" "Lambda_std[6,2]"
 ```
 
 ### Resolving the Latent Structure
@@ -215,13 +212,15 @@ algorithm. In this example (6 items, 2 factors, 4 chains), we use the
 `column_major` format to match our extraction tool:
 
 ``` r
+
 # Apply the Efficient RSP algorithm
 aligned_res <- rsp_align(
   lambda_draws = draws_unaligned,
   n_items = 6,
   n_factors = 2,
   n_chains = 4,
-  format = "column_major"
+  format = "column_major",
+  add_names = FALSE  # keep the column names of the input
 )
 ```
 
@@ -230,69 +229,79 @@ resolved. The previously observed anomalies disappear, and the true
 factor structure emerges with high precision and clarity:
 
 - **Clear Factor Structure:** The previous non-significant loadings have
-  been replaced by a perfect simple structure. Items 1-3 now load onto
-  Factor 2, with \\\lambda \approx .68\\ across all items, while Items
-  4-6 load onto Factor 1, with loadings ranging from \\0.66\\ to
-  \\0.80\\.
+  been replaced by a simple structure. Items 1-3 now load onto Factor 1,
+  with loadings from \\0.67\\ to \\0.80\\, while Items 4-6 load onto
+  Factor 2, with \\\lambda \approx 0.68\\ for all of them.
 - **High precision:** Posterior standard deviations have decreased
-  significantly, from \\\approx 0.50\\ down to \\0.04\\, resulting in
-  narrow, informative credible intervals that clearly exclude zero for
-  all main loadings.
-- **Perfect convergence and mixing:** With the model now identified,
-  MCMC diagnostics are perfect. All \\\hat{R}\\ values have stabilized
-  at \\1.00\\, and effective sample sizes (ESS) have increased
-  significantly (well over 2000), confirming efficient mixing and stable
+  significantly, from \\\approx 0.50\\ down to \\0.04\\-\\0.05\\,
+  resulting in narrow, informative credible intervals that clearly
+  exclude zero for all main loadings.
+- **Convergence and mixing:** With the model now identified, all
+  \\\hat{R}\\ values are at or below \\1.01\\, and the bulk effective
+  sample sizes (ESS) exceed 2500, confirming efficient mixing and stable
   chains.
 
 ``` r
+
 # Now, aligned posterior summaries are interpretable
 aligned_res$summary
 #> # A tibble: 12 × 10
-#>    variable        mean   median     sd    mad      q5     q95  rhat ess_bulk
-#>    <chr>          <dbl>    <dbl>  <dbl>  <dbl>   <dbl>   <dbl> <dbl>    <dbl>
-#>  1 Lambda[1,1] -0.0972  -0.0964  0.0516 0.0515 -0.181  -0.0151 1.000    3911.
-#>  2 Lambda[2,1] -0.0145  -0.0144  0.0433 0.0397 -0.0810  0.0543 1.00     3994.
-#>  3 Lambda[3,1]  0.00822  0.00986 0.0472 0.0448 -0.0685  0.0832 1.00     4130.
-#>  4 Lambda[4,1]  0.683    0.684   0.0472 0.0461  0.603   0.760  1.00     2589.
-#>  5 Lambda[5,1]  0.680    0.683   0.0488 0.0490  0.597   0.756  1.00     2708.
-#>  6 Lambda[6,1]  0.685    0.687   0.0461 0.0455  0.608   0.760  1.00     3033.
-#>  7 Lambda[1,2]  0.666    0.668   0.0427 0.0418  0.592   0.733  1.00     2962.
-#>  8 Lambda[2,2]  0.798    0.800   0.0405 0.0390  0.730   0.862  1.00     2756.
-#>  9 Lambda[3,2]  0.723    0.725   0.0398 0.0392  0.657   0.787  1.00     2843.
-#> 10 Lambda[4,2] -0.0491  -0.0493  0.0487 0.0483 -0.127   0.0273 1.00     3937.
-#> 11 Lambda[5,2] -0.00346 -0.00336 0.0495 0.0484 -0.0836  0.0772 1.00     3990.
-#> 12 Lambda[6,2] -0.0337  -0.0337  0.0482 0.0482 -0.113   0.0428 1.00     3842.
-#> # ℹ 1 more variable: ess_tail <dbl>
+#>    variable            mean   median     sd    mad      q5     q95  rhat ess_bulk ess_tail
+#>    <chr>              <dbl>    <dbl>  <dbl>  <dbl>   <dbl>   <dbl> <dbl>    <dbl>    <dbl>
+#>  1 Lambda_std[1,1]  0.667    0.668   0.0412 0.0408  0.597   0.731  1.00     3240.    2721.
+#>  2 Lambda_std[2,1]  0.798    0.798   0.0396 0.0398  0.732   0.861  1.00     2589.    2223.
+#>  3 Lambda_std[3,1]  0.725    0.726   0.0400 0.0403  0.657   0.787  1.00     2502.    2196.
+#>  4 Lambda_std[4,1] -0.0499  -0.0506  0.0465 0.0464 -0.124   0.0258 1.000    4431.    3474.
+#>  5 Lambda_std[5,1] -0.00304 -0.00358 0.0464 0.0464 -0.0797  0.0739 1.00     4091.    3408.
+#>  6 Lambda_std[6,1] -0.0332  -0.0322  0.0464 0.0452 -0.111   0.0434 1.00     4621.    3176.
+#>  7 Lambda_std[1,2] -0.0966  -0.0966  0.0488 0.0486 -0.178  -0.0164 1.00     4322.    3564.
+#>  8 Lambda_std[2,2] -0.0136  -0.0128  0.0405 0.0399 -0.0804  0.0518 1.00     4399.    3472.
+#>  9 Lambda_std[3,2]  0.00849  0.00860 0.0447 0.0442 -0.0654  0.0819 1.00     4342.    3600.
+#> 10 Lambda_std[4,2]  0.683    0.684   0.0469 0.0462  0.602   0.757  1.00     2652.    2192.
+#> 11 Lambda_std[5,2]  0.683    0.684   0.0472 0.0457  0.603   0.760  1.00     2919.    2737.
+#> 12 Lambda_std[6,2]  0.687    0.688   0.0471 0.0472  0.608   0.763  1.00     2909.    2280.
 ```
 
-Re-visualizing the posterior distribution for `Lambda[1,2]` after
+Re-visualizing the posterior distribution for `Lambda_std[1,1]` after
 alignment provides clear visual proof that the parameter is now
 identified. The formerly erratic, multimodal draws have successfully
 resolved into a clean, unimodal distribution, confirming that rotational
 indeterminacy has been completely eliminated.
 
 ``` r
+
 # Retrieve the clean, aligned posterior matrix
 draws_aligned <- aligned_res$Lambda_hat_mcmc
 
 # The output maintains the exact dimensions and format of the input
-hist(draws_aligned[, "Lambda[1,2]"],
+hist(draws_aligned[, "Lambda_std[1,1]"],
   breaks = 50,
   col = "#2780e3",
   border = "white",
-  main = "Aligned Posterior Distribution (Lambda[1,2])",
+  main = "Aligned Posterior Distribution (Lambda_std[1,1])",
   xlab = "Sampled Value"
 )
 ```
 
-![](alignment_files/figure-html/unnamed-chunk-10-1.png)
+![plot of chunk hist-aligned](figures/alignment-hist-aligned-1.png)
+
+plot of chunk hist-aligned
+
+In practice, there is no need to call
+[`rsp_align()`](https://ricardoreysaez.github.io/BayesianEFA/reference/rsp_align.md)
+yourself:
+[`befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/befa.md)
+rotates every draw with Varimax and aligns them with E-RSP by default
+(`rotate = "varimax"`), and returns the aligned draws. Calling it
+directly is useful for draws from other software, such as a factor model
+written by hand in Stan.
 
 ## References
 
 - Papastamoulis, P., & Ntzoufras, I. (2022). On the identifiability of
   Bayesian factor analytic models. *Statistics and Computing,
   32*(2), 23. <https://doi.org/10.1007/s11222-022-10084-4>
-- Rey-Sáez, R. & Revuelta, J. (2026). *An Efficient
-  Rotation-Sign-Permutation Algorithm to Solve Rotational Indeterminacy
-  in Bayesian Exploratory Factor Analysis*. PsyArXiv.
-  <https://doi.org/10.31234/osf.io/6drsw_v1>
+- Rey-Sáez, R., & Revuelta, J. (2026). An efficient
+  rotation-sign-permutation algorithm to solve rotational indeterminacy
+  in Bayesian exploratory factor analysis. *Bayesian Analysis*. Advance
+  publication. <https://doi.org/10.1214/26-BA1611>

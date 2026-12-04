@@ -1,7 +1,7 @@
 # Print Bayesian Fit Measures
 
-Displays a formatted table of Bayesian fit indices from a
-`befa_fitmeasures` object.
+Displays the fit indices and the information criteria of a
+`befa_fitmeasures` object as two tables.
 
 ## Usage
 
@@ -19,8 +19,12 @@ print(x, digits = 3, ...)
 
 - digits:
 
-  Integer. Number of decimal places to display.
+  Number of decimal places.
 
 - ...:
 
   Ignored.
+
+## Value
+
+`x`, invisibly.

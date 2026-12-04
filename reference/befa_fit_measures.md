@@ -1,18 +1,14 @@
 # Bayesian Fit Indices for Exploratory Factor Analysis
 
-Computes Bayesian analogs of common Structural Equation Modeling (SEM)
-fit indices. This implementation follows the **DevM framework** proposed
-by Garnier-Villarreal and Jorgensen (2020), which translates traditional
-maximum-likelihood fit indices into the Bayesian framework. By
-evaluating these indices across the MCMC draws, the function yields full
-posterior distributions, allowing for the quantification of sampling
-uncertainty (e.g., 95% credible intervals) rather than relying on a
-single point estimate.
+Computes the Bayesian analogues of the usual structural equation
+modeling fit indices proposed by Garnier-Villarreal and Jorgensen
+(2020), at every posterior draw, together with information criteria of
+out-of-sample predictive accuracy (PSIS-LOO, WAIC, DIC, DIC_i and BPIC).
 
 ## Usage
 
 ``` r
-befa_fit_measures(object, ...)
+befa_fit_measures(object, loo_args = NULL)
 ```
 
 ## Arguments
@@ -20,233 +16,125 @@ befa_fit_measures(object, ...)
 - object:
 
   A `befa` object returned by
-  [`befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/befa.md).
+  [`befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/befa.md),
+  fitted to raw `data`.
 
-- ...:
+- loo_args:
 
-  Additional arguments passed to Stan when automatically fitting the
-  null model (e.g., `iter`, `chains`, `warmup`, `loo_args`).
+  List with `r_eff` (logical; relative efficiencies of the MCMC draws)
+  and `cores`, passed to
+  [`loo::loo()`](https://mc-stan.org/loo/reference/loo.html). Defaults
+  to the `loo_args` of the fit.
 
 ## Value
 
-A list of class `befa_fitmeasures` containing:
+A list of class `befa_fitmeasures` with:
 
-- `fit_draws`: A `draws_array` (iterations \\\times\\ chains
-  \\\times\\ P) containing the posterior draws of all fit indices
-  (`Chi2`, `Chi2_Null`, `BRMSEA`, `BGamma`, `Adj_BGamma`, `BMc`, `SRMR`,
-  `BCFI`, `BTLI`).
+- `$fit_draws`: A `draws_array` of `Chi2`, `Chi2_Null`, `BRMSEA`,
+  `BGamma`, `Adj_BGamma`, `BMc`, `SRMR`, `BCFI` and `BTLI`.
 
-- `summary`: A `draws_summary` data frame computed via
-  [`posterior::summarise_draws()`](https://mc-stan.org/posterior/reference/draws_summary.html).
+- `$summary`: Their posterior summaries.
 
-- `posterior_fit`: A data frame containing the full MCMC posterior draws
-  for all \\\chi^2\\-based indices, enabling custom plotting and density
-  estimation.
+- `$posterior_fit`: The same draws as a data frame.
 
-- `loo_object`: The full `loo` object returned by
-  [`loo::loo()`](https://mc-stan.org/loo/reference/loo.html).
+- `$information`: A matrix with the estimate and standard error of ELPD,
+  LOOIC, p_loo, WAIC, p_WAIC, DIC, p_D, DIC_i, p_V and BPIC.
 
-- `details`: A list with internal model constants (\\p^\*\\, \\pD\\,
-  \\N\\, and `chi2_ppp`).
+- `$loo_object`: The `loo` object of the model.
+
+- `$details`: `p_star`, `pD`, `N` and `chi2_ppp`.
 
 ## Details
 
-**The DevM Framework (Deviance at the Posterior Mean)**
+***The DevM framework***
 
-In frequentist SEM, fit indices are derived from the exact fit test
-statistic (\\\chi^2\\) and the model degrees of freedom (\\df\\). In the
-Bayesian DevM framework (Garnier-Villarreal & Jorgensen, 2020), these
-quantities are replaced by their Bayesian analogs:
+The deviance of the model at each draw, relative to the saturated model,
+plays the role of the \\\chi^2\\ statistic, \\D_i\\. The effective
+number of parameters \\pD\\ is the \\p\_{loo}\\ of PSIS-LOO (Vehtari et
+al., 2017), the number of sample moments is \\p^\*\\ (\\J(J+3)/2\\ with
+means, \\J(J+1)/2\\ for a covariance matrix and \\J(J-1)/2\\ for a
+correlation matrix), the Bayesian degrees of freedom are \\df_B = p^\* -
+pD\\, and the noncentrality is \\\lambda_i = \max(0, D_i - p^\*)\\.
 
-- **Observed Deviance (\\D_i^{obs}\\)**: The model deviance evaluated at
-  each posterior draw \\i\\, serving as the Bayesian analog of
-  \\\chi^2\\.
+***Indices***
 
-- **Effective Number of Parameters (\\pD\\)**: A penalty for model
-  complexity. Following the authors' recommendations, this function
-  estimates \\pD\\ using the Leave-One-Out Information Criterion
-  (\\p\_{loo}\\) via Pareto Smoothed Importance Sampling Leave-One-Out
-  (PSIS-LOO, Vehtari et al., 2017).
+- BRMSEA \\= \sqrt{\lambda_i / (df_B N)}\\; BGamma \\= J / (J + 2
+  \lambda_i / N)\\ and its adjusted version \\1 - (p^\* / df_B)(1 -
+  \hat\Gamma)\\; BMc \\= \exp(-\lambda_i / (2N))\\; and the SRMR of each
+  draw.
 
-- **Saturated Moments (\\p^\*\\)**: The number of nonredundant sample
-  moments (e.g., \\J \cdot (J + 3) / 2\\ for raw data, or \\J \cdot
-  (J + 1) / 2\\ for covariance matrices).
+- Chi2_ppp: the posterior predictive p-value, the share of draws whose
+  replicated data deviate more than the observed data (ideally above
+  .05).
 
-- **Bayesian Degrees of Freedom (\\df_B\\)**: Defined as \\df_B = p^\* -
-  pD\\.
+- BCFI and BTLI compare the model with the null (independence) model,
+  which is fitted with the same backend and method (in the covariance
+  and raw models; the null correlation model has no free parameters).
+  Both are bounded to \[0, 1\].
 
-- **Bayesian Noncentrality Parameter (\\\lambda_i\\)**: Defined at each
-  iteration as \\\lambda_i = D_i^{obs} - p^\*\\.
+***Information criteria***
 
-**Absolute Fit Indices**
+They use the marginal log-likelihood of each person (the factor scores
+integrated out), with deviance \\D = -2 \log p(y \mid \theta)\\.
 
-Absolute indices evaluate how well the hypothesized model reproduces the
-observed data. The function computes the following indices at each draw
-\\i\\:
+- ELPD, LOOIC and p_loo from PSIS-LOO (Vehtari et al., 2017), and WAIC
+  with \\p\_{WAIC}\\, the sum of the posterior variances of the
+  pointwise log-likelihood (Watanabe, 2010).
 
-- **BRMSEA** (Bayesian Root Mean Square Error of Approximation):
-  \$\$\text{BRMSEA}\_i = \sqrt{\max \[0, (D_i^{obs} - p^\*) / (df_B
-  \cdot N)\]}\$\$
+- DIC \\= \bar D + p_D\\, with \\p_D = \bar D - D(\bar\theta)\\
+  (Spiegelhalter et al., 2002); \\\bar\theta\\ holds the posterior means
+  of the aligned parameters. A negative \\p_D\\ means those means
+  describe the posterior poorly (for instance, with `rotate = "none"`).
 
-- **BGamma** (\\\hat{\Gamma}\\) and **Adjusted BGamma**
-  (\\\hat{\Gamma}\_{adj}\\): Bayesian analogs of the GFI.
-  \$\$\hat{\Gamma}\_i = J / \[J + (2 / N) \cdot (D_i^{obs} - p^\*)\]\$\$
-  \$\$\hat{\Gamma}\_{adj,i} = 1 - (p^\* / df_B) \cdot (1 -
-  \hat{\Gamma}\_i)\$\$
+- DIC_i \\= \bar D + p_V\\, with \\p_V = \mathrm{Var}(D) / 2\\, the
+  parameterization-invariant DIC of Xiao and Rabe-Hesketh (2026), which
+  needs no point estimate.
 
-- **BMc** (Bayesian McDonald's Centrality Index): \$\$\text{BMc}\_i =
-  \exp \[-(1 / (2 \cdot N)) \cdot (D_i^{obs} - p^\*)\]\$\$
+- BPIC \\= \bar D + 2 p_D\\ (Ando, 2007).
 
-- **Chi2_ppp** (Posterior Predictive P-value): The proportion of MCMC
-  iterations where the deviance of replicated data exceeds the observed
-  deviance \\P(D^{rep} \geq D^{obs})\\. Values closer to 0.50 indicate
-  excellent fit, while values \\\< .05\\ suggest poor fit.
+None of them is a function of a single draw, so they have no posterior
+distribution. Their standard errors are computed across persons: from
+the pointwise contributions, or by the jackknife over persons for DIC_i
+and \\p_V\\, whose variance term does not split into persons. With ADVI
+and Pathfinder, PSIS-LOO treats the draws as independent, and the
+approximation can bias every criterion.
 
-- **SRMR**: The Standardized Root Mean Square Residual, computed
-  explicitly at each MCMC draw.
-
-**Incremental Fit Indices**
-
-Incremental indices compare the hypothesized model (\\M_H\\) against a
-worst-case baseline independence model (\\M_0\\), where all observed
-variables are assumed to be uncorrelated. *Note: The function
-automatically estimates this null model under the hood using the same
-Stan settings, which may increase computation time.*
-
-- **BCFI** (Bayesian Comparative Fit Index): \$\$\text{BCFI}\_i = 1 -
-  \[(D\_{H,i}^{obs} - p^\*) / (D\_{0,i}^{obs} - p^\*)\]\$\$
-
-- **BTLI** (Bayesian Tucker-Lewis Index / Non-Normed Fit Index):
-  \$\$\text{BTLI}\_i = \[ (D\_{0,i}^{obs} - p^\*) / df\_{B0} -
-  (D\_{H,i}^{obs} - p^\*) / df\_{BH} \] / \[ (D\_{0,i}^{obs} - p^\*) /
-  df\_{B0} - 1 \]\$\$
-
-*(Note: Both BCFI and BTLI are strictly bounded to the \\\[0, 1\]\\
-interval in the final output).*
-
-**Predictive Fit Indices**
-
-Out-of-sample predictive accuracy is assessed using PSIS-LOO
-cross-validation:
-
-- **ELPD**: Expected Log Pointwise Predictive Density.
-
-- **LOOIC**: Leave-One-Out Information Criterion (\\-2 \cdot
-  \text{ELPD}\\).
-
-- **p_loo**: Estimated effective number of parameters (\\pD\\).
+With missing values, the log-likelihood uses every observed value (FIML)
+and the saturated model is estimated with the EM algorithm.
 
 ## References
 
-Garnier-Villarreal, M., & Jorgensen, T. D. (2020). Adapting Fit Indices
-for Bayesian Structural Equation Modeling: Comparison to Maximum
-Likelihood. *Psychological Methods, 25*(1), 46-70.
-<https://doi.org/10.1037/met0000224>
+Ando, T. (2007). Bayesian predictive information criterion for the
+evaluation of hierarchical Bayesian and empirical Bayes models.
+*Biometrika, 94*(2), 443-458.
+
+Garnier-Villarreal, M., & Jorgensen, T. D. (2020). Adapting fit indices
+for Bayesian structural equation modeling: Comparison to maximum
+likelihood. *Psychological Methods, 25*(1), 46-70.
+[doi:10.1037/met0000224](https://doi.org/10.1037/met0000224)
+
+Spiegelhalter, D. J., Best, N. G., Carlin, B. P., & van der Linde, A.
+(2002). Bayesian measures of model complexity and fit. *Journal of the
+Royal Statistical Society: Series B, 64*(4), 583-639.
 
 Vehtari, A., Gelman, A., & Gabry, J. (2017). Practical Bayesian model
 evaluation using leave-one-out cross-validation and WAIC. *Statistics
 and Computing, 27*(5), 1413-1432.
-<https://doi.org/10.1007/s11222-016-9696-4>
+[doi:10.1007/s11222-016-9696-4](https://doi.org/10.1007/s11222-016-9696-4)
+
+Watanabe, S. (2010). Asymptotic equivalence of Bayes cross validation
+and widely applicable information criterion in singular learning theory.
+*Journal of Machine Learning Research, 11*, 3571-3594.
+
+Xiao, X., & Rabe-Hesketh, S. (2026). *A parameterization-invariant DIC*.
+arXiv:2605.27844.
+[doi:10.48550/arXiv.2605.27844](https://doi.org/10.48550/arXiv.2605.27844)
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
-# --------------------------------------------------------------- #
-#    1. Bayesian Fit Measures after fitting Bayesian EFA model    #
-# --------------------------------------------------------------- #
-
-# Fit Bayesian EFA model to the famous Grant-White School Data (Holzinger y Swineford , 1939)
-befa_fit <- befa(
-  data = HS_data,
-  n_factors = 3,
-  factor_scores = FALSE,
-  compute_fit_indices = FALSE,
-  compute_reliability = FALSE,
-  backend = "rstan",
-  seed = 17,
-  chains = 4,
-  parallel_chains = 4
-)
-
-# Compute Bayesian Fit Measures from a fitted befa object
-bayesian_fit_measures <- befa_fit_measures(befa_fit)
-
-# Posterios summaries (NAs when posterior draws have sds close to zero)
-bayesian_fit_measures$summary
-
-# # A tibble: 9 × 10
-#   variable       mean   median      sd     mad       q5      q95  rhat ess_bulk ess_tail
-#   <chr>         <dbl>    <dbl>   <dbl>   <dbl>    <dbl>    <dbl> <dbl>    <dbl>    <dbl>
-# 1 Chi2        47.8     47.1    7.24    7.19     37.2     60.9     1.00    1276.    2504.
-# 2 Chi2_Null  919.     919.     0       0       919.     919.     NA         NA       NA
-# 3 BRMSEA       0.0576   0.0594 0.0209  0.0195    0.0196   0.0890  1.00    1303.    2504.
-# 4 BGamma       0.991    0.992  0.00517 0.00522   0.982    0.999   1.00    1303.    2504.
-# 5 Adj_BGamma   0.970    0.972  0.0179  0.0180    0.938    0.997   1.00    1303.    2504.
-# 6 BMc          0.981    0.982  0.0116  0.0117    0.960    0.998   1.00    1303.    2504.
-# 7 SRMR         0.0465   0.0456 0.00809 0.00773   0.0349   0.0612  1.00    1836.    2978.
-# 8 BCFI         0.987    0.987  0.00810 0.00814   0.972    0.999   1.00    1303.    2504.
-# 9 BTLI         0.986    0.997  0.0208  0.00381   0.941    1       1.00    1466.      NA
-
-# Posterior draws of fit measures (transform to matrix)
-posterior::as_draws_matrix(bayesian_fit_measures$fit_draws)
-
-# # A draws_matrix: 1000 iterations, 4 chains, and 9 variables
-#     variable
-# draw Chi2 Chi2_Null BRMSEA BGamma Adj_BGamma  BMc  SRMR BCFI
-#   1    39       919  0.031   1.00       0.99 1.00 0.038 1.00
-#   2    52       919  0.070   0.99       0.96 0.97 0.049 0.98
-#   3    43       919  0.048   0.99       0.98 0.99 0.041 0.99
-#   4    60       919  0.088   0.98       0.94 0.96 0.051 0.97
-#   5    50       919  0.067   0.99       0.96 0.98 0.049 0.98
-#   6    49       919  0.063   0.99       0.97 0.98 0.044 0.99
-#   7    53       919  0.074   0.99       0.96 0.97 0.048 0.98
-#   8    57       919  0.082   0.98       0.95 0.97 0.047 0.98
-#   9    60       919  0.088   0.98       0.94 0.96 0.056 0.97
-#   10   61       919  0.090   0.98       0.94 0.96 0.049 0.97
-# # ... with 3990 more draws, and 1 more variables
-
-# We can also plot the posterior distribution of fit measures
-hist(posterior::as_draws_matrix(bayesian_fit_measures$fit_draws)[, "SRMR"])
-
-# PSIS-LOO Expected log-predictive density value, uncertainty, and pareto-k values
-bayesian_fit_measures$loo_object
-
-# Computed from 4000 by 301 log-likelihood matrix.
-#
-#          Estimate   SE
-# elpd_loo  -3416.9 42.5
-# p_loo        25.6  1.8
-# looic      6833.9 85.0
-# ------
-# MCSE of elpd_loo is 0.1.
-# MCSE and ESS estimates assume independent draws (r_eff=1).
-#
-# All Pareto k estimates are good (k < 0.7).
-# See help('pareto-k-diagnostic') for details.
-
-# -----------------------------------------------------------------------------
-
-# -------------------------------------------------------------- #
-#    2. Bayesian Fit Measures when fitting Bayesian EFA model    #
-# -------------------------------------------------------------- #
-
-# Fit Bayesian EFA model to the famous Grant-White School Data (Holzinger y Swineford , 1939)
-befa_fit <- befa(
-  data = HS_data,
-  n_factors = 3,
-  factor_scores = FALSE,
-  compute_fit_indices = TRUE,
-  compute_reliability = FALSE,
-  backend = "rstan",
-  seed = 17,
-  chains = 4,
-  parallel_chains = 4
-)
-
-# befa_fit_measures output is inside the "fit_indices" object
-# befa_fit$fit_indices
-
-# ----------------------------------------------------------------------------
+fit <- befa(HS_data, n_factors = 3, seed = 17)
+befa_fit_measures(fit)
 } # }
 ```

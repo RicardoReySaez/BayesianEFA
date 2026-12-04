@@ -5,15 +5,11 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Reliability Estimation (McDonald's Omega) — befa_reliability"><meta name="description" content="Computes model-based reliability coefficients (McDonald's Omega) from the
-posterior distribution of a fitted BEFA model. By evaluating the reliability
-analytically at each MCMC draw, it provides full posterior distributions
-(and credible intervals) for both total-score and subscale reliabilities,
-avoiding the need for asymptotic approximations."><meta property="og:description" content="Computes model-based reliability coefficients (McDonald's Omega) from the
-posterior distribution of a fitted BEFA model. By evaluating the reliability
-analytically at each MCMC draw, it provides full posterior distributions
-(and credible intervals) for both total-score and subscale reliabilities,
-avoiding the need for asymptotic approximations."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Reliability Estimation (McDonald's Omega) — befa_reliability"><meta name="description" content="Computes McDonald's omega for the total score and for each factor at every
+posterior draw, so the coefficients come with their full posterior
+distribution."><meta property="og:description" content="Computes McDonald's omega for the total score and for each factor at every
+posterior draw, so the coefficients come with their full posterior
+distribution."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -21,7 +17,7 @@ avoiding the need for asymptotic approximations."><meta property="og:image" cont
 
     <a class="navbar-brand me-2" href="../index.html">BayesianEFA</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +29,7 @@ avoiding the need for asymptotic approximations."><meta property="og:image" cont
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-examples" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Examples</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-examples"><li><a class="dropdown-item" href="../articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
+    <li><a class="dropdown-item" href="../articles/migrating_to_0.2.0.html">Migrating to 0.2.0</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
@@ -53,16 +50,14 @@ avoiding the need for asymptotic approximations."><meta property="og:image" cont
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Bayesian Reliability Estimation (McDonald's Omega)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/befa_reliability.R" class="external-link"><code>R/befa_reliability.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/befa-reliability.R" class="external-link"><code>R/befa-reliability.R</code></a></small>
       <div class="d-none name"><code>befa_reliability.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Computes model-based reliability coefficients (McDonald's Omega) from the
-posterior distribution of a fitted BEFA model. By evaluating the reliability
-analytically at each MCMC draw, it provides full posterior distributions
-(and credible intervals) for both total-score and subscale reliabilities,
-avoiding the need for asymptotic approximations.</p>
+    <p>Computes McDonald's omega for the total score and for each factor at every
+posterior draw, so the coefficients come with their full posterior
+distribution.</p>
     </div>
 
     <div class="section level2">
@@ -79,176 +74,43 @@ avoiding the need for asymptotic approximations.</p>
 
 
 <dt id="arg-probs">probs<a class="anchor" aria-label="anchor" href="#arg-probs"></a></dt>
-<dd><p>Numeric vector of length 2. Quantiles used to compute the
-credible intervals (default: <code>c(0.025, 0.975)</code> for a 95% interval).</p></dd>
+<dd><p>Numeric vector of length 2 with the quantiles of the credible
+intervals (default <code>c(0.025, 0.975)</code>).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list of class <code>befa_reliability</code> containing:</p><ul><li><p><code>omega_draws</code>: A <code>draws_array</code> (iterations \(\times\) chains \(\times\) P)
-containing the posterior draws of all reliability coefficients (<code>omega_total</code>,
-<code>omega_F1</code>, ..., <code>omega_FM</code>).</p></li>
-<li><p><code>summary</code>: A <code>draws_summary</code> data frame computed via
-<code><a href="https://mc-stan.org/posterior/reference/draws_summary.html" class="external-link">posterior::summarise_draws()</a></code>.</p></li>
+    <p>A list of class <code>befa_reliability</code> with:</p><ul><li><p><code>$omega_draws</code>: A <code>draws_array</code> with <code>omega_total</code> and <code>omega_F1</code>, ...,
+<code>omega_FM</code>.</p></li>
+<li><p><code>$summary</code>: Their posterior summaries from <code><a href="https://mc-stan.org/posterior/reference/draws_summary.html" class="external-link">posterior::summarise_draws()</a></code>.</p></li>
+<li><p><code>$total</code>: The posterior mean, SD and credible interval of omega total.</p></li>
+<li><p><code>$subscales</code>: The same for each factor, one row per factor.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-
-<div class="section">
-<h3 id="why-mcdonald-s-omega-">Why McDonald's Omega?<a class="anchor" aria-label="anchor" href="#why-mcdonald-s-omega-"></a></h3>
-
-
-<p>Unlike Cronbach's \(\alpha\), which strictly assumes tau-equivalence
-(equal factor loadings across all items), McDonald's \(\omega\) correctly
-accounts for the congeneric factor structure estimated in Exploratory Factor
-Analysis (EFA). Furthermore, by computing the coefficients draw-by-draw from
-the posterior distribution, this function naturally propagates parameter
-uncertainty, yielding full credible intervals for reliability estimates.</p>
-</div>
-
-<div class="section">
-<h3 id="mathematical-formulation">Mathematical Formulation<a class="anchor" aria-label="anchor" href="#mathematical-formulation"></a></h3>
-
-
-<p>Let \(J\) be the number of items, \(M\) the number of factors,
-\(\mathbf{\Lambda}\) the \(J \times M\) loading matrix, \(\mathbf{\Psi}\)
-the diagonal matrix of unique variances (uniquenesses), and \(\mathbf{\Sigma}\)
-the model-implied covariance matrix. \(\mathbf{1}\) is a vector of ones of length \(J\).</p><ul><li><p><strong>Omega Total (\(\omega_t\))</strong>:
-Represents the proportion of variance in the unit-weighted total score
-(sum of all items) attributable to <em>all</em> common factors.
-$$\omega_t = \frac{\sum_{m=1}^M (\sum_{j=1}^J \lambda_{jm})^2}{\mathbf{1}^\top \cdot \mathbf{\Sigma} \cdot \mathbf{1}}$$</p></li>
-<li><p><strong>Omega Subscale (\(\omega_{s,m}\))</strong>:
-Represents the reliability of the sum score when isolating the variance
-attributable to a specific factor \(m\), treating the unique variances
-as measurement error.
-$$\omega_{s,m} = \frac{(\sum_{j=1}^J \lambda_{jm})^2}{(\sum_{j=1}^J \lambda_{jm})^2 + \sum_{j=1}^J \psi_j}$$</p></li>
+    <p>Unlike Cronbach's \(\alpha\), which assumes equal loadings, omega follows
+the congeneric structure of the factor model. The coefficients use the
+standardized solution (\(\mathbf{\Lambda}\) and \(\mathbf{\Psi}\) of
+standardized items, with orthogonal factors), so they describe the sum of
+the standardized items in every data model.</p><ul><li><p>Omega total, the share of the variance of the total score due to all the
+factors:
+$$\omega_t = \frac{\sum_m (\sum_j \lambda_{jm})^2}
+  {\sum_m (\sum_j \lambda_{jm})^2 + \sum_j \psi_j}$$</p></li>
+<li><p>Omega of factor m, treating the uniquenesses as measurement error:
+$$\omega_m = \frac{(\sum_j \lambda_{jm})^2}
+  {(\sum_j \lambda_{jm})^2 + \sum_j \psi_j}$$</p></li>
 </ul></div>
-
-    </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>McDonald, R. P. (1999). <em>Test Theory: A Unified Treatment</em>. Lawrence Erlbaum Associates.</p>
-<p>Zinbarg, R. E., Revelle, W., Yovel, I., &amp; Li, W. (2005). Cronbach's \(\alpha\),
-Revelle's \(\beta\), and McDonald's \(\omega_H\): Their relations with
-each other and two alternative conceptualizations of reliability.
-<em>Psychometrika, 70</em>(1), 123-133. <a href="https://doi.org/10.1007/s11336-003-0974-7" class="external-link">https://doi.org/10.1007/s11336-003-0974-7</a></p>
+    <p>McDonald, R. P. (1999). <em>Test Theory: A Unified Treatment</em>. Lawrence Erlbaum
+Associates.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># ------------------------------------------------------------------------ #</span></span></span>
-<span class="r-in"><span><span class="co">#    1. Bayesian Reliability estimates after fitting Bayesian EFA model    #</span></span></span>
-<span class="r-in"><span><span class="co"># ------------------------------------------------------------------------ #</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fit Bayesian EFA model</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>,</span></span>
-<span class="r-in"><span>  n_factors <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>  factor_scores <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_fit_indices <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_reliability <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  backend <span class="op">=</span> <span class="st">"rstan"</span>,</span></span>
-<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">17</span>,</span></span>
-<span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  parallel_chains <span class="op">=</span> <span class="fl">4</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Compute Bayesian Reliability estimates from a fitted befa object</span></span></span>
-<span class="r-in"><span><span class="va">bayesian_omega</span> <span class="op">&lt;-</span> <span class="fu">befa_reliability</span><span class="op">(</span><span class="va">befa_fit</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.025</span>, <span class="fl">.975</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Posterior summaries</span></span></span>
-<span class="r-in"><span><span class="va">bayesian_omega</span><span class="op">$</span><span class="va">summary</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A tibble: 4 × 10</span></span></span>
-<span class="r-in"><span><span class="co">#   variable     mean median     sd    mad    q5   q95  rhat ess_bulk ess_tail</span></span></span>
-<span class="r-in"><span><span class="co">#   &lt;chr&gt;       &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span></span>
-<span class="r-in"><span><span class="co"># 1 omega_total 0.843  0.844 0.0106 0.0105 0.825 0.860 1.000    4659.    3628.</span></span></span>
-<span class="r-in"><span><span class="co"># 2 omega_F1    0.598  0.600 0.0380 0.0377 0.533 0.657 1.00     4057.    3435.</span></span></span>
-<span class="r-in"><span><span class="co"># 3 omega_F2    0.727  0.728 0.0185 0.0181 0.697 0.755 1.000    4429.    3552.</span></span></span>
-<span class="r-in"><span><span class="co"># 4 omega_F3    0.545  0.550 0.0442 0.0420 0.463 0.609 1.00     3489.    3584.</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Posterior draws (transform to matrix)</span></span></span>
-<span class="r-in"><span><span class="fu">posterior</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_matrix.html" class="external-link">as_draws_matrix</a></span><span class="op">(</span><span class="va">bayesian_omega</span><span class="op">$</span><span class="va">omega_draws</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A draws_matrix: 1000 iterations, 4 chains, and 4 variables</span></span></span>
-<span class="r-in"><span><span class="co">#     variable</span></span></span>
-<span class="r-in"><span><span class="co"># draw omega_total omega_F1 omega_F2 omega_F3</span></span></span>
-<span class="r-in"><span><span class="co">#   1         0.85     0.60     0.73     0.59</span></span></span>
-<span class="r-in"><span><span class="co">#   2         0.85     0.60     0.73     0.56</span></span></span>
-<span class="r-in"><span><span class="co">#   3         0.85     0.61     0.75     0.56</span></span></span>
-<span class="r-in"><span><span class="co">#   4         0.84     0.55     0.73     0.53</span></span></span>
-<span class="r-in"><span><span class="co">#   5         0.86     0.66     0.74     0.55</span></span></span>
-<span class="r-in"><span><span class="co">#   6         0.84     0.58     0.70     0.58</span></span></span>
-<span class="r-in"><span><span class="co">#   7         0.85     0.64     0.73     0.51</span></span></span>
-<span class="r-in"><span><span class="co">#   8         0.86     0.69     0.74     0.46</span></span></span>
-<span class="r-in"><span><span class="co">#   9         0.87     0.56     0.78     0.63</span></span></span>
-<span class="r-in"><span><span class="co">#   10        0.83     0.61     0.72     0.46</span></span></span>
-<span class="r-in"><span><span class="co"># # ... with 3990 more draws</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># We can plot the posterior distribution of reliability estimates</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="fu">posterior</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_matrix.html" class="external-link">as_draws_matrix</a></span><span class="op">(</span><span class="va">bayesian_omega</span><span class="op">$</span><span class="va">omega_draws</span><span class="op">)</span><span class="op">[</span>, <span class="st">"omega_total"</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>     breaks <span class="op">=</span> <span class="fl">100</span>, col <span class="op">=</span> <span class="st">"grey90"</span>,</span></span>
-<span class="r-in"><span>     main <span class="op">=</span> <span class="st">"Histogram of omega index: Full scale"</span>,</span></span>
-<span class="r-in"><span>     xlab <span class="op">=</span> <span class="st">"Omega"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  v <span class="op">=</span> <span class="va">bayesian_omega</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">mean</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"firebrick2"</span>,</span></span>
-<span class="r-in"><span>  lwd <span class="op">=</span> <span class="fl">3</span>, lty <span class="op">=</span> <span class="fl">2</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="fu">posterior</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_matrix.html" class="external-link">as_draws_matrix</a></span><span class="op">(</span><span class="va">bayesian_omega</span><span class="op">$</span><span class="va">omega_draws</span><span class="op">)</span><span class="op">[</span>, <span class="st">"omega_F1"</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>     breaks <span class="op">=</span> <span class="fl">100</span>, col <span class="op">=</span> <span class="st">"grey90"</span>,</span></span>
-<span class="r-in"><span>     main <span class="op">=</span> <span class="st">"Histogram of omega index: Factor 1"</span>,</span></span>
-<span class="r-in"><span>     xlab <span class="op">=</span> <span class="st">"Omega"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  v <span class="op">=</span> <span class="va">bayesian_omega</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">mean</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"firebrick2"</span>,</span></span>
-<span class="r-in"><span>  lwd <span class="op">=</span> <span class="fl">3</span>, lty <span class="op">=</span> <span class="fl">2</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="fu">posterior</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_matrix.html" class="external-link">as_draws_matrix</a></span><span class="op">(</span><span class="va">bayesian_omega</span><span class="op">$</span><span class="va">omega_draws</span><span class="op">)</span><span class="op">[</span>, <span class="st">"omega_F2"</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>     breaks <span class="op">=</span> <span class="fl">100</span>, col <span class="op">=</span> <span class="st">"grey90"</span>,</span></span>
-<span class="r-in"><span>     main <span class="op">=</span> <span class="st">"Histogram of omega index: Factor 2"</span>,</span></span>
-<span class="r-in"><span>     xlab <span class="op">=</span> <span class="st">"Omega"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  v <span class="op">=</span> <span class="va">bayesian_omega</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">mean</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"firebrick2"</span>,</span></span>
-<span class="r-in"><span>  lwd <span class="op">=</span> <span class="fl">3</span>, lty <span class="op">=</span> <span class="fl">2</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="fu">posterior</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_matrix.html" class="external-link">as_draws_matrix</a></span><span class="op">(</span><span class="va">bayesian_omega</span><span class="op">$</span><span class="va">omega_draws</span><span class="op">)</span><span class="op">[</span>, <span class="st">"omega_F3"</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>     breaks <span class="op">=</span> <span class="fl">100</span>, col <span class="op">=</span> <span class="st">"grey90"</span>,</span></span>
-<span class="r-in"><span>     main <span class="op">=</span> <span class="st">"Histogram of omega index: Factor 3"</span>,</span></span>
-<span class="r-in"><span>     xlab <span class="op">=</span> <span class="st">"Omega"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  v <span class="op">=</span> <span class="va">bayesian_omega</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">mean</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"firebrick2"</span>,</span></span>
-<span class="r-in"><span>  lwd <span class="op">=</span> <span class="fl">3</span>, lty <span class="op">=</span> <span class="fl">2</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># -----------------------------------------------------------------------------</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># ----------------------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span><span class="co">#    2. Bayesian Reliability estimates when fitting Bayesian EFA model    #</span></span></span>
-<span class="r-in"><span><span class="co"># ----------------------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fit Bayesian model with compute_fit_indices = TRUE</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>,</span></span>
-<span class="r-in"><span>  n_factors <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>  factor_scores <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_fit_indices <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_reliability <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  backend <span class="op">=</span> <span class="st">"rstan"</span>,</span></span>
-<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">17</span>,</span></span>
-<span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  parallel_chains <span class="op">=</span> <span class="fl">4</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># befa_reliability output is inside the "reliability" object</span></span></span>
-<span class="r-in"><span><span class="co"># befa_fit$reliability</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># -----------------------------------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span><span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">befa_reliability</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">$</span><span class="va">subscales</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
@@ -262,7 +124,7 @@ each other and two alternative conceptualizations of reliability.
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

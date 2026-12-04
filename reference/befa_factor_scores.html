@@ -5,11 +5,9 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Factor Scores — befa_factor_scores"><meta name="description" content="Computes posterior factor scores from a fitted BEFA model by evaluating the
-conditional posterior distribution of the latent factors given the observed data
-and the estimated model parameters."><meta property="og:description" content="Computes posterior factor scores from a fitted BEFA model by evaluating the
-conditional posterior distribution of the latent factors given the observed data
-and the estimated model parameters."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Factor Scores — befa_factor_scores"><meta name="description" content="Draws the factor scores of every person from their conditional posterior
+distribution, once per posterior draw of the (aligned) model parameters."><meta property="og:description" content="Draws the factor scores of every person from their conditional posterior
+distribution, once per posterior draw of the (aligned) model parameters."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -17,7 +15,7 @@ and the estimated model parameters."><meta property="og:image" content="https://
 
     <a class="navbar-brand me-2" href="../index.html">BayesianEFA</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,6 +27,7 @@ and the estimated model parameters."><meta property="og:image" content="https://
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-examples" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Examples</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-examples"><li><a class="dropdown-item" href="../articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
+    <li><a class="dropdown-item" href="../articles/migrating_to_0.2.0.html">Migrating to 0.2.0</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
@@ -49,14 +48,13 @@ and the estimated model parameters."><meta property="og:image" content="https://
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Bayesian Factor Scores</h1>
-      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/befa_factor_scores.R" class="external-link"><code>R/befa_factor_scores.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/befa-factor-scores.R" class="external-link"><code>R/befa-factor-scores.R</code></a></small>
       <div class="d-none name"><code>befa_factor_scores.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Computes posterior factor scores from a fitted BEFA model by evaluating the
-conditional posterior distribution of the latent factors given the observed data
-and the estimated model parameters.</p>
+    <p>Draws the factor scores of every person from their conditional posterior
+distribution, once per posterior draw of the (aligned) model parameters.</p>
     </div>
 
     <div class="section level2">
@@ -69,43 +67,34 @@ and the estimated model parameters.</p>
 
 
 <dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>A <code>befa</code> object returned by <code><a href="befa.html">befa()</a></code>.</p></dd>
+<dd><p>A <code>befa</code> object returned by <code><a href="befa.html">befa()</a></code>, fitted to raw <code>data</code>.</p></dd>
 
 
 <dt id="arg-post-summaries">post_summaries<a class="anchor" aria-label="anchor" href="#arg-post-summaries"></a></dt>
-<dd><p>Logical. If <code>TRUE</code> (default), includes posterior summaries
-computed via <code><a href="https://mc-stan.org/posterior/reference/draws_summary.html" class="external-link">posterior::summarise_draws()</a></code>. Set to <code>FALSE</code> to skip summaries.</p></dd>
+<dd><p>Logical. If <code>TRUE</code> (default), also returns posterior
+summaries computed with <code><a href="https://mc-stan.org/posterior/reference/draws_summary.html" class="external-link">posterior::summarise_draws()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list of class <code>befa_factor_scores</code> containing:</p><ul><li><p><code>eta_draws</code>: A <code>draws_array</code> (iterations \(\times\) chains \(\times\) P)
-containing the posterior draws of the factor scores.</p></li>
-<li><p><code>summary</code>: (If <code>post_summaries = TRUE</code>) A <code>draws_summary</code> data frame computed
-via <code><a href="https://mc-stan.org/posterior/reference/draws_summary.html" class="external-link">posterior::summarise_draws()</a></code>.</p></li>
+    <p>A list of class <code>befa_factor_scores</code> with:</p><ul><li><p><code>$eta_draws</code>: A <code>draws_array</code> with the scores <code>eta[i,m]</code> of person <code>i</code> on
+factor <code>m</code>.</p></li>
+<li><p><code>$summary</code>: Their posterior summaries (if <code>post_summaries = TRUE</code>).</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>Factor Score Estimation</strong></p>
-<p>Consistent with the data generation process of the factor model, the observation
-for the \(i\)-th individual is defined as:
-$$\mathbf{y}_i = \boldsymbol{\nu} + \mathbf{\Lambda} \cdot \boldsymbol{\eta}_i + \boldsymbol{\epsilon}_i$$</p>
-<p>where \(\boldsymbol{\eta}_i \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_M)\) and
-\(\boldsymbol{\epsilon}_i \sim \mathcal{N}(\mathbf{0}, \mathbf{\Psi})\).</p>
-<p>Because the posterior distributions of the model parameters are available from
-the MCMC draws, the factor scores can be derived analytically for each iteration
-(see, e.g., Levy &amp; Mislevy, 2016, pp.199–200). The conditional posterior
-distribution of the latent factors given the observed data is:
-$$\boldsymbol{\eta}_i \mid \mathbf{y}_i, \mathbf{\Lambda}, \mathbf{\Psi}, \boldsymbol{\nu} \sim \mathcal{N}(\boldsymbol{\mu}_{\eta \mid y}, \mathbf{\Sigma}_{\eta \mid y})$$</p>
-<p>with the conditional covariance matrix and mean vector defined as:
-$$\mathbf{\Sigma}_{\eta \mid y} = (\mathbf{I}_M + \mathbf{\Lambda}^\top \cdot \mathbf{\Psi}^{-1} \cdot \mathbf{\Lambda})^{-1}$$
-$$\boldsymbol{\mu}_{\eta \mid y} = \mathbf{\Sigma}_{\eta \mid y} \cdot \mathbf{\Lambda}^\top \cdot \mathbf{\Psi}^{-1} \cdot (\mathbf{y}_i - \boldsymbol{\nu})$$</p>
-<p><strong>Handling of Missing Data</strong></p>
-<p>For incomplete observations, the estimation naturally adapts by conditioning
-only on the observed subset of variables for person \(i\). Specifically, the
-matrices \(\mathbf{\Lambda}\) and \(\mathbf{\Psi}\), as well as the
-data vector \((\mathbf{y}_i - \boldsymbol{\nu})\), are subsetted to the
-indices of the observed variables, denoted as \(o_i\).</p>
+    <p>For person \(i\) and each posterior draw of \(\mathbf{\Lambda}\),
+\(\mathbf{\Psi}\) and \(\boldsymbol{\nu}\), the factor scores follow
+$$\boldsymbol{\eta}_i \mid \mathbf{y}_i \sim \mathcal{N}\left(
+\mathbf{\Sigma}_{\eta} \mathbf{\Lambda}^\top \mathbf{\Psi}^{-1}
+(\mathbf{y}_i - \boldsymbol{\nu}),\ \mathbf{\Sigma}_{\eta}\right),
+\qquad \mathbf{\Sigma}_{\eta} = (\mathbf{I}_M + \mathbf{\Lambda}^\top
+\mathbf{\Psi}^{-1} \mathbf{\Lambda})^{-1}$$
+(Levy &amp; Mislevy, 2016, pp. 199–200), computed in the metric the model was
+fitted to. With missing values, the scores condition on the observed items
+of each person only. The rows are those the model used: the complete rows
+under listwise deletion, and the rows with at least one observed value
+under FIML. Set the seed with <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> for reproducible draws.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -116,121 +105,9 @@ Chapman &amp; Hall/CRC.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># ------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span><span class="co">#    1. Factor scores after fitting Bayesian EFA model    #</span></span></span>
-<span class="r-in"><span><span class="co"># ------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fit Bayesian EFA model to the famous Grant-White School Data (Holzinger y Swineford , 1939)</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>,</span></span>
-<span class="r-in"><span>  n_factors <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>  factor_scores <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_fit_indices <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_reliability <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  backend <span class="op">=</span> <span class="st">"rstan"</span>,</span></span>
-<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">17</span>,</span></span>
-<span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  parallel_chains <span class="op">=</span> <span class="fl">4</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Compute factor scores from a fitted befa object</span></span></span>
-<span class="r-in"><span><span class="va">Bayes_fsc</span> <span class="op">&lt;-</span> <span class="fu">befa_factor_scores</span><span class="op">(</span><span class="va">befa_fit</span>, post_summaries <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Store Posterior Means in a 300 x 2 Matrix</span></span></span>
-<span class="r-in"><span><span class="va">Bayes_fsc_pmean</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">Bayes_fsc</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">mean</span>, nrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">HS_data</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Estimate frequentist EFA and store factor scores</span></span></span>
-<span class="r-in"><span><span class="va">efa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/factanal.html" class="external-link">factanal</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">HS_data</span>, factors <span class="op">=</span> <span class="fl">3</span>, scores <span class="op">=</span> <span class="st">"regression"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Equivalence between factor scores (we order the columns)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">efa_fit</span><span class="op">$</span><span class="va">scores</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>, <span class="va">Bayes_fsc_pmean</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">efa_fit</span><span class="op">$</span><span class="va">scores</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">Bayes_fsc_pmean</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">efa_fit</span><span class="op">$</span><span class="va">scores</span><span class="op">[</span>, <span class="fl">3</span><span class="op">]</span>, <span class="va">Bayes_fsc_pmean</span><span class="op">[</span>, <span class="fl">3</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Bivariate plot to see linear equivalence</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">Bayes_fsc_pmean</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">efa_fit</span><span class="op">$</span><span class="va">scores</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>     main <span class="op">=</span> <span class="st">"Factor 1"</span>,</span></span>
-<span class="r-in"><span>     xlab <span class="op">=</span> <span class="st">"Bayesian factor scores"</span>,</span></span>
-<span class="r-in"><span>     ylab <span class="op">=</span> <span class="st">"Frequentist factor scores"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">0</span>, b <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="st">"steelblue2"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">Bayes_fsc_pmean</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>, <span class="va">efa_fit</span><span class="op">$</span><span class="va">scores</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>     main <span class="op">=</span> <span class="st">"Factor 2"</span>,</span></span>
-<span class="r-in"><span>     xlab <span class="op">=</span> <span class="st">"Bayesian factor scores"</span>,</span></span>
-<span class="r-in"><span>     ylab <span class="op">=</span> <span class="st">"Frequentist factor scores"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">0</span>, b <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="st">"salmon2"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">Bayes_fsc_pmean</span><span class="op">[</span>, <span class="fl">3</span><span class="op">]</span>, <span class="va">efa_fit</span><span class="op">$</span><span class="va">scores</span><span class="op">[</span>, <span class="fl">3</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>     main <span class="op">=</span> <span class="st">"Factor 3"</span>,</span></span>
-<span class="r-in"><span>     xlab <span class="op">=</span> <span class="st">"Bayesian factor scores"</span>,</span></span>
-<span class="r-in"><span>     ylab <span class="op">=</span> <span class="st">"Frequentist factor scores"</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">0</span>, b <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="st">"firebrick4"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># -----------------------------------------------------------------------------</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># ------------------------------------------------------ #</span></span></span>
-<span class="r-in"><span><span class="co">#    2. Factor scores when fitting Bayesian EFA model    #</span></span></span>
-<span class="r-in"><span><span class="co"># ------------------------------------------------------ #</span></span></span>
-<span class="r-in"><span><span class="co"># Fit Bayesian model with Factor Scores = TRUE</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>,</span></span>
-<span class="r-in"><span>  n_factors <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>  factor_scores <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  compute_fit_indices <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_reliability <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  backend <span class="op">=</span> <span class="st">"rstan"</span>,</span></span>
-<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">17</span>,</span></span>
-<span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  parallel_chains <span class="op">=</span> <span class="fl">4</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Factor scores (eta) are stored inside the befa object</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="extract_posterior_draws.html">extract_posterior_draws</a></span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"eta"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A draws_matrix: 1000 iterations, 4 chains, and 903 variables</span></span></span>
-<span class="r-in"><span><span class="co">#     variable</span></span></span>
-<span class="r-in"><span><span class="co"># draw eta[1,1] eta[2,1] eta[3,1] eta[4,1] eta[5,1] eta[6,1] eta[7,1] eta[8,1]</span></span></span>
-<span class="r-in"><span><span class="co">#   1    -1.215     0.55   -0.437    0.158    0.716     0.77    -1.23     0.78</span></span></span>
-<span class="r-in"><span><span class="co">#   2     0.098    -0.43   -0.645    1.588   -0.511     1.21    -1.15    -0.66</span></span></span>
-<span class="r-in"><span><span class="co">#   3    -1.324     0.36    0.116    0.363   -1.512     0.15    -1.73     0.14</span></span></span>
-<span class="r-in"><span><span class="co">#   4     0.578     1.79   -0.108   -0.024    0.054     1.44    -0.61    -1.55</span></span></span>
-<span class="r-in"><span><span class="co">#   5    -1.244     1.06   -0.393    1.662   -0.938     0.28    -0.52    -0.55</span></span></span>
-<span class="r-in"><span><span class="co">#   6    -1.569     1.23   -0.059    0.988   -1.944     0.97    -1.29     0.53</span></span></span>
-<span class="r-in"><span><span class="co">#   7    -1.099     0.35   -0.372    1.401    0.407     0.40    -0.50     0.55</span></span></span>
-<span class="r-in"><span><span class="co">#   8     0.043     1.40   -0.198    0.997   -0.279     1.59    -1.15    -0.16</span></span></span>
-<span class="r-in"><span><span class="co">#   9     0.078     0.60    0.129    0.833   -1.312     0.90    -0.41     0.31</span></span></span>
-<span class="r-in"><span><span class="co">#   10   -0.084     0.72   -0.665    0.573   -1.653     0.99    -0.95    -0.72</span></span></span>
-<span class="r-in"><span><span class="co"># # ... with 3990 more draws, and 895 more variables</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="posterior_summaries.html">posterior_summaries</a></span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"eta"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A tibble: 903 × 10</span></span></span>
-<span class="r-in"><span><span class="co">#    variable    mean median    sd   mad     q5    q95  rhat ess_bulk ess_tail</span></span></span>
-<span class="r-in"><span><span class="co">#    &lt;chr&gt;      &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span></span>
-<span class="r-in"><span><span class="co">#  1 eta[1,1]  -0.719 -0.734 0.627 0.645 -1.73   0.317 1.00     4025.    3803.</span></span></span>
-<span class="r-in"><span><span class="co">#  2 eta[2,1]   0.595  0.591 0.624 0.611 -0.430  1.61  1.00     4003.    3849.</span></span></span>
-<span class="r-in"><span><span class="co">#  3 eta[3,1]  -0.161 -0.165 0.601 0.588 -1.16   0.836 1.00     3732.    4035.</span></span></span>
-<span class="r-in"><span><span class="co">#  4 eta[4,1]   0.717  0.706 0.600 0.594 -0.264  1.72  1.00     3851.    3791.</span></span></span>
-<span class="r-in"><span><span class="co">#  5 eta[5,1]  -0.507 -0.507 0.596 0.586 -1.47   0.497 1.000    3925.    3645.</span></span></span>
-<span class="r-in"><span><span class="co">#  6 eta[6,1]   0.469  0.473 0.611 0.624 -0.528  1.48  1.000    3556.    3836.</span></span></span>
-<span class="r-in"><span><span class="co">#  7 eta[7,1]  -1.40  -1.40  0.611 0.622 -2.40  -0.422 1.00     3698.    3830.</span></span></span>
-<span class="r-in"><span><span class="co">#  8 eta[8,1]  -0.134 -0.127 0.596 0.580 -1.11   0.846 1.00     4070.    3815.</span></span></span>
-<span class="r-in"><span><span class="co">#  9 eta[9,1]  -0.298 -0.298 0.595 0.600 -1.28   0.672 1.000    4000.    3938.</span></span></span>
-<span class="r-in"><span><span class="co"># 10 eta[10,1] -1.35  -1.35  0.593 0.605 -2.29  -0.358 1.00     3965.    3718.</span></span></span>
-<span class="r-in"><span><span class="co"># # 893 more rows</span></span></span>
-<span class="r-in"><span><span class="co"># # Use `print(n = ...)` to see more rows</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># You can store posterior means easely because Stan always use column-major order</span></span></span>
-<span class="r-in"><span><span class="va">Bayes_fsc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="posterior_summaries.html">posterior_summaries</a></span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"eta"</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span></span>
-<span class="r-in"><span>  nrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">HS_data</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  ncol <span class="op">=</span> <span class="fl">3</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># -----------------------------------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span><span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">scores</span> <span class="op">&lt;-</span> <span class="fu">befa_factor_scores</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">scores</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">mean</span>, ncol <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
@@ -244,7 +121,7 @@ Chapman &amp; Hall/CRC.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

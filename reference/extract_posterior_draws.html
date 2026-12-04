@@ -5,9 +5,9 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Extract Posterior Draws — extract_posterior_draws"><meta name="description" content="A wrapper around the posterior package to extract draws from a befa
-object in various formats."><meta property="og:description" content="A wrapper around the posterior package to extract draws from a befa
-object in various formats."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Extract Posterior Draws — extract_posterior_draws"><meta name="description" content="Returns the posterior draws of a befa fit in one of the formats of the
+posterior package, in the metric of the model or standardized."><meta property="og:description" content="Returns the posterior draws of a befa fit in one of the formats of the
+posterior package, in the metric of the model or standardized."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -15,7 +15,7 @@ object in various formats."><meta property="og:image" content="https://ricardore
 
     <a class="navbar-brand me-2" href="../index.html">BayesianEFA</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -27,6 +27,7 @@ object in various formats."><meta property="og:image" content="https://ricardore
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-examples" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Examples</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-examples"><li><a class="dropdown-item" href="../articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
+    <li><a class="dropdown-item" href="../articles/migrating_to_0.2.0.html">Migrating to 0.2.0</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
@@ -47,21 +48,22 @@ object in various formats."><meta property="og:image" content="https://ricardore
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Extract Posterior Draws</h1>
-      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/utils_posterior.R" class="external-link"><code>R/utils_posterior.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/posterior-draws.R" class="external-link"><code>R/posterior-draws.R</code></a></small>
       <div class="d-none name"><code>extract_posterior_draws.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>A wrapper around the <code>posterior</code> package to extract draws from a <code>befa</code>
-object in various formats.</p>
+    <p>Returns the posterior draws of a <code>befa</code> fit in one of the formats of the
+posterior package, in the metric of the model or standardized.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">extract_posterior_draws</span><span class="op">(</span></span>
 <span>  <span class="va">befa_fit</span>,</span>
-<span>  <span class="va">pars</span>,</span>
-<span>  format <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"matrix"</span>, <span class="st">"array"</span>, <span class="st">"df"</span>, <span class="st">"list"</span>, <span class="st">"rvars"</span><span class="op">)</span></span>
+<span>  pars <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  format <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"matrix"</span>, <span class="st">"array"</span>, <span class="st">"df"</span>, <span class="st">"list"</span>, <span class="st">"rvars"</span><span class="op">)</span>,</span>
+<span>  metric <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"model"</span>, <span class="st">"std"</span>, <span class="st">"raw"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -70,15 +72,26 @@ object in various formats.</p>
 
 
 <dl><dt id="arg-befa-fit">befa_fit<a class="anchor" aria-label="anchor" href="#arg-befa-fit"></a></dt>
-<dd><p>A <code>befa</code> object.</p></dd>
+<dd><p>A <code>befa</code> object returned by <code><a href="befa.html">befa()</a></code>.</p></dd>
 
 
 <dt id="arg-pars">pars<a class="anchor" aria-label="anchor" href="#arg-pars"></a></dt>
-<dd><p>Character vector. Parameter names to filter (passed to <code><a href="https://mc-stan.org/posterior/reference/subset_draws.html" class="external-link">posterior::subset_draws()</a></code>).</p></dd>
+<dd><p>Character vector of parameter names, such as <code>"Lambda_std"</code>
+(all standardized loadings) or <code>"h2[3]"</code>. <code>NULL</code> (default) returns every
+parameter.</p></dd>
 
 
 <dt id="arg-format">format<a class="anchor" aria-label="anchor" href="#arg-format"></a></dt>
-<dd><p>Character. Output format: "matrix", "array", "df", "list", or "rvars".</p></dd>
+<dd><p>Output format: <code>"matrix"</code> (default), <code>"array"</code>, <code>"df"</code>,
+<code>"list"</code> or <code>"rvars"</code>.</p></dd>
+
+
+<dt id="arg-metric">metric<a class="anchor" aria-label="anchor" href="#arg-metric"></a></dt>
+<dd><p><code>"model"</code> (default) returns the parameters as the model
+estimates them; <code>"std"</code> returns the standardized loadings <code>Lambda_std</code>,
+the standardized uniquenesses <code>Psi_std</code> and the communalities <code>h2</code>; and
+<code>"raw"</code> the parameters in the units of the items, which the correlation
+model does not have.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -89,16 +102,9 @@ object in various formats.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, model <span class="op">=</span> <span class="st">"cor"</span>,</span></span>
-<span class="r-in"><span>  iter <span class="op">=</span> <span class="fl">500</span>, chains <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">123</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Extract Lambda draws as a matrix</span></span></span>
-<span class="r-in"><span><span class="va">lambda_draws</span> <span class="op">&lt;-</span> <span class="fu">extract_posterior_draws</span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"Lambda"</span>, format <span class="op">=</span> <span class="st">"matrix"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Extract as rvars for easy summaries</span></span></span>
-<span class="r-in"><span><span class="va">lambda_rvars</span> <span class="op">&lt;-</span> <span class="fu">extract_posterior_draws</span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"Lambda"</span>, format <span class="op">=</span> <span class="st">"rvars"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span><span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, model <span class="op">=</span> <span class="st">"raw"</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">extract_posterior_draws</span><span class="op">(</span><span class="va">fit</span>, pars <span class="op">=</span> <span class="st">"Lambda"</span>, format <span class="op">=</span> <span class="st">"rvars"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">extract_posterior_draws</span><span class="op">(</span><span class="va">fit</span>, pars <span class="op">=</span> <span class="st">"Lambda_std"</span>, metric <span class="op">=</span> <span class="st">"std"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
@@ -112,7 +118,7 @@ object in various formats.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

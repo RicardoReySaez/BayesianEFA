@@ -5,11 +5,15 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Exploratory Factor Analysis — befa"><meta name="description" content="Estimates an Exploratory Factor Analysis model using Hamiltonian Monte Carlo (Stan).
-Posterior samples are post-processed via Varimax rotation and alignment (RSP algorithm)
-to resolve the rotational indeterminacy inherent to factor models."><meta property="og:description" content="Estimates an Exploratory Factor Analysis model using Hamiltonian Monte Carlo (Stan).
-Posterior samples are post-processed via Varimax rotation and alignment (RSP algorithm)
-to resolve the rotational indeterminacy inherent to factor models."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Exploratory Factor Analysis — befa"><meta name="description" content="Fits an exploratory factor model with Stan and returns posterior draws of
+interpretable parameters. The loading matrix is left unrestricted during
+estimation; its rotational indeterminacy is resolved afterwards, draw by
+draw, with Varimax and the Efficient Rotation-Sign-Permutation (E-RSP)
+alignment of rsp_align()."><meta property="og:description" content="Fits an exploratory factor model with Stan and returns posterior draws of
+interpretable parameters. The loading matrix is left unrestricted during
+estimation; its rotational indeterminacy is resolved afterwards, draw by
+draw, with Varimax and the Efficient Rotation-Sign-Permutation (E-RSP)
+alignment of rsp_align()."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -17,7 +21,7 @@ to resolve the rotational indeterminacy inherent to factor models."><meta proper
 
     <a class="navbar-brand me-2" href="../index.html">BayesianEFA</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,6 +33,7 @@ to resolve the rotational indeterminacy inherent to factor models."><meta proper
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-examples" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Examples</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-examples"><li><a class="dropdown-item" href="../articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
+    <li><a class="dropdown-item" href="../articles/migrating_to_0.2.0.html">Migrating to 0.2.0</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
@@ -54,9 +59,11 @@ to resolve the rotational indeterminacy inherent to factor models."><meta proper
     </div>
 
     <div class="ref-description section level2">
-    <p>Estimates an Exploratory Factor Analysis model using Hamiltonian Monte Carlo (Stan).
-Posterior samples are post-processed via Varimax rotation and alignment (RSP algorithm)
-to resolve the rotational indeterminacy inherent to factor models.</p>
+    <p>Fits an exploratory factor model with Stan and returns posterior draws of
+interpretable parameters. The loading matrix is left unrestricted during
+estimation; its rotational indeterminacy is resolved afterwards, draw by
+draw, with Varimax and the Efficient Rotation-Sign-Permutation (E-RSP)
+alignment of <code><a href="rsp_align.html">rsp_align()</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -72,14 +79,18 @@ to resolve the rotational indeterminacy inherent to factor models.</p>
 <span>  model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cor"</span>, <span class="st">"cov"</span>, <span class="st">"raw"</span><span class="op">)</span>,</span>
 <span>  lambda_prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unit_vector"</span>, <span class="st">"normal"</span><span class="op">)</span>,</span>
 <span>  missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"listwise"</span>, <span class="st">"FIML"</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mcmc"</span>, <span class="st">"advi"</span>, <span class="st">"pathfinder"</span><span class="op">)</span>,</span>
+<span>  backend <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  rotate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"varimax"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  rsp_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  loo_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  factor_scores <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  backend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rstan"</span>, <span class="st">"cmdstanr"</span><span class="op">)</span>,</span>
 <span>  prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  prior_only <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  factor_scores <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  compute_fit_indices <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  compute_reliability <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  loo_args <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  compare <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  compare_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fit"</span>, <span class="st">"loo"</span>, <span class="st">"ic"</span><span class="op">)</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -90,362 +101,255 @@ to resolve the rotational indeterminacy inherent to factor models.</p>
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Numeric matrix or data.frame (N rows, J columns). Raw observations.
-Mutually exclusive with <code>sample_cov</code>/<code>sample_cor</code>.</p></dd>
+<dd><p>Numeric matrix or data frame with one row per person and one
+column per item. Leave it <code>NULL</code> to fit summary statistics instead.</p></dd>
 
 
 <dt id="arg-n-factors">n_factors<a class="anchor" aria-label="anchor" href="#arg-n-factors"></a></dt>
-<dd><p>Integer. Number of latent factors to extract.</p></dd>
+<dd><p>Number of latent factors, smaller than the number of
+items. With several values, such as <code>1:3</code>, one model is fitted per value
+and a <code>befa_list</code> is returned (see Value).</p></dd>
 
 
 <dt id="arg-ordered">ordered<a class="anchor" aria-label="anchor" href="#arg-ordered"></a></dt>
-<dd><p>Logical. If TRUE, fits an ordinal model. Currently not implemented.</p></dd>
+<dd><p>Ordinal factor analysis. Not implemented yet; only <code>FALSE</code>
+is accepted.</p></dd>
 
 
-<dt id="arg-sample-nobs">sample_nobs<a class="anchor" aria-label="anchor" href="#arg-sample-nobs"></a></dt>
-<dd><p>Integer. Sample size. Required when using summary statistics instead of <code>data</code>.</p></dd>
-
-
-<dt id="arg-sample-mean">sample_mean<a class="anchor" aria-label="anchor" href="#arg-sample-mean"></a></dt>
-<dd><p>Numeric vector (length J). Sample means. Used with <code>model="raw"</code> and summary stats.</p></dd>
-
-
-<dt id="arg-sample-cov">sample_cov<a class="anchor" aria-label="anchor" href="#arg-sample-cov"></a></dt>
-<dd><p>Numeric matrix (J x J). Sample covariance matrix. Mutually exclusive with <code>data</code>.</p></dd>
-
-
-<dt id="arg-sample-cor">sample_cor<a class="anchor" aria-label="anchor" href="#arg-sample-cor"></a></dt>
-<dd><p>Numeric matrix (J x J). Sample correlation matrix. Mutually exclusive with <code>data</code>.</p></dd>
+<dt id="arg-sample-nobs-sample-mean-sample-cov-sample-cor">sample_nobs, sample_mean, sample_cov, sample_cor<a class="anchor" aria-label="anchor" href="#arg-sample-nobs-sample-mean-sample-cov-sample-cor"></a></dt>
+<dd><p>Summary statistics
+used instead of <code>data</code>: the sample size, the item means (raw model only),
+and the covariance or correlation matrix. The covariance and raw models
+need <code>sample_cov</code>.</p></dd>
 
 
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
-<dd><p>Character. Model parameterization:</p><ul><li><p><code>"cor"</code> (default): Estimates the model-implied correlation matrix.</p></li>
-<li><p><code>"cov"</code>: Estimates the model-implied covariance matrix.</p></li>
-<li><p><code>"raw"</code>: Full model. Estimates the model-implied mean-vector and covariance matrix.</p></li>
-</ul></dd>
+<dd><p>Data model: <code>"cor"</code> (default) fits the correlation matrix of
+the standardized items, <code>"cov"</code> their covariance matrix, and <code>"raw"</code> the
+means and the covariance matrix.</p></dd>
 
 
 <dt id="arg-lambda-prior">lambda_prior<a class="anchor" aria-label="anchor" href="#arg-lambda-prior"></a></dt>
-<dd><p>Character. Prior family for loadings:</p><ul><li><p><code>"unit_vector"</code> (default): Unit-vector prior distribution proposed by Rey-Sáez et al., 2025 (see details)</p></li>
-<li><p><code>"normal"</code>: Independent normal priors for each factor loading. Normal priors are not available when <code>model="cor"</code>.</p></li>
-</ul></dd>
+<dd><p>Prior on the loadings: <code>"unit_vector"</code> (default), the
+unit-vector prior of Rey-Sáez et al. (2026), or <code>"normal"</code>, independent
+normal priors in the metric of the items (not available for <code>"cor"</code>).</p></dd>
 
 
 <dt id="arg-missing">missing<a class="anchor" aria-label="anchor" href="#arg-missing"></a></dt>
-<dd><p>Character. Method for handling missing data:</p><ul><li><p><code>"listwise"</code> (default): Complete-case analysis (removes rows with any NA).</p></li>
-<li><p><code>"FIML"</code>: Full Information Maximum Likelihood. Uses all available data,
-estimating parameters using the observed data pattern for each case.
-Requires raw data.</p></li>
-</ul></dd>
+<dd><p>Treatment of missing values: <code>"listwise"</code> (default) keeps
+the complete rows, and <code>"FIML"</code> uses every observed value. FIML needs
+<code>data</code>.</p></dd>
 
 
-<dt id="arg-rotate">rotate<a class="anchor" aria-label="anchor" href="#arg-rotate"></a></dt>
-<dd><p>Character. Rotation criterion for post-processing:</p><ul><li><p><code>"varimax"</code> (default): Apply Varimax rotation and RSP alignment.</p></li>
-<li><p><code>"none"</code>: No rotation or alignment applied.</p></li>
-</ul></dd>
-
-
-<dt id="arg-rsp-args">rsp_args<a class="anchor" aria-label="anchor" href="#arg-rsp-args"></a></dt>
-<dd><p>List. Arguments for the efficient RSP alignment algorithm:</p><ul><li><p><code>max_iter</code>: Maximum iterations (default 1000).</p></li>
-<li><p><code>threshold</code>: Convergence threshold (default 1e-6).</p></li>
-</ul></dd>
-
-
-<dt id="arg-loo-args">loo_args<a class="anchor" aria-label="anchor" href="#arg-loo-args"></a></dt>
-<dd><p>List. Arguments passed to <code><a href="https://mc-stan.org/loo/reference/loo.html" class="external-link">loo::loo()</a></code> for leave-one-out cross-validation
-when <code>compute_fit_indices = TRUE</code>. Common arguments include:</p><ul><li><p><code>cores</code>: Number of cores to use for parallelization.</p></li>
-<li><p><code>r_eff</code>: Logical. If TRUE, computes relative effective sample sizes.</p></li>
-</ul></dd>
-
-
-<dt id="arg-factor-scores">factor_scores<a class="anchor" aria-label="anchor" href="#arg-factor-scores"></a></dt>
-<dd><p>Logical. If TRUE, computes and stores factor scores. Requires <code>data</code>.</p></dd>
+<dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
+<dd><p>Estimation method: <code>"mcmc"</code> (default) samples with NUTS,
+<code>"advi"</code> fits automatic differentiation variational inference, and
+<code>"pathfinder"</code> runs Pathfinder.</p></dd>
 
 
 <dt id="arg-backend">backend<a class="anchor" aria-label="anchor" href="#arg-backend"></a></dt>
-<dd><p>Character. Stan interface: <code>"rstan"</code> (default) or <code>"cmdstanr"</code>.</p></dd>
+<dd><p>Stan interface: <code>"auto"</code> (default) takes the first one
+installed among stanli, cmdstanr, stanr and rstan that runs <code>method</code>.
+stanli needs no C++ compiler; the others compile each model once and keep
+it for later sessions (see <code><a href="befa_compile_models.html">befa_compile_models()</a></code>).</p></dd>
+
+
+<dt id="arg-rotate">rotate<a class="anchor" aria-label="anchor" href="#arg-rotate"></a></dt>
+<dd><p><code>"varimax"</code> (default) aligns the draws with Varimax and E-RSP,
+and orders the factors by the variance they explain (F1 explains the
+most); <code>"none"</code> returns the loadings as Stan sampled them.</p></dd>
+
+
+<dt id="arg-rsp-args">rsp_args<a class="anchor" aria-label="anchor" href="#arg-rsp-args"></a></dt>
+<dd><p>List with <code>max_iter</code> (default 1000) and <code>threshold</code>
+(default 1e-6) for <code><a href="rsp_align.html">rsp_align()</a></code>.</p></dd>
 
 
 <dt id="arg-prior">prior<a class="anchor" aria-label="anchor" href="#arg-prior"></a></dt>
-<dd><p>Named list. User-defined prior hyperparameters (override defaults):</p><ul><li><p><code>xi</code>: Repulsion parameter (unit_vector prior). Default: <code>100</code>. <strong>Not recommended to
-be modified by the user</strong>.</p></li>
-<li><p><code>nu</code>: c(mean, sd) for intercepts (raw model). Default: <code>c(0, 40)</code> -&gt; N(0, 40).</p></li>
-<li><p><code>sigma</code>: c(df, loc, scale) for residual SDs (cov/raw models). Default: <code>c(3, 0, 2.5)</code> -&gt; half-t(3, 0, 2.5).</p></li>
-<li><p><code>h2</code>: c(alpha, beta) for communalities (unit_vector prior). Default: <code>c(1, 1)</code> -&gt; Beta(1, 1).
-Using this default setting implies a <strong>uniform joint distribution over the factor loadings</strong> when <code>lambda_prior = "unit_vector"</code>.</p></li>
-<li><p><code>lambda</code>: c(mean, sd) for loadings (normal prior). Default: <code>c(0, 10)</code> -&gt; N(0, 10).
-For the unidimensional model, c(alpha, beta) -&gt; Beta(1, 1).</p></li>
-<li><p><code>psi</code>: c(alpha, beta) for uniquenesses (normal prior). Default: <code>c(0.5, 0.5)</code> -&gt; InvGamma(0.5, 0.5).</p></li>
-</ul></dd>
+<dd><p>Named list of prior hyperparameters that replace the defaults
+(see Details): <code>xi</code>, <code>h2</code>, <code>lambda</code>, <code>psi</code>, <code>sigma</code> and <code>nu</code>.</p></dd>
+
+
+<dt id="arg-prior-only">prior_only<a class="anchor" aria-label="anchor" href="#arg-prior-only"></a></dt>
+<dd><p>Logical. Draw from the prior alone, leaving the
+likelihood out (default <code>FALSE</code>), to see what the priors imply for the
+loadings, the communalities or the omega coefficients. The data still
+set the number of items and their names, the scale of the normal prior
+and the starting values, and the draws are aligned as usual. The fit
+indices, the factor scores and the comparison of the models need the
+likelihood, so they are skipped.</p></dd>
+
+
+<dt id="arg-factor-scores">factor_scores<a class="anchor" aria-label="anchor" href="#arg-factor-scores"></a></dt>
+<dd><p>Logical. Draw the factor scores of every person (see
+<code><a href="befa_factor_scores.html">befa_factor_scores()</a></code>); needs <code>data</code>. The draws follow <code>seed</code>.</p></dd>
 
 
 <dt id="arg-compute-fit-indices">compute_fit_indices<a class="anchor" aria-label="anchor" href="#arg-compute-fit-indices"></a></dt>
-<dd><p>Logical. If TRUE (default), computes Bayesian fit indices after estimation.</p></dd>
+<dd><p>Logical. Compute the Bayesian fit indices and
+PSIS-LOO (see <code><a href="befa_fit_measures.html">befa_fit_measures()</a></code>); needs <code>data</code>. Outside the
+correlation model, this fits the null model with the same backend and
+method.</p></dd>
 
 
 <dt id="arg-compute-reliability">compute_reliability<a class="anchor" aria-label="anchor" href="#arg-compute-reliability"></a></dt>
-<dd><p>Logical. If TRUE (default), computes Omega reliability coefficients.</p></dd>
+<dd><p>Logical. Compute the omega coefficients (see
+<code><a href="befa_reliability.html">befa_reliability()</a></code>).</p></dd>
+
+
+<dt id="arg-loo-args">loo_args<a class="anchor" aria-label="anchor" href="#arg-loo-args"></a></dt>
+<dd><p>List with <code>r_eff</code> and <code>cores</code> for the PSIS-LOO of the fit
+indices.</p></dd>
+
+
+<dt id="arg-compare">compare<a class="anchor" aria-label="anchor" href="#arg-compare"></a></dt>
+<dd><p>Logical. With several values of <code>n_factors</code>, compare the
+models with <code><a href="befa_compare.html">befa_compare()</a></code> (default <code>TRUE</code>). Ignored with one value.</p></dd>
+
+
+<dt id="arg-compare-criteria">compare_criteria<a class="anchor" aria-label="anchor" href="#arg-compare-criteria"></a></dt>
+<dd><p>Tables of the comparison: any of <code>"fit"</code>, <code>"loo"</code>,
+<code>"ic"</code> and <code>"evidence"</code>. The default <code>c("fit", "loo", "ic")</code> reuses the
+quantities every fit already has; add <code>"evidence"</code> for the model evidence
+and the posterior model probabilities from bridge sampling. <code>"fit"</code> needs
+<code>compute_fit_indices = TRUE</code>.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>Logical. If TRUE (default), prints progress messages.</p></dd>
+<dd><p>Logical. Show the progress bar, the convergence checks and
+other messages.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional arguments passed to Stan sampler (iter, chains, warmup, seed, etc.).</p></dd>
+<dd><p>Options of the estimation method. MCMC takes <code>chains</code> (default
+4), <code>parallel_chains</code> (chains that run at once; default up to 4, leaving
+two cores free), <code>iter_warmup</code> and <code>iter_sampling</code> (default 1000 each),
+<code>adapt_delta</code> (0.9), <code>max_treedepth</code> (15), <code>seed</code>, <code>refresh</code> (iterations
+between progress updates; <code>0</code> hides the progress bar) and <code>init</code>; the
+rstan names <code>iter</code> (warmup included), <code>warmup</code>, <code>cores</code> and <code>control</code> are
+also accepted. ADVI takes <code>algorithm</code> (<code>"meanfield"</code> or <code>"fullrank"</code>),
+<code>iter</code>, <code>draws</code>, <code>tol_rel_obj</code>, <code>seed</code>, <code>refresh</code> and <code>init</code>; Pathfinder
+takes <code>draws</code>, <code>num_paths</code>, <code>iter</code>, <code>psis_resample</code>, <code>seed</code>, <code>refresh</code>
+and <code>init</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An object of class <code>befa</code> containing:</p><ul><li><p><code>stanfit</code>: The Stan fit object with aligned posterior samples.</p></li>
-<li><p><code>stan_data</code>: Data list passed to Stan.</p></li>
-<li><p><code>n_factors</code>, <code>model_type</code>, <code>lambda_prior</code>, <code>rotation</code>: Model specifications.</p></li>
-<li><p><code>missing</code>: Missing data method used (<code>"listwise"</code> or <code>"FIML"</code>).</p></li>
-<li><p><code>has_missing</code>: Logical. Whether the data contained missing values.</p></li>
-<li><p><code>priors_used</code>: Resolved prior hyperparameters.</p></li>
-<li><p><code>options</code>: List with <code>factor_scores</code>, <code>ordered</code>, <code>rsp_args</code>, and <code>loo_args</code>.</p></li>
-<li><p><code>rsp_objective</code>: Final RSP alignment objective value (NA if <code>rotate = "none"</code>).</p></li>
-<li><p><code>call</code>: The matched function call.</p></li>
-<li><p><code>reliability</code>: Omega coefficients (if <code>compute_reliability = TRUE</code>).</p></li>
-<li><p><code>fit_indices</code>: Bayesian fit measures (if <code>compute_fit_indices = TRUE</code>).</p></li>
-</ul></div>
+    <p>An object of class <code>befa</code> with:</p><ul><li><p><code>$draws</code>: A <code>draws_array</code> of the final parameters in the metric of the
+model: <code>Lambda_std</code>, <code>Psi_std</code> and <code>h2</code> for the correlation model;
+<code>Lambda</code>, <code>Psi</code>, <code>sigma</code>, <code>h2</code> and (raw model) <code>nu</code> for the unit-vector
+prior; <code>Lambda</code>, <code>Psi</code> and (raw model) <code>nu</code> for the normal prior. Use
+<code><a href="extract_posterior_draws.html">extract_posterior_draws()</a></code> with <code>metric = "std"</code> for the standardized
+solution.</p></li>
+<li><p><code>$diagnostics</code>: The convergence checks (see the messages after the fit).</p></li>
+<li><p><code>$fit</code>: The method, backend, settings, sampler diagnostics and run times,
+and the draws of the parameters of the Stan program with their log
+densities. Those parameters are not identified and are not meant for
+inference; <code><a href="befa_bridge_sampler.html">befa_bridge_sampler()</a></code> needs them.</p></li>
+<li><p><code>$rsp</code>: The reference loadings, objective and sign and permutation
+vectors of the alignment, and <code>factor_order</code>, the order in which the
+aligned factors were placed (<code>NULL</code> with <code>rotate = "none"</code>).</p></li>
+<li><p><code>$spec</code>, <code>$stan_code</code>, <code>$stan_data</code>, <code>$data</code>: The structure of the model,
+its Stan program, the data passed to Stan and the prepared data.</p></li>
+<li><p><code>$eta</code>: The draws of the factor scores (if <code>factor_scores = TRUE</code>), also
+returned by <code><a href="extract_posterior_draws.html">extract_posterior_draws()</a></code> in every metric.</p></li>
+<li><p><code>$reliability</code>: The omega coefficients (if <code>compute_reliability = TRUE</code>).</p></li>
+<li><p><code>$fit_indices</code>: The fit indices (if <code>compute_fit_indices = TRUE</code>).</p></li>
+<li><p><code>$n_factors</code>, <code>$model_type</code>, <code>$lambda_prior</code>, <code>$missing</code>, <code>$method</code>,
+<code>$backend</code>, <code>$rotation</code>, <code>$priors_used</code>, <code>$options</code> and <code>$call</code>.</p></li>
+</ul><p>With <code>prior_only = TRUE</code>, <code>$draws</code> and everything computed from them
+describe the prior, and <code>$options$prior_only</code> is <code>TRUE</code>.</p>
+<p>With several values of <code>n_factors</code>, an object of class <code>befa_list</code>: a list
+with one <code>befa</code> object per model, named <code>nf1</code>, <code>nf2</code>, ... after its number
+of factors. Each fit is the one <code>befa()</code> returns for that number of factors
+and the same <code>seed</code>; the data, the saturated model and the null model of
+the fit indices are computed once. Its attributes are <code>"n_factors"</code> (those
+fitted), <code>"comparison"</code> (the result of <code><a href="befa_compare.html">befa_compare()</a></code>, or <code>NULL</code>),
+<code>"null_model"</code>, <code>"call"</code> and <code>"failed"</code> (the error of each model that could
+not be fitted; the others are kept). See <code><a href="summary.befa_list.html">summary.befa_list()</a></code>.</p>
+    </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong><em>The Factor Model</em></strong></p>
-<p>The function estimates a linear factor model where each observed vector \(\mathbf{y}_i\)
-is decomposed as:
-$$\mathbf{y}_i = \boldsymbol{\nu} + \mathbf{\Lambda} \cdot \boldsymbol{\eta}_i + \boldsymbol{\epsilon}_i$$</p>
-<p>where:</p><ul><li><p>\(\mathbf{y}_i\) is a \(J\)-dimensional observed response vector.</p></li>
-<li><p>\(\boldsymbol{\nu}\) is a \(J \times 1\) vector of intercepts.</p></li>
-<li><p>\(\mathbf{\Lambda}\) is the \(J \times M\) matrix of factor loadings.</p></li>
-<li><p>\(\boldsymbol{\eta}_i \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_M)\) represents the
-latent factors.</p></li>
-<li><p>\(\boldsymbol{\epsilon}_i \sim \mathcal{N}(\mathbf{0}, \mathbf{\Psi})\) represents
-the idiosyncratic residuals (uniquenesses), with \(\mathbf{\Psi}\) being a diagonal matrix.</p></li>
-</ul><p>Under the assumption of no missing data (or using listwise deletion), the marginal
-distribution of the observed data is:
-$$\mathbf{y}_i \mid \boldsymbol{\nu}, \mathbf{\Lambda}, \mathbf{\Psi} \sim \mathcal{MVN}(\boldsymbol{\nu}, \mathbf{\Sigma})$$</p>
-<p>where \(\mathbf{\Sigma} = \mathbf{\Lambda}\cdot\mathbf{\Lambda}^\top + \mathbf{\Psi}\)
-is the model-implied covariance matrix.</p>
-<p><strong><em>Model Parameterizations</em></strong></p>
-<p>The <code>befa</code> function allows users to fit different versions of the marginal model
-through the following parameterizations:</p><ul><li><p><strong>Correlation Model</strong> (<code>model = "cor"</code>):
-This parameterization assumes the observed data are standardized; thus, the
-intercept vector \(\boldsymbol{\nu}\) is not estimated. The model-implied
-covariance matrix \(\mathbf{\Sigma}\) simplifies to the model-implied
-correlation matrix \(\mathbf{R}\), decomposed as:
-$$\mathbf{R} = \mathbf{\Lambda} \cdot \mathbf{\Lambda}^\top + \mathbf{\Psi}$$
-where \(\mathbf{\Lambda}\) contains the standardized factor loadings and
-\(\mathbf{\Psi}\) represents the proportion of unique variance (uniquenesses).
-Since the elements of \(\mathbf{\Lambda}\) are constrained to the range
-\([-1, 1]\) and are mutually dependent (as the diagonal elements of \(\mathbf{R}\)
-must sum to 1), <code>lambda_prior = "normal"</code> is not available. Instead, the
-unit-vector prior (<code>lambda_prior = "unit_vector"</code>) is employed to ensure
-a valid joint distribution by accounting for this dependency.</p></li>
-<li><p><strong>Covariance Model</strong> (<code>model = "cov"</code>):
-This model focuses on the covariance structure while assuming the intercept
-vector \(\boldsymbol{\nu}\) is zero. It can be implemented in two ways:</p><ul><li><p><em>Standardized Structure with Scale</em>: When using <code>lambda_prior = "unit_vector"</code>,
-the model introduces a vector of marginal standard deviations \(\boldsymbol{\sigma}\).
-The covariance matrix is reconstructed by scaling the standardized structure:
-$$\mathbf{\Sigma} = \mathbf{D}_{\sigma} \cdot (\mathbf{\Lambda} \cdot \mathbf{\Lambda}^\top + \mathbf{\Psi}) \cdot \mathbf{D}_{\sigma}$$
-where \(\mathbf{D}_{\sigma} = \text{diag}(\boldsymbol{\sigma})\) and
-\(\mathbf{\Lambda}\) remains in the correlation metric.</p></li>
-<li><p><em>Unstandardized (Metric) Structure</em>: When using <code>lambda_prior = "normal"</code>,
-the loadings are estimated directly in the scale of the observed variables.
-The scale is embedded within \(\mathbf{\Lambda}\), and the covariance
-matrix follows the classical fundamental equation:
-$$\mathbf{\Sigma} = \mathbf{\Lambda} \cdot \mathbf{\Lambda}^\top + \mathbf{\Psi}$$
-where \(\mathbf{\Psi}\) represents uniquenesses in the original variance scale.</p></li>
-</ul></li>
-<li><p><strong>Full Unstandardized Model</strong> (<code>model = "raw"</code>):
-Unlike the previous parameterizations, this model estimates the full marginal
-distribution of the observed data, which includes estimating the intercept
-vector \(\boldsymbol{\nu}\) (i.e., the item means). The covariance structure
-\(\mathbf{\Sigma}\) is modeled exactly as in the Covariance Model
-(<code>model = "cov"</code>). Depending on the <code>lambda_prior</code> selected, the covariance
-matrix is reconstructed either by scaling a standardized factor structure
-(<code>lambda_prior = "unit_vector"</code>) or by estimating the loadings directly in
-the original metric (<code>lambda_prior = "normal"</code>).</p></li>
-</ul><p><strong><em>Prior distributions</em></strong></p>
-<p>The following arguments allow users to specify the prior distributions for the
-model parameters. The exact parameters estimated depend on the chosen <code>model</code>
-and <code>lambda_prior</code>.</p><ul><li><p><strong>Unit-Vector Prior for Loadings</strong> (<code>lambda_prior = "unit_vector"</code>):
-Rather than placing priors directly on the individual loadings, the user
-only needs to specify a prior on the communality, \(h_j^2 \sim \text{Beta}(\alpha, \beta)\),
-which represents the proportion of variance explained by the factors. This prior
-is coherently translated to the factor loadings via the decomposition
-\(\boldsymbol{\lambda}_j = \sqrt{h_j^2} \cdot \mathbf{z}_j\), where \(\mathbf{z}_j\)
-is a vector uniformly distributed on the unit hypersphere. <strong>By default (using a
-\(\text{Beta}(1, 1)\) prior on the communalities), this approach implicitly
-assumes a uniform joint distribution over the valid space of the factor loadings.</strong> This accounts for the dependency among loadings and strictly prevents
-Heywood cases (negative residual variances). See Rey-Sáez et al. (2025) for details.</p></li>
-<li><p><strong>Normal Prior for Loadings</strong> (<code>lambda_prior = "normal"</code>):
-This approach assigns standard independent normal priors directly to each loading:
-\(\lambda_{jm} \sim \mathcal{N}(\mu_\lambda, \sigma_\lambda)\). While intuitive
-and commonly used, it does not constrain the variance partitioning and is
-unavailable for the Correlation Model (<code>model = "cor"</code>).</p></li>
-<li><p><strong>Prior for Uniquenesses</strong> (\(\mathbf{\Psi}\)):
-This prior is only required when using <code>lambda_prior = "normal"</code> in the
-Covariance (<code>"cov"</code>) or Full Unstandardized (<code>"raw"</code>) models. It defines the
-prior distribution for the residual variances, \(\psi_{jj}\), which follow
-an inverse-gamma distribution: \(\psi_{jj} \sim \mathcal{IG}(\alpha, \beta)\).
-<em>(Note: When using <code>lambda_prior = "unit_vector"</code>, this prior is ignored
-because the uniquenesses in the standardized structure are deterministically
-defined by the communality as \(1 - h_j^2\)).</em></p></li>
-<li><p><strong>Prior for Scale Parameters</strong> (\(\boldsymbol{\sigma}\)):
-This prior is only used when scaling the standardized structure back to the
-original metric (i.e., using <code>lambda_prior = "unit_vector"</code> with <code>model = "cov"</code>
-or <code>model = "raw"</code>). It assigns a Student-t prior distribution to the marginal
-standard deviations of each observed variable, \(\sigma_j\):
-\(\sigma_j \sim \text{Student-t}(\nu_\sigma, \mu_\sigma, \sigma_\sigma)\).</p></li>
-<li><p><strong>Prior for Intercepts</strong> (\(\boldsymbol{\nu}\)):
-This prior is exclusively used in the Full Unstandardized Model (<code>model = "raw"</code>),
-regardless of the chosen <code>lambda_prior</code>. It assigns a normal prior distribution
-to the item means, \(\nu_j\): \(\nu_j \sim \mathcal{N}(\mu_\nu, \sigma_\nu)\).</p></li>
-</ul></div>
+    <p><strong><em>The factor model</em></strong></p>
+<p>Each observed vector is \(\mathbf{y}_i = \boldsymbol{\nu} +
+\mathbf{\Lambda} \boldsymbol{\eta}_i + \boldsymbol{\epsilon}_i\), with
+\(\boldsymbol{\eta}_i \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_M)\) and
+\(\boldsymbol{\epsilon}_i \sim \mathcal{N}(\mathbf{0}, \mathbf{\Psi})\),
+so that \(\mathbf{y}_i \sim \mathcal{N}(\boldsymbol{\nu},
+\mathbf{\Lambda}\mathbf{\Lambda}^\top + \mathbf{\Psi})\). The correlation
+model fits the standardized items (\(\boldsymbol{\nu} = \mathbf{0}\), unit
+variances), the covariance model the centered items, and the raw model
+also estimates the means.</p>
+<p><strong><em>Prior distributions</em></strong></p><ul><li><p>Unit-vector prior: each row of the standardized loadings is
+\(\sqrt{h^2_j}\,\mathbf{z}_j / \lVert \mathbf{z}_j \rVert\), with a
+direction uniform on the sphere and a communality
+\(h^2_j \sim \text{Beta}(a, b)\) (<code>h2</code>). By default, \(a\) and
+\(b\) depend on the numbers of items \(J\) and of factors \(M\):
+with \(\mu_1 = \sqrt{M / (J + 1)}\) and \(\mu_2 = \sqrt{M (M + 2) /
+  ((J + 1)(J + 3))}\), the mean and second moment of \(h^2_j\),
+\(a = \mu_1 s\) and \(b = (1 - \mu_1) s\), with \(s = (\mu_1 -
+  \mu_2) / (\mu_2 - \mu_1^2)\). Then every correlation the model implies
+has the second and fourth moments of a correlation under the LKJ(1)
+prior, uniform on the \(J \times J\) correlation matrices, whatever
+the number of factors, so a model with more factors does not expect
+weaker correlations a priori (with uniform communalities, their SD is
+\(1 / (2\sqrt{M})\)), which would favour it in the comparison of
+models. <code>h2 = c(1, 1)</code> gives uniform communalities. The norm of
+\(\mathbf{z}_j\)
+has density proportional to \(\lVert \mathbf{z}_j \rVert^{\xi}
+  e^{-\lVert \mathbf{z}_j \rVert^2/2}\) (<code>xi</code>, default 100), which keeps it
+away from zero; it does not affect the loadings. With one factor, each
+loading follows a Beta prior scaled to (-1, 1) (<code>lambda</code>, default
+<code>c(1, 1)</code>). The uniquenesses are \(1 - h^2_j\), so Heywood cases cannot
+occur. Outside the correlation model, the item standard deviations
+\(\sigma_j\) follow a half-Student-t (<code>sigma</code>, default <code>c(3, 0, 2.5)</code>).</p></li>
+<li><p>Normal prior (covariance and raw models): \(\lambda_{jm} \sim
+  \mathcal{N}(m s_j, s\, s_j)\) and \(\psi_j \sim \text{Inv-Gamma}(a,
+  b\, s_j^2)\), where \(s_j\) is the standard deviation of item j (<code>lambda</code>,
+default <code>c(0, 10)</code>; <code>psi</code>, default <code>c(0.5, 0.5)</code>). Scaling by \(s_j\)
+makes the prior independent of the units of the items.</p></li>
+<li><p>Means (raw model): \(\nu_j \sim \mathcal{N}(m, s)\) (<code>nu</code>, default
+<code>c(0, 40)</code>).</p></li>
+</ul><p><strong><em>Estimation</em></strong></p>
+<p>The Stan program is generated for the structure of the model and compiled
+once per backend. Its likelihood uses the Woodbury identity, whose cost
+grows with the number of items times the number of factors instead of the
+cube of the number of items; under FIML, the rows are grouped by the items
+they observe. Each chain runs in its own background process, starting from
+the maximum-likelihood EFA that <code><a href="https://rdrr.io/r/stats/factanal.html" class="external-link">stats::factanal()</a></code> computes, and the
+convergence checks use the aligned parameters only.</p>
+    </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Garnier-Villarreal, M., &amp; Jorgensen, T. D. (2020). Adapting fit indices for Bayesian
-structural equation modeling: Comparison to maximum likelihood.
-<em>Psychological methods, 25</em>(1), 46–70. <a href="https://doi.org/10.1037/met0000224" class="external-link">https://doi.org/10.1037/met0000224</a></p>
-<p>Holzinger, K. J., and F. A. Swineford. 1939. <em>A Study of Factor Analysis:
-The Stability of a Bi-Factor Solution.</em> Supplementary Educational Monograph 48.
-Chicago: University of Chicago Press.</p>
-<p>Rey-Sáez, R., Franco-Martínez, A., Revuelta, J., &amp; Vadillo, M. A. (2025).
-<em>A Unified Framework for Psychometrics in Experimental Psychology: The Standardized
-Generalized Hierarchical Factor Model</em>. PsyArXiv. <a href="https://doi.org/10.31234/osf.io/gv6k7_v1" class="external-link">https://doi.org/10.31234/osf.io/gv6k7_v1</a></p>
-<p>Rey-Sáez, R. &amp; Revuelta, J. (2026). <em>An Efficient
-Rotation-Sign-Permutation Algorithm to Solve Rotational Indeterminacy in
-Bayesian Exploratory Factor Analysis</em>. PsyArXiv.
-<a href="https://doi.org/10.31234/osf.io/6drsw_v1" class="external-link">https://doi.org/10.31234/osf.io/6drsw_v1</a></p>
+    <p>Lewandowski, D., Kurowicka, D., &amp; Joe, H. (2009). Generating random
+correlation matrices based on vines and extended onion method. <em>Journal of
+Multivariate Analysis, 100</em>(9), 1989-2001.
+<a href="https://doi.org/10.1016/j.jmva.2009.04.008" class="external-link">doi:10.1016/j.jmva.2009.04.008</a></p>
+<p>Rey-Sáez, R., Franco-Martínez, A., Revuelta, J., &amp; Vadillo, M. A. (2026).
+A unified framework for psychometrics in experimental psychology: The
+standardized generalized hierarchical factor model. <em>Psychological
+Methods</em>. Advance online publication. <a href="https://doi.org/10.1037/met0000846" class="external-link">doi:10.1037/met0000846</a></p>
+<p>Rey-Sáez, R., &amp; Revuelta, J. (2026). An efficient rotation-sign-permutation
+algorithm to solve rotational indeterminacy in Bayesian exploratory factor
+analysis. <em>Bayesian Analysis</em>. Advance publication.
+<a href="https://doi.org/10.1214/26-BA1611" class="external-link">doi:10.1214/26-BA1611</a></p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Fit Bayesian EFA model to the famous Grant-White School Data (Holzinger &amp; Swineford, 1939)</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu">befa</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>,</span></span>
-<span class="r-in"><span>  n_factors <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>  model <span class="op">=</span> <span class="st">"cor"</span>,</span></span>
-<span class="r-in"><span>  lambda_prior <span class="op">=</span> <span class="st">"unit_vector"</span>,</span></span>
-<span class="r-in"><span>  rotate <span class="op">=</span> <span class="st">"varimax"</span>,</span></span>
-<span class="r-in"><span>  factor_scores <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  compute_fit_indices <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  compute_reliability <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  backend <span class="op">=</span> <span class="st">"rstan"</span>,</span></span>
-<span class="r-in"><span>  iter_sampling <span class="op">=</span> <span class="fl">1000</span>,</span></span>
-<span class="r-in"><span>  iter_warmup <span class="op">=</span> <span class="fl">1000</span>,</span></span>
-<span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  parallel_chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">17</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">befa</span><span class="op">(</span><span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="extract_posterior_draws.html">extract_posterior_draws</a></span><span class="op">(</span><span class="va">fit</span>, pars <span class="op">=</span> <span class="st">"Lambda_std"</span>, format <span class="op">=</span> <span class="st">"rvars"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="posterior_summaries.html">posterior_summaries</a></span><span class="op">(</span><span class="va">fit</span>, pars <span class="op">=</span> <span class="st">"h2"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Posterior draws of model parameters</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="extract_posterior_draws.html">extract_posterior_draws</a></span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"Lambda"</span>, format <span class="op">=</span> <span class="st">"matrix"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># One model per number of factors, compared</span></span></span>
+<span class="r-in"><span><span class="va">fits</span> <span class="op">&lt;-</span> <span class="fu">befa</span><span class="op">(</span><span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fits</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fits</span><span class="op">$</span><span class="va">nf2</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A draws_matrix: 1000 iterations, 4 chains, and 27 variables</span></span></span>
-<span class="r-in"><span><span class="co">#     variable</span></span></span>
-<span class="r-in"><span><span class="co"># draw Lambda[1,1] Lambda[2,1] Lambda[3,1] Lambda[4,1] Lambda[5,1] Lambda[6,1]</span></span></span>
-<span class="r-in"><span><span class="co">#   1         0.63        0.50        0.66       0.053     0.02543        0.19</span></span></span>
-<span class="r-in"><span><span class="co">#   2         0.62        0.48        0.68       0.132     0.01635        0.11</span></span></span>
-<span class="r-in"><span><span class="co">#   3         0.55        0.43        0.69       0.199     0.00023        0.17</span></span></span>
-<span class="r-in"><span><span class="co">#   4         0.44        0.42        0.55       0.096    -0.00680        0.14</span></span></span>
-<span class="r-in"><span><span class="co">#   5         0.59        0.51        0.69       0.143    -0.00072        0.22</span></span></span>
-<span class="r-in"><span><span class="co">#   6         0.65        0.42        0.57       0.075     0.03311        0.17</span></span></span>
-<span class="r-in"><span><span class="co">#   7         0.58        0.49        0.74       0.106    -0.00305        0.20</span></span></span>
-<span class="r-in"><span><span class="co">#   8         0.69        0.42        0.73       0.084     0.07283        0.19</span></span></span>
-<span class="r-in"><span><span class="co">#   9         0.45        0.45        0.64       0.115     0.00454        0.15</span></span></span>
-<span class="r-in"><span><span class="co">#   10        0.61        0.49        0.64       0.093     0.06957        0.19</span></span></span>
-<span class="r-in"><span><span class="co"># # ... with 3990 more draws, and 21 more variables</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fast summaries using rvars format</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="extract_posterior_draws.html">extract_posterior_draws</a></span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"Lambda"</span>, format <span class="op">=</span> <span class="st">"rvars"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A draws_rvars: 1000 iterations, 4 chains, and 1 variables</span></span></span>
-<span class="r-in"><span><span class="co"># $Lambda: rvar&lt;1000,4&gt;[9,3] mean ± sd:</span></span></span>
-<span class="r-in"><span><span class="co">#       [,1]            [,2]            [,3]</span></span></span>
-<span class="r-in"><span><span class="co">#  [1,]  0.594 ± 0.063   0.313 ± 0.048   0.122 ± 0.060</span></span></span>
-<span class="r-in"><span><span class="co">#  [2,]  0.459 ± 0.062   0.130 ± 0.054  -0.038 ± 0.067</span></span></span>
-<span class="r-in"><span><span class="co">#  [3,]  0.648 ± 0.063   0.076 ± 0.048   0.108 ± 0.054</span></span></span>
-<span class="r-in"><span><span class="co">#  [4,]  0.110 ± 0.039   0.833 ± 0.024   0.073 ± 0.040</span></span></span>
-<span class="r-in"><span><span class="co">#  [5,]  0.029 ± 0.037   0.862 ± 0.024   0.068 ± 0.038</span></span></span>
-<span class="r-in"><span><span class="co">#  [6,]  0.156 ± 0.040   0.809 ± 0.025   0.062 ± 0.041</span></span></span>
-<span class="r-in"><span><span class="co">#  [7,] -0.053 ± 0.050   0.099 ± 0.048   0.681 ± 0.077</span></span></span>
-<span class="r-in"><span><span class="co">#  [8,]  0.171 ± 0.065   0.075 ± 0.046   0.693 ± 0.074</span></span></span>
-<span class="r-in"><span><span class="co">#  [9,]  0.401 ± 0.071   0.165 ± 0.049   0.492 ± 0.067</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Full posterior summaries</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="posterior_summaries.html">posterior_summaries</a></span><span class="op">(</span><span class="va">befa_fit</span>, pars <span class="op">=</span> <span class="st">"h2"</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A tibble: 9 × 10</span></span></span>
-<span class="r-in"><span><span class="co">#   variable  mean median     sd    mad    q5   q95  rhat ess_bulk ess_tail</span></span></span>
-<span class="r-in"><span><span class="co">#   &lt;chr&gt;    &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span></span>
-<span class="r-in"><span><span class="co"># 1 h2[1]    0.476  0.474 0.0645 0.0622 0.370 0.584 1.00     4808.    2810.</span></span></span>
-<span class="r-in"><span><span class="co"># 2 h2[2]    0.240  0.237 0.0569 0.0568 0.148 0.338 1.00     4910.    2645.</span></span></span>
-<span class="r-in"><span><span class="co"># 3 h2[3]    0.447  0.442 0.0791 0.0770 0.325 0.582 1.00     4352.    2399.</span></span></span>
-<span class="r-in"><span><span class="co"># 4 h2[4]    0.715  0.717 0.0364 0.0356 0.654 0.774 1.00     5036.    2427.</span></span></span>
-<span class="r-in"><span><span class="co"># 5 h2[5]    0.751  0.752 0.0386 0.0384 0.686 0.812 1.00     5169.    3079.</span></span></span>
-<span class="r-in"><span><span class="co"># 6 h2[6]    0.687  0.688 0.0358 0.0360 0.626 0.743 1.00     4945.    2674.</span></span></span>
-<span class="r-in"><span><span class="co"># 7 h2[7]    0.486  0.479 0.103  0.0990 0.332 0.669 1.00     3504.    2121.</span></span></span>
-<span class="r-in"><span><span class="co"># 8 h2[8]    0.527  0.523 0.0873 0.0846 0.390 0.674 1.00     3800.    2562.</span></span></span>
-<span class="r-in"><span><span class="co"># 9 h2[9]    0.442  0.441 0.0560 0.0549 0.350 0.533 1.000    4101.    2681.</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # Model summaries (inspired in psych package output)</span></span></span>
-<span class="r-in"><span><span class="co"># summary(befa_fit, cutoff = 0.3, signif_stars = TRUE)</span></span></span>
-<span class="r-in"><span><span class="co">#</span></span></span>
-<span class="r-in"><span><span class="co"># Table 1. Factor Loadings (Pattern Matrix)</span></span></span>
-<span class="r-in"><span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗</span></span></span>
-<span class="r-in"><span><span class="co"># Variable       F1     F2     F3    h2    u2  Rhat  EssBulk  EssTail</span></span></span>
-<span class="r-in"><span><span class="co"># ———————————————————————————————————————————————————————————————————</span></span></span>
-<span class="r-in"><span><span class="co"># Item_1      0.59*  0.31*         0.47  0.53  1.00     3458     2849</span></span></span>
-<span class="r-in"><span><span class="co"># Item_2      0.46*                0.23  0.77  1.00     4053     2741</span></span></span>
-<span class="r-in"><span><span class="co"># Item_3      0.65*                0.44  0.56  1.00     4146     2274</span></span></span>
-<span class="r-in"><span><span class="co"># Item_4             0.83*         0.71  0.29  1.00     4156     2607</span></span></span>
-<span class="r-in"><span><span class="co"># Item_5             0.86*         0.75  0.25  1.00     4179     2983</span></span></span>
-<span class="r-in"><span><span class="co"># Item_6             0.81*         0.68  0.32  1.00     4291     2817</span></span></span>
-<span class="r-in"><span><span class="co"># Item_7                    0.68*  0.48  0.52  1.00     3343     2081</span></span></span>
-<span class="r-in"><span><span class="co"># Item_8                    0.69*  0.52  0.48  1.00     3614     2593</span></span></span>
-<span class="r-in"><span><span class="co"># Item_9      0.40*         0.49*  0.43  0.57  1.00     3014     2757</span></span></span>
-<span class="r-in"><span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗</span></span></span>
-<span class="r-in"><span><span class="co"># Note: varimax rotation applied. Diagnostics show worst-case values</span></span></span>
-<span class="r-in"><span><span class="co"># across factors (max Rhat, min ESS). The 3 latent factors accounted</span></span></span>
-<span class="r-in"><span><span class="co"># for 52.2% of total variance. (*) 95% Credible Interval excludes 0.</span></span></span>
-<span class="r-in"><span><span class="co"># Loadings with absolute values &lt; 0.30 are hidden.</span></span></span>
-<span class="r-in"><span><span class="co">#</span></span></span>
-<span class="r-in"><span><span class="co"># Table 2. Bayesian Fit Measures</span></span></span>
-<span class="r-in"><span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗</span></span></span>
-<span class="r-in"><span><span class="co"># Index         Estimate     SD    CI_Low   CI_High</span></span></span>
-<span class="r-in"><span><span class="co"># —————————————————————————————————————————————————</span></span></span>
-<span class="r-in"><span><span class="co"># Chi2             47.75   7.24     35.81     63.71</span></span></span>
-<span class="r-in"><span><span class="co"># Chi2_ppp          0.12</span></span></span>
-<span class="r-in"><span><span class="co"># Chi2_Null       918.85   0.00    918.85    918.85</span></span></span>
-<span class="r-in"><span><span class="co"># BRMSEA            0.06   0.02      0.00      0.09</span></span></span>
-<span class="r-in"><span><span class="co"># BGamma            0.99   0.01      0.98      1.00</span></span></span>
-<span class="r-in"><span><span class="co"># Adj_BGamma        0.97   0.02      0.93      1.00</span></span></span>
-<span class="r-in"><span><span class="co"># BMc               0.98   0.01      0.96      1.00</span></span></span>
-<span class="r-in"><span><span class="co"># SRMR              0.05   0.01      0.03      0.06</span></span></span>
-<span class="r-in"><span><span class="co"># BCFI              0.99   0.01      0.97      1.00</span></span></span>
-<span class="r-in"><span><span class="co"># BTLI              0.99   0.02      0.93      1.00</span></span></span>
-<span class="r-in"><span><span class="co"># ELPD          -3416.93  42.49  -3500.21  -3333.64</span></span></span>
-<span class="r-in"><span><span class="co"># LOOIC          6833.85  84.98   6667.29   7000.42</span></span></span>
-<span class="r-in"><span><span class="co"># p_loo            25.58   1.82     22.01     29.14</span></span></span>
-<span class="r-in"><span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗</span></span></span>
-<span class="r-in"><span><span class="co"># Note: Intervals are 95% Credible Intervals. PPP:</span></span></span>
-<span class="r-in"><span><span class="co"># Posterior Predictive p-value (Ideal &gt; .05).</span></span></span>
-<span class="r-in"><span><span class="co"># p_loo/LOOIC derived from PSIS-LOO.</span></span></span>
-<span class="r-in"><span><span class="co">#</span></span></span>
-<span class="r-in"><span><span class="co"># Table 3. Factor Reliability (Coefficient Omega)</span></span></span>
-<span class="r-in"><span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗</span></span></span>
-<span class="r-in"><span><span class="co"># Factor    Estimate    SD  CI_Low  CI_High</span></span></span>
-<span class="r-in"><span><span class="co"># —————————————————————————————————————————</span></span></span>
-<span class="r-in"><span><span class="co"># F1            0.60  0.04    0.52     0.67</span></span></span>
-<span class="r-in"><span><span class="co"># F2            0.73  0.02    0.69     0.76</span></span></span>
-<span class="r-in"><span><span class="co"># F3            0.55  0.04    0.45     0.62</span></span></span>
-<span class="r-in"><span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗</span></span></span>
-<span class="r-in"><span><span class="co"># Full Scale Omega Total: 0.84 [0.82,</span></span></span>
-<span class="r-in"><span><span class="co"># 0.86]. Omega coefficients use the full</span></span></span>
-<span class="r-in"><span><span class="co"># posterior distribution.</span></span></span>
+<span class="r-in"><span><span class="co"># What the priors imply, before seeing the data</span></span></span>
+<span class="r-in"><span><span class="va">prior_fit</span> <span class="op">&lt;-</span> <span class="fu">befa</span><span class="op">(</span><span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, prior_only <span class="op">=</span> <span class="cn">TRUE</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">prior_fit</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
@@ -459,7 +363,7 @@ Bayesian Exploratory Factor Analysis</em>. PsyArXiv.
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

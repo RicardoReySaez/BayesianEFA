@@ -1,24 +1,34 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/404.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/LICENSE-text.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/RELEASING.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/articles/alignment.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/articles/getting_started.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/articles/index.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/articles/migrating_to_0.2.0.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/authors.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/index.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/news/index.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/BayesianEFA-package.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/HS_data.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa_bridge_sampler.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa_clear_cache.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa_compare.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa_compile_models.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa_factor_scores.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa_fit_measures.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/befa_reliability.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/extract_posterior_draws.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/index.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/posterior_summaries.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/print.befa_comparison.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/print.befa_fitmeasures.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/print.befa_list.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/print.summary.befa.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/print.summary.befa_list.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/rsp_align.html</loc></url>
 <url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/summary.befa.html</loc></url>
+<url><loc>https://ricardoreysaez.github.io/BayesianEFA/reference/summary.befa_list.html</loc></url>
 </urlset>
 

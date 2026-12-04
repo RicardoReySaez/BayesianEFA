@@ -1,11 +1,9 @@
-# Summary and Print Methods for BEFA Objects
+# Summarize BEFA Results
 
-Methods to summarize and display results from Bayesian Exploratory
-Factor Analysis.
-
-Computes posterior summaries for a fitted Bayesian EFA model, including
-point estimates, credible intervals, and convergence diagnostics for
-factor loadings.
+Summarises the standardized solution of a fitted model: the posterior
+means of the aligned loadings, their communalities and uniquenesses, the
+convergence of each item and the variance each factor explains, followed
+by the fit indices and the omega coefficients when the fit holds them.
 
 ## Usage
 
@@ -15,8 +13,9 @@ summary(
   object,
   probs = c(0.025, 0.975),
   cutoff = 0,
-  sort = FALSE,
+  sort = TRUE,
   signif_stars = FALSE,
+  name_width = 8L,
   ...
 )
 ```
@@ -30,22 +29,31 @@ summary(
 
 - probs:
 
-  Numeric vector of length 2. Quantiles for credible intervals (default:
-  0.025, 0.975).
+  Numeric vector of length 2 with the quantiles of the credible
+  intervals (default `c(0.025, 0.975)`).
 
 - cutoff:
 
-  Numeric. Loadings with absolute value below this threshold are hidden
-  in print output.
+  Loadings whose absolute posterior mean is below `cutoff` are hidden
+  when printing.
 
 - sort:
 
-  Logical. If TRUE, items are sorted by their primary factor loading.
+  Logical. If `TRUE` (default), the items are grouped by the factor of
+  their largest loading, from the largest loading to the smallest within
+  each factor, as `psych::fa.sort()` does. The factors themselves are
+  always ordered by the variance they explain.
 
 - signif_stars:
 
-  Logical. If TRUE, marks loadings whose CI excludes zero with an
-  asterisk.
+  Logical. Mark the loadings whose credible interval excludes zero with
+  an asterisk.
+
+- name_width:
+
+  Width of the column of item names when printing (default 8, so the
+  table keeps its width). Longer names are shortened in the middle,
+  which keeps their start and end.
 
 - ...:
 
@@ -53,52 +61,30 @@ summary(
 
 ## Value
 
-A `summary.befa` object containing:
+A `summary.befa` object with:
 
-- `estimates`: Data frame with loadings, h2, u2, and diagnostics per
-  item.
+- `$estimates`: One row per item with its full name (from the columns of
+  `data` or of the summary statistics; `Item_1`, ... when they have
+  none), the standardized loadings, `h2`, `u2`, the largest R-hat and
+  the smallest bulk and tail ESS of its loadings.
 
-- `sig_matrix`: Logical matrix indicating which loadings have CIs
-  excluding zero.
+- `$sig_matrix`: Which loadings have a credible interval that excludes
+  0.
 
-- `probs`: The quantile probabilities used for credible intervals.
+- `$variance`: The share of the variance of the standardized items that
+  each factor, and all of them, account for (posterior means).
 
-- `phi`: Factor correlation matrix (identity for orthogonal rotations).
+- `$diagnostics`, `$fit_indices`, `$reliability`: Those of the fit.
 
-- `variance`: List with per-factor and total explained variance
-  proportions.
-
-- `fit_indices`: Fit measures from the `befa` object (if available).
-
-- `reliability`: Reliability estimates from the `befa` object (if
-  available).
-
-- `header`: List with model metadata (model_type, n_factors, N,
-  rotation).
-
-- `print_options`: List of display options (cutoff, sort, signif_stars).
-
-- `tables`: Pre-built display tables for loadings, fit measures, and
-  reliability.
-
-## Details
-
-The summary extracts posterior draws for loadings (Lambda), computes
-means and quantiles, and reports MCMC diagnostics (Rhat, ESS).
-Communalities (h2) and uniquenesses (u2) are derived from the squared
-loadings.
+- `$header`, `$probs`, `$print_options` and `$tables`: What
+  [`print.summary.befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/print.summary.befa.md)
+  shows.
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
-befa_fit <- befa(
-  data = HS_data, n_factors = 3, model = "cor",
-  iter = 500, chains = 2, seed = 123
-)
-
-# Get and print the summary
-befa_summary <- summary(befa_fit, sort = TRUE, signif_stars = TRUE)
-print(befa_summary)
+fit <- befa(HS_data, n_factors = 3, seed = 17)
+summary(fit, cutoff = 0.3, signif_stars = TRUE)
 } # }
 ```

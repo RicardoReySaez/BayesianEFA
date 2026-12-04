@@ -18,13 +18,13 @@
     }
   };
 </script><script src="lightswitch.js"></script><script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="Bayesian Exploratory Factor Analysis">
-<meta name="description" content="Estimate Bayesian Exploratory Factor Analysis (EFA) models using Stan for full Bayesian inference. The package allows users to fit unrestricted factor models without specifying any constraints on the factor loading matrix. Instead, rotational indeterminacy is resolved via an efficient Rotation-Sign-Permutation (RSP) alignment algorithm, which recovers interpretable posterior distributions during post-processing. Features include support for correlation, covariance, and unstandardized factor models, flexible prior specifications, and Full Information Maximum Likelihood (FIML) for missing data. It also provides tools to calculate Bayesian fit indices, Omega reliability estimates, and Bayesian factor scores with full uncertainty quantification.">
-<meta property="og:description" content="Estimate Bayesian Exploratory Factor Analysis (EFA) models using Stan for full Bayesian inference. The package allows users to fit unrestricted factor models without specifying any constraints on the factor loading matrix. Instead, rotational indeterminacy is resolved via an efficient Rotation-Sign-Permutation (RSP) alignment algorithm, which recovers interpretable posterior distributions during post-processing. Features include support for correlation, covariance, and unstandardized factor models, flexible prior specifications, and Full Information Maximum Likelihood (FIML) for missing data. It also provides tools to calculate Bayesian fit indices, Omega reliability estimates, and Bayesian factor scores with full uncertainty quantification.">
+<meta name="description" content="Estimate Bayesian Exploratory Factor Analysis (EFA) models using Stan for full Bayesian inference. The package allows users to fit unrestricted factor models without specifying any constraints on the factor loading matrix. Instead, rotational indeterminacy is resolved via an efficient Rotation-Sign-Permutation (RSP) alignment algorithm, which recovers interpretable posterior distributions during post-processing. The Stan program of each model is generated when it is needed and run with stanli, cmdstanr, stanr or rstan, by MCMC, ADVI or Pathfinder. Features include support for correlation, covariance, and unstandardized factor models, flexible prior specifications, and Full Information Maximum Likelihood (FIML) for missing data. It also provides tools to calculate Bayesian fit indices, Omega reliability estimates, and Bayesian factor scores with full uncertainty quantification.">
+<meta property="og:description" content="Estimate Bayesian Exploratory Factor Analysis (EFA) models using Stan for full Bayesian inference. The package allows users to fit unrestricted factor models without specifying any constraints on the factor loading matrix. Instead, rotational indeterminacy is resolved via an efficient Rotation-Sign-Permutation (RSP) alignment algorithm, which recovers interpretable posterior distributions during post-processing. The Stan program of each model is generated when it is needed and run with stanli, cmdstanr, stanr or rstan, by MCMC, ADVI or Pathfinder. Features include support for correlation, covariance, and unstandardized factor models, flexible prior specifications, and Full Information Maximum Likelihood (FIML) for missing data. It also provides tools to calculate Bayesian fit indices, Omega reliability estimates, and Bayesian factor scores with full uncertainty quantification.">
 <meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
@@ -37,7 +37,7 @@
 
     <a class="navbar-brand me-2" href="index.html">BayesianEFA</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-examples" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Examples</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-examples">
 <li><a class="dropdown-item" href="articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
+    <li><a class="dropdown-item" href="articles/migrating_to_0.2.0.html">Migrating to 0.2.0</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">News</a></li>
@@ -83,22 +84,37 @@
 </div>
 <!-- badges: start -->
 
-<p>The <code>BayesianEFA</code> package provides a straightforward way to estimate Bayesian Exploratory Factor Analysis (EFA) models via <code>Stan</code>.</p>
-<p>While the package supports both <code>rstan</code> and <code>cmdstanr</code>, the use of <code>cmdstanr</code> is highly recommended as it is the only backend that ensures compatibility with the latest version of <code>Stan</code> and typically offers faster estimation times. Please install <code>cmdstanr</code> by following the <a href="https://mc-stan.org/cmdstanr/articles/cmdstanr.html" class="external-link">official guide</a>.</p>
+<p>The <code>BayesianEFA</code> package estimates Bayesian Exploratory Factor Analysis (EFA) models with <code>Stan</code>. The loading matrix is left unrestricted, and its rotational indeterminacy is solved after sampling with the Efficient Rotation-Sign-Permutation (E-RSP) alignment. The package also provides Bayesian fit indices, omega reliability coefficients and factor scores, each with its full posterior distribution.</p>
 <div class="section level2">
-<h2 id="installation-in-windows-and-linux">Installation in Windows and Linux<a class="anchor" aria-label="anchor" href="#installation-in-windows-and-linux"></a>
+<h2 id="version-020">Version 0.2.0<a class="anchor" aria-label="anchor" href="#version-020"></a>
 </h2>
-<p>You can install the development version of BayesianEFA from <a href="https://github.com/RicardoReySaez/BayesianEFA" class="external-link">GitHub</a> with:</p>
+<p>Version 0.2.0 introduces optional Stan backends, model comparison and prior-only sampling, and changes the fit object and default priors. Before updating analyses from 0.1.0, read <a href="https://ricardoreysaez.github.io/BayesianEFA/news/index.html">NEWS</a> and the migration guide in <code>vignettes/migrating_to_0.2.0.Rmd</code>. When vignettes are installed (<code>build_vignettes = TRUE</code> with <code>install_github()</code>), open it with <code><a href="articles/migrating_to_0.2.0.html">vignette("migrating_to_0.2.0", package = "BayesianEFA")</a></code>. The version and tag procedure is in <a href="RELEASING.html">RELEASING.md</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>You can install BayesianEFA 0.2.0 from <a href="https://github.com/RicardoReySaez/BayesianEFA" class="external-link">GitHub</a> with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"RicardoReySaez/BayesianEFA"</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>Please be a little patient during installation! It will take several minutes to compile the underlying Stan models. Grab a coffee and don’t worry if it seems to be taking a while, it’s completely normal.</p>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"RicardoReySaez/BayesianEFA"</span>, ref <span class="op">=</span> <span class="st">"v0.2.0"</span><span class="op">)</span></span></code></pre></div>
+<p>For the development version, use <code>ref = "dev"</code> instead.</p>
+<p>The package installs in seconds: its Stan programs are generated when they are needed, not compiled during installation. Its own C++ code needs the usual R toolchain (Rtools on Windows; see below for macOS).</p>
+</div>
+<div class="section level2">
+<h2 id="stan-backends">Stan backends<a class="anchor" aria-label="anchor" href="#stan-backends"></a>
+</h2>
+<p><code>BayesianEFA</code> runs Stan through one of four optional interfaces. We recommend <strong>stanli</strong>, which interprets Stan programs, needs no C++ compiler and starts at once:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"stanli"</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://seantalts.r-universe.dev"</span>,</span>
+<span>                                     <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"repos"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">stanli</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/stanli/man/stanli_install.html" class="external-link">stanli_install</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><a href="https://mc-stan.org/cmdstanr/" class="external-link">cmdstanr</a>, stanr and rstan work too. They compile each model the first time it is needed and keep it in a cache for later sessions; <code><a href="reference/befa_compile_models.html">befa_compile_models()</a></code> compiles them all in advance. With <code>backend = "auto"</code> (the default), <code><a href="reference/befa.html">befa()</a></code> uses the first one installed among stanli, cmdstanr, stanr and rstan.</p>
 </div>
 <div class="section level2">
 <h2 id="installation-in-macos">Installation in macOS<a class="anchor" aria-label="anchor" href="#installation-in-macos"></a>
 </h2>
 <p>Since <code>BayesianEFA</code> includes custom C++ functions, macOS users must configure the R compilation toolchain. Following the recommendations from the <a href="https://github.com/Marcosjnez/latent" class="external-link">latent</a> package, we suggest using <code>macrtools</code> by James Balamuta to automate this setup:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 1. Install macrtools</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"coatless-mac/macrtools"</span><span class="op">)</span></span>
@@ -108,77 +124,102 @@
 <span><span class="fu">macrtools</span><span class="fu">::</span><span class="fu">openmp_install</span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># 3. Install BayesianEFA</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"RicardoReySaez/BayesianEFA"</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<blockquote>
-<p><strong>Important:</strong> GitHub Actions routinely test the package against the latest macOS environments, so keeping your system updated is the best way to avoid compilation errors. If errors persist, we highly recommend pasting the compilation output into a Large Language Model (e.g., ChatGPT, Gemini, Claude) for quick troubleshooting.</p>
-</blockquote>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"RicardoReySaez/BayesianEFA"</span>, ref <span class="op">=</span> <span class="st">"v0.2.0"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="quick-start">Quick Start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
 <p>Here is a basic example showing how to fit a Bayesian EFA model:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ricardoreysaez.github.io/BayesianEFA/">BayesianEFA</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Fit a 3-factor Bayesian EFA model using the Holzinger &amp; Swineford dataset</span></span>
+<span><span class="co"># Fit a 3-factor Bayesian EFA model to the Holzinger &amp; Swineford data</span></span>
 <span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/befa.html">befa</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Print a comprehensive summary of the model (inspired in psych package output)</span></span>
+<span><span class="co"># Print a summary of the model (inspired by the output of the psych package)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">befa_fit</span>, cutoff <span class="op">=</span> <span class="fl">0.3</span>, signif_stars <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Table 1. Factor Loadings (Pattern Matrix) </span></span>
-<span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
-<span><span class="co"># Variable       F1     F2     F3    h2    u2  Rhat  EssBulk  EssTail</span></span>
-<span><span class="co"># ———————————————————————————————————————————————————————————————————</span></span>
-<span><span class="co"># Item_1      0.59*  0.31*         0.47  0.53  1.00     3458     2849</span></span>
-<span><span class="co"># Item_2      0.46*                0.23  0.77  1.00     4053     2741</span></span>
-<span><span class="co"># Item_3      0.65*                0.44  0.56  1.00     4146     2274</span></span>
-<span><span class="co"># Item_4             0.83*         0.71  0.29  1.00     4156     2607</span></span>
-<span><span class="co"># Item_5             0.86*         0.75  0.25  1.00     4179     2983</span></span>
-<span><span class="co"># Item_6             0.81*         0.68  0.32  1.00     4291     2817</span></span>
-<span><span class="co"># Item_7                    0.68*  0.48  0.52  1.00     3343     2081</span></span>
-<span><span class="co"># Item_8                    0.69*  0.52  0.48  1.00     3614     2593</span></span>
-<span><span class="co"># Item_9      0.40*         0.49*  0.43  0.57  1.00     3014     2757</span></span>
-<span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
-<span><span class="co"># Note: varimax rotation applied. Diagnostics show worst-case values</span></span>
-<span><span class="co"># across factors (max Rhat, min ESS). The 3 latent factors accounted</span></span>
-<span><span class="co"># for 52.2% of total variance. (*) 95% Credible Interval excludes 0.</span></span>
-<span><span class="co"># Loadings with absolute values &lt; 0.30 are hidden. </span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># Table 2. Bayesian Fit Measures </span></span>
-<span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
-<span><span class="co"># Index         Estimate     SD    CI_Low   CI_High</span></span>
-<span><span class="co"># —————————————————————————————————————————————————</span></span>
-<span><span class="co"># Chi2             47.75   7.24     35.81     63.71</span></span>
-<span><span class="co"># Chi2_ppp          0.11                           </span></span>
-<span><span class="co"># Chi2_Null       918.85   0.00    918.85    918.85</span></span>
-<span><span class="co"># BRMSEA            0.06   0.02      0.00      0.09</span></span>
-<span><span class="co"># BGamma            0.99   0.01      0.98      1.00</span></span>
-<span><span class="co"># Adj_BGamma        0.97   0.02      0.93      1.00</span></span>
-<span><span class="co"># BMc               0.98   0.01      0.96      1.00</span></span>
-<span><span class="co"># SRMR              0.05   0.01      0.03      0.06</span></span>
-<span><span class="co"># BCFI              0.99   0.01      0.97      1.00</span></span>
-<span><span class="co"># BTLI              0.99   0.02      0.93      1.00</span></span>
-<span><span class="co"># ELPD          -3416.93  42.49  -3500.21  -3333.64</span></span>
-<span><span class="co"># LOOIC          6833.85  84.98   6667.29   7000.42</span></span>
-<span><span class="co"># p_loo            25.58   1.82     22.01     29.14</span></span>
-<span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
-<span><span class="co"># Note: Intervals are 95% Credible Intervals. PPP:</span></span>
-<span><span class="co"># Posterior Predictive p-value (Ideal &gt; .05).</span></span>
-<span><span class="co"># p_loo/LOOIC derived from PSIS-LOO. </span></span>
-<span><span class="co"># </span></span>
-<span><span class="co"># Table 3. Factor Reliability (Coefficient Omega) </span></span>
-<span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
-<span><span class="co"># Factor    Estimate    SD  CI_Low  CI_High</span></span>
-<span><span class="co"># —————————————————————————————————————————</span></span>
-<span><span class="co"># F1            0.60  0.04    0.52     0.67</span></span>
-<span><span class="co"># F2            0.73  0.02    0.69     0.76</span></span>
-<span><span class="co"># F3            0.55  0.04    0.45     0.62</span></span>
-<span><span class="co"># ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
-<span><span class="co"># Full Scale Omega Total: 0.84 [0.82,</span></span>
-<span><span class="co"># 0.86]. Omega coefficients use the full</span></span>
-<span><span class="co"># posterior distribution. </span></span></code></pre></div>
-<p>For a complete guide on how to perform a Bayesian EFA from scratch, please visit the <a href="articles/getting_started.html">Getting Started</a> tutorial or explore the comprehensive package website!</p>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Table 1. Standardized Factor Loadings </span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Variable       F1     F2     F3    h2    u2  Rhat  EssBulk  EssTail</span></span>
+<span><span class="co">#&gt; ———————————————————————————————————————————————————————————————————</span></span>
+<span><span class="co">#&gt; x5          0.86*                0.75  0.25  1.00     3716     3149</span></span>
+<span><span class="co">#&gt; x4          0.83*                0.71  0.29  1.00     3756     3125</span></span>
+<span><span class="co">#&gt; x6          0.81*                0.69  0.31  1.00     3943     3132</span></span>
+<span><span class="co">#&gt; x8                 0.69*         0.53  0.47  1.00     2655     2169</span></span>
+<span><span class="co">#&gt; x7                 0.68*         0.49  0.51  1.00     2864     2196</span></span>
+<span><span class="co">#&gt; x9                 0.49*  0.40*  0.44  0.56  1.00     3834     2732</span></span>
+<span><span class="co">#&gt; x3                        0.65*  0.45  0.55  1.00     3810     2267</span></span>
+<span><span class="co">#&gt; x1          0.31*         0.60*  0.48  0.52  1.00     3744     2880</span></span>
+<span><span class="co">#&gt; x2                        0.47*  0.25  0.75  1.00     3212     2673</span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Note: varimax rotation applied; MCMC with stanli. Diagnostics show</span></span>
+<span><span class="co">#&gt; worst-case values across factors (max Rhat, min ESS). (*) 95%</span></span>
+<span><span class="co">#&gt; Credible Interval excludes 0. Loadings with absolute values &lt; 0.30</span></span>
+<span><span class="co">#&gt; are hidden. </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Table 2. Variance Explained </span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Statistic                    F1    F2    F3  Total</span></span>
+<span><span class="co">#&gt; ——————————————————————————————————————————————————</span></span>
+<span><span class="co">#&gt; Sum of squared loadings    2.27  1.27  1.26   4.79</span></span>
+<span><span class="co">#&gt; Proportion of total        0.47  0.26  0.26   1.00</span></span>
+<span><span class="co">#&gt; Proportion of variance     0.25  0.14  0.14   0.53</span></span>
+<span><span class="co">#&gt; Cumulative variance        0.25  0.39  0.53       </span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Note: Posterior means. Proportion of total: share</span></span>
+<span><span class="co">#&gt; of the explained variance. </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Table 3. Bayesian Fit Measures </span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Index         Estimate    SD  CI_Low  CI_High</span></span>
+<span><span class="co">#&gt; —————————————————————————————————————————————</span></span>
+<span><span class="co">#&gt; Chi2             47.05  6.92   35.44    62.49</span></span>
+<span><span class="co">#&gt; Chi2_ppp          0.11                       </span></span>
+<span><span class="co">#&gt; Chi2_Null       918.85  0.00  918.85   918.85</span></span>
+<span><span class="co">#&gt; BRMSEA            0.05  0.02    0.00     0.09</span></span>
+<span><span class="co">#&gt; BGamma            0.99  0.00    0.98     1.00</span></span>
+<span><span class="co">#&gt; Adj_BGamma        0.97  0.02    0.94     1.00</span></span>
+<span><span class="co">#&gt; BMc               0.98  0.01    0.96     1.00</span></span>
+<span><span class="co">#&gt; SRMR              0.05  0.01    0.03     0.06</span></span>
+<span><span class="co">#&gt; BCFI              0.99  0.01    0.97     1.00</span></span>
+<span><span class="co">#&gt; BTLI              0.99  0.02    0.94     1.00</span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Note: Intervals are 95% credible intervals.</span></span>
+<span><span class="co">#&gt; PPP: Posterior Predictive p-value (Ideal &gt;</span></span>
+<span><span class="co">#&gt; .05). </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Table 4. Information Criteria </span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Criterion    Estimate     SE    CI_Low   CI_High</span></span>
+<span><span class="co">#&gt; ————————————————————————————————————————————————</span></span>
+<span><span class="co">#&gt; ELPD         -3420.92  42.68  -3504.58  -3337.27</span></span>
+<span><span class="co">#&gt; LOOIC         6841.84  85.36   6674.54   7009.15</span></span>
+<span><span class="co">#&gt; p_loo           25.26   1.79     21.76     28.76</span></span>
+<span><span class="co">#&gt; WAIC          6841.75  85.35   6674.47   7009.04</span></span>
+<span><span class="co">#&gt; p_WAIC          25.21   1.78     21.72     28.70</span></span>
+<span><span class="co">#&gt; DIC           6839.65  84.04   6674.93   7004.37</span></span>
+<span><span class="co">#&gt; p_D             23.64   0.80     22.08     25.21</span></span>
+<span><span class="co">#&gt; DIC_i         6839.94  79.98   6683.17   6996.70</span></span>
+<span><span class="co">#&gt; p_V             23.93   5.57     13.03     34.84</span></span>
+<span><span class="co">#&gt; BPIC          6863.29  84.41   6697.85   7028.73</span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Note: SEs across persons (jackknife for DIC_i</span></span>
+<span><span class="co">#&gt; and p_V); 95% normal intervals. </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Table 5. Factor Reliability (Omega) </span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Factor    Estimate    SD  CI_Low  CI_High</span></span>
+<span><span class="co">#&gt; —————————————————————————————————————————</span></span>
+<span><span class="co">#&gt; F1            0.73  0.02    0.69     0.76</span></span>
+<span><span class="co">#&gt; F2            0.55  0.04    0.45     0.62</span></span>
+<span><span class="co">#&gt; F3            0.60  0.04    0.52     0.67</span></span>
+<span><span class="co">#&gt; Total         0.84  0.01    0.82     0.86</span></span>
+<span><span class="co">#&gt; ‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗‗ </span></span>
+<span><span class="co">#&gt; Note: Total is the omega of the full</span></span>
+<span><span class="co">#&gt; scale. Omega coefficients use the</span></span>
+<span><span class="co">#&gt; standardized solution.</span></span></code></pre></div>
+<p>For a complete guide on how to perform a Bayesian EFA from scratch, please visit the <a href="https://ricardoreysaez.github.io/BayesianEFA/articles/getting_started.html">Getting Started</a> tutorial or explore the package website.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
@@ -216,7 +257,7 @@
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
 <li><a href="https://github.com/RicardoReySaez/BayesianEFA/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/RicardoReySaez/BayesianEFA/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
-<li><a href="https://CRAN.R-project.org/package=BayesianEFA" class="external-link"><img src="https://www.r-pkg.org/badges/version/BayesianEFA" alt="CRAN status"></a></li>
+<li><a href="https://app.codecov.io/gh/RicardoReySaez/BayesianEFA" class="external-link"><img src="https://codecov.io/gh/RicardoReySaez/BayesianEFA/graph/badge.svg" alt="Codecov test coverage"></a></li>
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
 </ul>
 </div>
@@ -230,7 +271,7 @@
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

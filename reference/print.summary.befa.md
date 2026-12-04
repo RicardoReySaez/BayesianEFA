@@ -1,38 +1,45 @@
 # Print BEFA Summary
 
-Displays the summary tables for a fitted BEFA model in a formatted
-console output. Includes factor loadings, fit indices, and reliability.
+Prints the tables of
+[`summary.befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/summary.befa.md):
+the standardized loadings, the variance the factors explain, the
+Bayesian fit measures, the information criteria and the omega
+coefficients.
 
 ## Usage
 
 ``` r
 # S3 method for class 'summary.befa'
-print(x, digits = 2, cutoff = NULL, sort = NULL, signif_stars = NULL, ...)
+print(
+  x,
+  digits = 2,
+  cutoff = NULL,
+  sort = NULL,
+  signif_stars = NULL,
+  name_width = NULL,
+  ...
+)
 ```
 
 ## Arguments
 
 - x:
 
-  A `summary.befa` object from
-  [`summary.befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/summary.befa.md).
+  A `summary.befa` object.
 
 - digits:
 
-  Integer. Number of decimal places to display.
+  Number of decimal places.
 
-- cutoff:
+- cutoff, sort, signif_stars, name_width:
 
-  Numeric. Override cutoff for hiding small loadings.
-
-- sort:
-
-  Logical. Override sorting by primary factor.
-
-- signif_stars:
-
-  Logical. Override significance star display.
+  Override the options given to
+  [`summary.befa()`](https://ricardoreysaez.github.io/BayesianEFA/reference/summary.befa.md).
 
 - ...:
 
   Ignored.
+
+## Value
+
+`x`, invisibly.

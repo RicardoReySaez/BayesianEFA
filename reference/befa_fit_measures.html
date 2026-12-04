@@ -5,19 +5,13 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Fit Indices for Exploratory Factor Analysis — befa_fit_measures"><meta name="description" content="Computes Bayesian analogs of common Structural Equation Modeling (SEM) fit
-indices. This implementation follows the DevM framework proposed by
-Garnier-Villarreal and Jorgensen (2020), which translates traditional
-maximum-likelihood fit indices into the Bayesian framework. By evaluating
-these indices across the MCMC draws, the function yields full posterior
-distributions, allowing for the quantification of sampling uncertainty
-(e.g., 95% credible intervals) rather than relying on a single point estimate."><meta property="og:description" content="Computes Bayesian analogs of common Structural Equation Modeling (SEM) fit
-indices. This implementation follows the DevM framework proposed by
-Garnier-Villarreal and Jorgensen (2020), which translates traditional
-maximum-likelihood fit indices into the Bayesian framework. By evaluating
-these indices across the MCMC draws, the function yields full posterior
-distributions, allowing for the quantification of sampling uncertainty
-(e.g., 95% credible intervals) rather than relying on a single point estimate."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet"><meta property="og:title" content="Bayesian Fit Indices for Exploratory Factor Analysis — befa_fit_measures"><meta name="description" content="Computes the Bayesian analogues of the usual structural equation modeling
+fit indices proposed by Garnier-Villarreal and Jorgensen (2020), at every
+posterior draw, together with information criteria of out-of-sample
+predictive accuracy (PSIS-LOO, WAIC, DIC, DIC_i and BPIC)."><meta property="og:description" content="Computes the Bayesian analogues of the usual structural equation modeling
+fit indices proposed by Garnier-Villarreal and Jorgensen (2020), at every
+posterior draw, together with information criteria of out-of-sample
+predictive accuracy (PSIS-LOO, WAIC, DIC, DIC_i and BPIC)."><meta property="og:image" content="https://ricardoreysaez.github.io/BayesianEFA/logo.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -25,7 +19,7 @@ distributions, allowing for the quantification of sampling uncertainty
 
     <a class="navbar-brand me-2" href="../index.html">BayesianEFA</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +31,7 @@ distributions, allowing for the quantification of sampling uncertainty
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-examples" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Examples</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-examples"><li><a class="dropdown-item" href="../articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
+    <li><a class="dropdown-item" href="../articles/migrating_to_0.2.0.html">Migrating to 0.2.0</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
@@ -57,23 +52,20 @@ distributions, allowing for the quantification of sampling uncertainty
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Bayesian Fit Indices for Exploratory Factor Analysis</h1>
-      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/befa_fit_measures.R" class="external-link"><code>R/befa_fit_measures.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/RicardoReySaez/BayesianEFA/blob/main/R/befa-fit-measures.R" class="external-link"><code>R/befa-fit-measures.R</code></a></small>
       <div class="d-none name"><code>befa_fit_measures.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Computes Bayesian analogs of common Structural Equation Modeling (SEM) fit
-indices. This implementation follows the <strong>DevM framework</strong> proposed by
-Garnier-Villarreal and Jorgensen (2020), which translates traditional
-maximum-likelihood fit indices into the Bayesian framework. By evaluating
-these indices across the MCMC draws, the function yields full posterior
-distributions, allowing for the quantification of sampling uncertainty
-(e.g., 95% credible intervals) rather than relying on a single point estimate.</p>
+    <p>Computes the Bayesian analogues of the usual structural equation modeling
+fit indices proposed by Garnier-Villarreal and Jorgensen (2020), at every
+posterior draw, together with information criteria of out-of-sample
+predictive accuracy (PSIS-LOO, WAIC, DIC, DIC_i and BPIC).</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">befa_fit_measures</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">befa_fit_measures</span><span class="op">(</span><span class="va">object</span>, loo_args <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -81,183 +73,95 @@ distributions, allowing for the quantification of sampling uncertainty
 
 
 <dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>A <code>befa</code> object returned by <code><a href="befa.html">befa()</a></code>.</p></dd>
+<dd><p>A <code>befa</code> object returned by <code><a href="befa.html">befa()</a></code>, fitted to raw <code>data</code>.</p></dd>
 
 
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional arguments passed to Stan when automatically fitting the
-null model (e.g., <code>iter</code>, <code>chains</code>, <code>warmup</code>, <code>loo_args</code>).</p></dd>
+<dt id="arg-loo-args">loo_args<a class="anchor" aria-label="anchor" href="#arg-loo-args"></a></dt>
+<dd><p>List with <code>r_eff</code> (logical; relative efficiencies of the
+MCMC draws) and <code>cores</code>, passed to <code><a href="https://mc-stan.org/loo/reference/loo.html" class="external-link">loo::loo()</a></code>. Defaults to the
+<code>loo_args</code> of the fit.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list of class <code>befa_fitmeasures</code> containing:</p><ul><li><p><code>fit_draws</code>: A <code>draws_array</code> (iterations \(\times\) chains \(\times\) P)
-containing the posterior draws of all fit indices (<code>Chi2</code>, <code>Chi2_Null</code>,
-<code>BRMSEA</code>, <code>BGamma</code>, <code>Adj_BGamma</code>, <code>BMc</code>, <code>SRMR</code>, <code>BCFI</code>, <code>BTLI</code>).</p></li>
-<li><p><code>summary</code>: A <code>draws_summary</code> data frame computed via
-<code><a href="https://mc-stan.org/posterior/reference/draws_summary.html" class="external-link">posterior::summarise_draws()</a></code>.</p></li>
-<li><p><code>posterior_fit</code>: A data frame containing the full MCMC posterior draws
-for all \(\chi^2\)-based indices, enabling custom plotting and density estimation.</p></li>
-<li><p><code>loo_object</code>: The full <code>loo</code> object returned by <code><a href="https://mc-stan.org/loo/reference/loo.html" class="external-link">loo::loo()</a></code>.</p></li>
-<li><p><code>details</code>: A list with internal model constants (\(p^*\), \(pD\), \(N\),
-and <code>chi2_ppp</code>).</p></li>
+    <p>A list of class <code>befa_fitmeasures</code> with:</p><ul><li><p><code>$fit_draws</code>: A <code>draws_array</code> of <code>Chi2</code>, <code>Chi2_Null</code>, <code>BRMSEA</code>,
+<code>BGamma</code>, <code>Adj_BGamma</code>, <code>BMc</code>, <code>SRMR</code>, <code>BCFI</code> and <code>BTLI</code>.</p></li>
+<li><p><code>$summary</code>: Their posterior summaries.</p></li>
+<li><p><code>$posterior_fit</code>: The same draws as a data frame.</p></li>
+<li><p><code>$information</code>: A matrix with the estimate and standard error of ELPD,
+LOOIC, p_loo, WAIC, p_WAIC, DIC, p_D, DIC_i, p_V and BPIC.</p></li>
+<li><p><code>$loo_object</code>: The <code>loo</code> object of the model.</p></li>
+<li><p><code>$details</code>: <code>p_star</code>, <code>pD</code>, <code>N</code> and <code>chi2_ppp</code>.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>The DevM Framework (Deviance at the Posterior Mean)</strong></p>
-<p>In frequentist SEM, fit indices are derived from the exact fit test statistic
-(\(\chi^2\)) and the model degrees of freedom (\(df\)). In the Bayesian
-DevM framework (Garnier-Villarreal &amp; Jorgensen, 2020), these quantities are
-replaced by their Bayesian analogs:</p><ul><li><p><strong>Observed Deviance (\(D_i^{obs}\))</strong>: The model deviance evaluated at each
-posterior draw \(i\), serving as the Bayesian analog of \(\chi^2\).</p></li>
-<li><p><strong>Effective Number of Parameters (\(pD\))</strong>: A penalty for model complexity.
-Following the authors' recommendations, this function estimates \(pD\)
-using the Leave-One-Out Information Criterion (\(p_{loo}\)) via Pareto Smoothed Importance
-Sampling Leave-One-Out (PSIS-LOO, Vehtari et al., 2017).</p></li>
-<li><p><strong>Saturated Moments (\(p^*\))</strong>: The number of nonredundant sample moments
-(e.g., \(J \cdot (J + 3) / 2\) for raw data, or \(J \cdot (J + 1) / 2\) for covariance matrices).</p></li>
-<li><p><strong>Bayesian Degrees of Freedom (\(df_B\))</strong>: Defined as \(df_B = p^* - pD\).</p></li>
-<li><p><strong>Bayesian Noncentrality Parameter (\(\lambda_i\))</strong>: Defined at each iteration
-as \(\lambda_i = D_i^{obs} - p^*\).</p></li>
-</ul><p><strong>Absolute Fit Indices</strong></p>
-<p>Absolute indices evaluate how well the hypothesized model reproduces the
-observed data. The function computes the following indices at each draw \(i\):</p><ul><li><p><strong>BRMSEA</strong> (Bayesian Root Mean Square Error of Approximation):
-$$\text{BRMSEA}_i = \sqrt{\max [0, (D_i^{obs} - p^*) / (df_B \cdot N)]}$$</p></li>
-<li><p><strong>BGamma</strong> (\(\hat{\Gamma}\)) and <strong>Adjusted BGamma</strong> (\(\hat{\Gamma}_{adj}\)):
-Bayesian analogs of the GFI.
-$$\hat{\Gamma}_i = J / [J + (2 / N) \cdot (D_i^{obs} - p^*)]$$
-$$\hat{\Gamma}_{adj,i} = 1 - (p^* / df_B) \cdot (1 - \hat{\Gamma}_i)$$</p></li>
-<li><p><strong>BMc</strong> (Bayesian McDonald's Centrality Index):
-$$\text{BMc}_i = \exp [-(1 / (2 \cdot N)) \cdot (D_i^{obs} - p^*)]$$</p></li>
-<li><p><strong>Chi2_ppp</strong> (Posterior Predictive P-value): The proportion of MCMC iterations
-where the deviance of replicated data exceeds the observed deviance
-\(P(D^{rep} \geq D^{obs})\). Values closer to 0.50 indicate excellent fit,
-while values \(&lt; .05\) suggest poor fit.</p></li>
-<li><p><strong>SRMR</strong>: The Standardized Root Mean Square Residual, computed explicitly
-at each MCMC draw.</p></li>
-</ul><p><strong>Incremental Fit Indices</strong></p>
-<p>Incremental indices compare the hypothesized model (\(M_H\)) against a worst-case
-baseline independence model (\(M_0\)), where all observed variables are assumed
-to be uncorrelated. <em>Note: The function automatically estimates this null model
-under the hood using the same Stan settings, which may increase computation time.</em></p><ul><li><p><strong>BCFI</strong> (Bayesian Comparative Fit Index):
-$$\text{BCFI}_i = 1 - [(D_{H,i}^{obs} - p^*) / (D_{0,i}^{obs} - p^*)]$$</p></li>
-<li><p><strong>BTLI</strong> (Bayesian Tucker-Lewis Index / Non-Normed Fit Index):
-$$\text{BTLI}_i = [ (D_{0,i}^{obs} - p^*) / df_{B0} - (D_{H,i}^{obs} - p^*) / df_{BH} ] / [ (D_{0,i}^{obs} - p^*) / df_{B0} - 1 ]$$</p></li>
-</ul><p><em>(Note: Both BCFI and BTLI are strictly bounded to the \([0, 1]\) interval in the final output).</em></p>
-<p><strong>Predictive Fit Indices</strong></p>
-<p>Out-of-sample predictive accuracy is assessed using PSIS-LOO cross-validation:</p><ul><li><p><strong>ELPD</strong>: Expected Log Pointwise Predictive Density.</p></li>
-<li><p><strong>LOOIC</strong>: Leave-One-Out Information Criterion (\(-2 \cdot \text{ELPD}\)).</p></li>
-<li><p><strong>p_loo</strong>: Estimated effective number of parameters (\(pD\)).</p></li>
-</ul></div>
+    <p><strong><em>The DevM framework</em></strong></p>
+<p>The deviance of the model at each draw, relative to the saturated model,
+plays the role of the \(\chi^2\) statistic, \(D_i\). The effective
+number of parameters \(pD\) is the \(p_{loo}\) of PSIS-LOO (Vehtari et
+al., 2017), the number of sample moments is \(p^*\) (\(J(J+3)/2\) with
+means, \(J(J+1)/2\) for a covariance matrix and \(J(J-1)/2\) for a
+correlation matrix), the Bayesian degrees of freedom are
+\(df_B = p^* - pD\), and the noncentrality is
+\(\lambda_i = \max(0, D_i - p^*)\).</p>
+<p><strong><em>Indices</em></strong></p><ul><li><p>BRMSEA \(= \sqrt{\lambda_i / (df_B N)}\); BGamma \(= J / (J + 2
+  \lambda_i / N)\) and its adjusted version \(1 - (p^* / df_B)(1 -
+  \hat\Gamma)\); BMc \(= \exp(-\lambda_i / (2N))\); and the SRMR of each
+draw.</p></li>
+<li><p>Chi2_ppp: the posterior predictive p-value, the share of draws whose
+replicated data deviate more than the observed data (ideally above .05).</p></li>
+<li><p>BCFI and BTLI compare the model with the null (independence) model, which
+is fitted with the same backend and method (in the covariance and raw
+models; the null correlation model has no free parameters). Both are
+bounded to [0, 1].</p></li>
+</ul><p><strong><em>Information criteria</em></strong></p>
+<p>They use the marginal log-likelihood of each person (the factor scores
+integrated out), with deviance \(D = -2 \log p(y \mid \theta)\).</p><ul><li><p>ELPD, LOOIC and p_loo from PSIS-LOO (Vehtari et al., 2017), and WAIC
+with \(p_{WAIC}\), the sum of the posterior variances of the pointwise
+log-likelihood (Watanabe, 2010).</p></li>
+<li><p>DIC \(= \bar D + p_D\), with \(p_D = \bar D - D(\bar\theta)\)
+(Spiegelhalter et al., 2002); \(\bar\theta\) holds the posterior means
+of the aligned parameters. A negative \(p_D\) means those means
+describe the posterior poorly (for instance, with <code>rotate = "none"</code>).</p></li>
+<li><p>DIC_i \(= \bar D + p_V\), with \(p_V = \mathrm{Var}(D) / 2\), the
+parameterization-invariant DIC of Xiao and Rabe-Hesketh (2026), which
+needs no point estimate.</p></li>
+<li><p>BPIC \(= \bar D + 2 p_D\) (Ando, 2007).</p></li>
+</ul><p>None of them is a function of a single draw, so they have no posterior
+distribution. Their standard errors are computed across persons: from the
+pointwise contributions, or by the jackknife over persons for DIC_i and
+\(p_V\), whose variance term does not split into persons. With ADVI and
+Pathfinder, PSIS-LOO treats the draws as independent, and the
+approximation can bias every criterion.</p>
+<p>With missing values, the log-likelihood uses every observed value (FIML)
+and the saturated model is estimated with the EM algorithm.</p>
+    </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Garnier-Villarreal, M., &amp; Jorgensen, T. D. (2020). Adapting Fit Indices for
-Bayesian Structural Equation Modeling: Comparison to Maximum Likelihood.
-<em>Psychological Methods, 25</em>(1), 46-70. <a href="https://doi.org/10.1037/met0000224" class="external-link">https://doi.org/10.1037/met0000224</a></p>
-<p>Vehtari, A., Gelman, A., &amp; Gabry, J. (2017). Practical Bayesian model evaluation
-using leave-one-out cross-validation and WAIC. <em>Statistics and Computing, 27</em>(5),
-1413-1432. <a href="https://doi.org/10.1007/s11222-016-9696-4" class="external-link">https://doi.org/10.1007/s11222-016-9696-4</a></p>
+    <p>Ando, T. (2007). Bayesian predictive information criterion for the
+evaluation of hierarchical Bayesian and empirical Bayes models.
+<em>Biometrika, 94</em>(2), 443-458.</p>
+<p>Garnier-Villarreal, M., &amp; Jorgensen, T. D. (2020). Adapting fit indices for
+Bayesian structural equation modeling: Comparison to maximum likelihood.
+<em>Psychological Methods, 25</em>(1), 46-70. <a href="https://doi.org/10.1037/met0000224" class="external-link">doi:10.1037/met0000224</a></p>
+<p>Spiegelhalter, D. J., Best, N. G., Carlin, B. P., &amp; van der Linde, A.
+(2002). Bayesian measures of model complexity and fit. <em>Journal of the
+Royal Statistical Society: Series B, 64</em>(4), 583-639.</p>
+<p>Vehtari, A., Gelman, A., &amp; Gabry, J. (2017). Practical Bayesian model
+evaluation using leave-one-out cross-validation and WAIC. <em>Statistics and
+Computing, 27</em>(5), 1413-1432. <a href="https://doi.org/10.1007/s11222-016-9696-4" class="external-link">doi:10.1007/s11222-016-9696-4</a></p>
+<p>Watanabe, S. (2010). Asymptotic equivalence of Bayes cross validation and
+widely applicable information criterion in singular learning theory.
+<em>Journal of Machine Learning Research, 11</em>, 3571-3594.</p>
+<p>Xiao, X., &amp; Rabe-Hesketh, S. (2026). <em>A parameterization-invariant DIC</em>.
+arXiv:2605.27844. <a href="https://doi.org/10.48550/arXiv.2605.27844" class="external-link">doi:10.48550/arXiv.2605.27844</a></p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># --------------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span><span class="co">#    1. Bayesian Fit Measures after fitting Bayesian EFA model    #</span></span></span>
-<span class="r-in"><span><span class="co"># --------------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fit Bayesian EFA model to the famous Grant-White School Data (Holzinger y Swineford , 1939)</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>,</span></span>
-<span class="r-in"><span>  n_factors <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>  factor_scores <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_fit_indices <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_reliability <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  backend <span class="op">=</span> <span class="st">"rstan"</span>,</span></span>
-<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">17</span>,</span></span>
-<span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  parallel_chains <span class="op">=</span> <span class="fl">4</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Compute Bayesian Fit Measures from a fitted befa object</span></span></span>
-<span class="r-in"><span><span class="va">bayesian_fit_measures</span> <span class="op">&lt;-</span> <span class="fu">befa_fit_measures</span><span class="op">(</span><span class="va">befa_fit</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Posterios summaries (NAs when posterior draws have sds close to zero)</span></span></span>
-<span class="r-in"><span><span class="va">bayesian_fit_measures</span><span class="op">$</span><span class="va">summary</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A tibble: 9 × 10</span></span></span>
-<span class="r-in"><span><span class="co">#   variable       mean   median      sd     mad       q5      q95  rhat ess_bulk ess_tail</span></span></span>
-<span class="r-in"><span><span class="co">#   &lt;chr&gt;         &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span></span>
-<span class="r-in"><span><span class="co"># 1 Chi2        47.8     47.1    7.24    7.19     37.2     60.9     1.00    1276.    2504.</span></span></span>
-<span class="r-in"><span><span class="co"># 2 Chi2_Null  919.     919.     0       0       919.     919.     NA         NA       NA</span></span></span>
-<span class="r-in"><span><span class="co"># 3 BRMSEA       0.0576   0.0594 0.0209  0.0195    0.0196   0.0890  1.00    1303.    2504.</span></span></span>
-<span class="r-in"><span><span class="co"># 4 BGamma       0.991    0.992  0.00517 0.00522   0.982    0.999   1.00    1303.    2504.</span></span></span>
-<span class="r-in"><span><span class="co"># 5 Adj_BGamma   0.970    0.972  0.0179  0.0180    0.938    0.997   1.00    1303.    2504.</span></span></span>
-<span class="r-in"><span><span class="co"># 6 BMc          0.981    0.982  0.0116  0.0117    0.960    0.998   1.00    1303.    2504.</span></span></span>
-<span class="r-in"><span><span class="co"># 7 SRMR         0.0465   0.0456 0.00809 0.00773   0.0349   0.0612  1.00    1836.    2978.</span></span></span>
-<span class="r-in"><span><span class="co"># 8 BCFI         0.987    0.987  0.00810 0.00814   0.972    0.999   1.00    1303.    2504.</span></span></span>
-<span class="r-in"><span><span class="co"># 9 BTLI         0.986    0.997  0.0208  0.00381   0.941    1       1.00    1466.      NA</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Posterior draws of fit measures (transform to matrix)</span></span></span>
-<span class="r-in"><span><span class="fu">posterior</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_matrix.html" class="external-link">as_draws_matrix</a></span><span class="op">(</span><span class="va">bayesian_fit_measures</span><span class="op">$</span><span class="va">fit_draws</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># # A draws_matrix: 1000 iterations, 4 chains, and 9 variables</span></span></span>
-<span class="r-in"><span><span class="co">#     variable</span></span></span>
-<span class="r-in"><span><span class="co"># draw Chi2 Chi2_Null BRMSEA BGamma Adj_BGamma  BMc  SRMR BCFI</span></span></span>
-<span class="r-in"><span><span class="co">#   1    39       919  0.031   1.00       0.99 1.00 0.038 1.00</span></span></span>
-<span class="r-in"><span><span class="co">#   2    52       919  0.070   0.99       0.96 0.97 0.049 0.98</span></span></span>
-<span class="r-in"><span><span class="co">#   3    43       919  0.048   0.99       0.98 0.99 0.041 0.99</span></span></span>
-<span class="r-in"><span><span class="co">#   4    60       919  0.088   0.98       0.94 0.96 0.051 0.97</span></span></span>
-<span class="r-in"><span><span class="co">#   5    50       919  0.067   0.99       0.96 0.98 0.049 0.98</span></span></span>
-<span class="r-in"><span><span class="co">#   6    49       919  0.063   0.99       0.97 0.98 0.044 0.99</span></span></span>
-<span class="r-in"><span><span class="co">#   7    53       919  0.074   0.99       0.96 0.97 0.048 0.98</span></span></span>
-<span class="r-in"><span><span class="co">#   8    57       919  0.082   0.98       0.95 0.97 0.047 0.98</span></span></span>
-<span class="r-in"><span><span class="co">#   9    60       919  0.088   0.98       0.94 0.96 0.056 0.97</span></span></span>
-<span class="r-in"><span><span class="co">#   10   61       919  0.090   0.98       0.94 0.96 0.049 0.97</span></span></span>
-<span class="r-in"><span><span class="co"># # ... with 3990 more draws, and 1 more variables</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># We can also plot the posterior distribution of fit measures</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="fu">posterior</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/posterior/reference/draws_matrix.html" class="external-link">as_draws_matrix</a></span><span class="op">(</span><span class="va">bayesian_fit_measures</span><span class="op">$</span><span class="va">fit_draws</span><span class="op">)</span><span class="op">[</span>, <span class="st">"SRMR"</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># PSIS-LOO Expected log-predictive density value, uncertainty, and pareto-k values</span></span></span>
-<span class="r-in"><span><span class="va">bayesian_fit_measures</span><span class="op">$</span><span class="va">loo_object</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Computed from 4000 by 301 log-likelihood matrix.</span></span></span>
-<span class="r-in"><span><span class="co">#</span></span></span>
-<span class="r-in"><span><span class="co">#          Estimate   SE</span></span></span>
-<span class="r-in"><span><span class="co"># elpd_loo  -3416.9 42.5</span></span></span>
-<span class="r-in"><span><span class="co"># p_loo        25.6  1.8</span></span></span>
-<span class="r-in"><span><span class="co"># looic      6833.9 85.0</span></span></span>
-<span class="r-in"><span><span class="co"># ------</span></span></span>
-<span class="r-in"><span><span class="co"># MCSE of elpd_loo is 0.1.</span></span></span>
-<span class="r-in"><span><span class="co"># MCSE and ESS estimates assume independent draws (r_eff=1).</span></span></span>
-<span class="r-in"><span><span class="co">#</span></span></span>
-<span class="r-in"><span><span class="co"># All Pareto k estimates are good (k &lt; 0.7).</span></span></span>
-<span class="r-in"><span><span class="co"># See help('pareto-k-diagnostic') for details.</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># -----------------------------------------------------------------------------</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># -------------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span><span class="co">#    2. Bayesian Fit Measures when fitting Bayesian EFA model    #</span></span></span>
-<span class="r-in"><span><span class="co"># -------------------------------------------------------------- #</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Fit Bayesian EFA model to the famous Grant-White School Data (Holzinger y Swineford , 1939)</span></span></span>
-<span class="r-in"><span><span class="va">befa_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  data <span class="op">=</span> <span class="va">HS_data</span>,</span></span>
-<span class="r-in"><span>  n_factors <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>  factor_scores <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  compute_fit_indices <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  compute_reliability <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
-<span class="r-in"><span>  backend <span class="op">=</span> <span class="st">"rstan"</span>,</span></span>
-<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">17</span>,</span></span>
-<span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>  parallel_chains <span class="op">=</span> <span class="fl">4</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># befa_fit_measures output is inside the "fit_indices" object</span></span></span>
-<span class="r-in"><span><span class="co"># befa_fit$fit_indices</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># ----------------------------------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="befa.html">befa</a></span><span class="op">(</span><span class="va">HS_data</span>, n_factors <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">befa_fit_measures</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
@@ -271,7 +175,7 @@ using leave-one-out cross-validation and WAIC. <em>Statistics and Computing, 27<
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>
