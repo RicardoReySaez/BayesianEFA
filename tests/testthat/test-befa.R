@@ -147,7 +147,7 @@ test_that("befa() fits one factor and summary statistics", {
                tolerance = 0.1)
 })
 
-test_that("both likelihood engines give the same posterior", {
+test_that("both likelihood engines fit the same density and gradient", {
   .skip_without_stanli()
   data <- .simulated_data(N = 300, missing = TRUE)
   woodbury <- .quick_befa(data, model = "raw", missing = "FIML",
@@ -157,9 +157,24 @@ test_that("both likelihood engines give the same posterior", {
                           compute_fit_indices = FALSE)
   expect_identical(woodbury$spec$engine, "woodbury")
   expect_identical(cholesky$spec$engine, "cholesky")
-  mean_of <- function(fit, par) colMeans(.stacked_draws(fit$draws, par))
-  expect_lt(max(abs(mean_of(woodbury, "h2") - mean_of(cholesky, "h2"))), 0.05)
-  expect_lt(max(abs(mean_of(woodbury, "nu") - mean_of(cholesky, "nu"))), 0.1)
+  for (fit in list(woodbury, cholesky)) {
+    expect_true(all(is.finite(.stacked_draws(fit$draws, "h2"))))
+    expect_true(all(is.finite(.stacked_draws(fit$draws, "nu"))))
+  }
+
+  # Floating-point differences change NUTS trajectories even with the same
+  # seed. Compare the targets at identical parameters, rather than the
+  # means of two short, potentially poorly mixed Monte Carlo samples.
+  models <- lapply(list(woodbury, cholesky), function(fit) {
+    stanli::stanli_model(code = .stan_code(fit$spec), data = fit$stan_data)
+  })
+  for (seed in 42:44) {
+    pars <- .random_pars(woodbury$spec, ncol(data), 2L, seed = seed)
+    u <- stanli::unconstrain(models[[1L]], pars)
+    targets <- lapply(models, function(model) stanli::log_prob_grad(model, u))
+    expect_equal(targets[[1L]]$lp, targets[[2L]]$lp, tolerance = 1e-8)
+    expect_equal(targets[[1L]]$grad, targets[[2L]]$grad, tolerance = 1e-8)
+  }
 })
 
 test_that("befa() runs ADVI and Pathfinder and can skip the alignment", {
