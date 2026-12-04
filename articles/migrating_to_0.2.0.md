@@ -52,7 +52,9 @@ factors. The implied correlations match the second and fourth moments of
 LKJ(1) correlations, so increasing the number of factors does not imply
 progressively weaker correlations a priori. This is a moment match, not
 a full LKJ prior on the correlation matrix. The one-factor prior is
-unchanged.
+unchanged. See [The Unit-Vector
+Prior](https://ricardoreysaez.github.io/BayesianEFA/articles/unit_vector_prior.md)
+for a visual explanation.
 
 To retain the uniform communality prior used in 0.1.0, specify it
 explicitly:

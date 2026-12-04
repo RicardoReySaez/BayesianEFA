@@ -47,7 +47,9 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-examples" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Examples</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-examples">
-<li><a class="dropdown-item" href="../articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
+<li><a class="dropdown-item" href="../articles/model_comparison.html">Choosing the Number of Factors</a></li>
+    <li><a class="dropdown-item" href="../articles/unit_vector_prior.html">The Unit-Vector Prior</a></li>
+    <li><a class="dropdown-item" href="../articles/alignment.html">Fixing Rotational Indeterminacy</a></li>
     <li><a class="dropdown-item" href="../articles/migrating_to_0.2.0.html">Migrating to 0.2.0</a></li>
   </ul>
 </li>
@@ -166,7 +168,8 @@ implied correlations match the second and fourth moments of LKJ(1)
 correlations, so increasing the number of factors does not imply
 progressively weaker correlations a priori. This is a moment match, not
 a full LKJ prior on the correlation matrix. The one-factor prior is
-unchanged.</p>
+unchanged. See <a href="unit_vector_prior.html">The Unit-Vector
+Prior</a> for a visual explanation.</p>
 <p>To retain the uniform communality prior used in 0.1.0, specify it
 explicitly:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
