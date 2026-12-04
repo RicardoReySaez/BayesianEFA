@@ -30,7 +30,9 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr, any::xml2
+          # Only stanli runs real sampling in this job; the compiled
+          # backend integration test requires an explicit opt-in.
+          extra-packages: any::covr, any::xml2, cmdstanr=?ignore, stanr=?ignore, rstan=?ignore
           needs: coverage
 
       # stanli runs Stan models without compiling them. Its runtime is a

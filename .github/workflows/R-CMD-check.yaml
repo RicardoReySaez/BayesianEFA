@@ -30,6 +30,9 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # Compiled Stan interfaces are optional and their integration tests
+      # are opt-in. The coverage job exercises Stan through stanli.
+      _R_CHECK_FORCE_SUGGESTS_: false
 
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +50,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck, cmdstanr=?ignore, stanr=?ignore, rstan=?ignore
           needs: check
 
       # The vignettes are precomputed (vignettes/precompile.R), so building

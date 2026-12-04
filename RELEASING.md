@@ -42,6 +42,12 @@ pin Ubuntu 24.04; a fresh successful run is still required to confirm the
 change resolves those failures. The website workflow also uses the
 additional repositories declared for the optional backends.
 
+CI installs stanli for sampling coverage, but omits the optional compiled
+Stan interfaces from the general checks and website builds. Those jobs
+do not run compiled-backend integration tests; run the opt-in suite
+locally before release. Missing optional interfaces are allowed by
+`_R_CHECK_FORCE_SUGGESTS_=false` in the check matrix.
+
 These are historical results for that commit, not validation of the final
 release commit. Check the exact release candidate again before merging.
 
