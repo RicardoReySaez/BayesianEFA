@@ -35,6 +35,8 @@ navbar:
       menu:
         - text: "Fixing Rotational Indeterminacy"
           href: articles/alignment.html
+        - text: "Migrating to 0.2.0"
+          href: articles/migrating_to_0.2.0.html
     news:
       text: News
       href: news/index.html
@@ -50,6 +52,9 @@ articles:
   - title: Advanced Topics
     contents:
       - alignment
+  - title: Release guides
+    contents:
+      - migrating_to_0.2.0
 
 reference:
   - title: "Fitting a model"

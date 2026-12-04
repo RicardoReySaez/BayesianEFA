@@ -21,7 +21,6 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/RicardoReySaez/BayesianEFA/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/RicardoReySaez/BayesianEFA/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/RicardoReySaez/BayesianEFA/graph/badge.svg)](https://app.codecov.io/gh/RicardoReySaez/BayesianEFA)
-[![CRAN status](https://www.r-pkg.org/badges/version/BayesianEFA)](https://CRAN.R-project.org/package=BayesianEFA)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
@@ -32,15 +31,28 @@ Rotation-Sign-Permutation (E-RSP) alignment. The package also provides
 Bayesian fit indices, omega reliability coefficients and factor scores, each
 with its full posterior distribution.
 
+## Version 0.2.0
+
+Version 0.2.0 introduces optional Stan
+backends, model comparison and prior-only sampling, and changes the fit
+object and default priors. Before updating analyses from 0.1.0, read
+[NEWS](https://ricardoreysaez.github.io/BayesianEFA/news/index.html) and the
+migration guide in `vignettes/migrating_to_0.2.0.Rmd`. When vignettes are
+installed (`build_vignettes = TRUE` with `install_github()`), open it with
+`vignette("migrating_to_0.2.0", package = "BayesianEFA")`.
+The version and tag procedure is in [RELEASING.md](RELEASING.md).
+
 ## Installation
 
-You can install the development version of BayesianEFA from
+You can install BayesianEFA 0.2.0 from
 [GitHub](https://github.com/RicardoReySaez/BayesianEFA) with:
 
 ```r
 # install.packages("devtools")
-devtools::install_github("RicardoReySaez/BayesianEFA")
+devtools::install_github("RicardoReySaez/BayesianEFA", ref = "v0.2.0")
 ```
+
+For the development version, use `ref = "dev"` instead.
 
 The package installs in seconds: its Stan programs are generated when they are
 needed, not compiled during installation. Its own C++ code needs the usual R
@@ -81,7 +93,7 @@ macrtools::macos_rtools_install()
 macrtools::openmp_install()
 
 # 3. Install BayesianEFA
-devtools::install_github("RicardoReySaez/BayesianEFA")
+devtools::install_github("RicardoReySaez/BayesianEFA", ref = "v0.2.0")
 ```
 
 ## Quick Start

@@ -3,6 +3,7 @@
 ^\.github$
 ^_pkgdown\.yml$
 ^README\.Rmd$
+^RELEASING\.md$
 ^LICENSE$
 ^\.gitignore$
 ^docs$
