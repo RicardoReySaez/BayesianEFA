@@ -1,7 +1,7 @@
 # sampler-settings.R
 # The options of each estimation method, with their defaults and checks
 # Author: Ricardo Rey-Sáez
-# Last modified: 31-10-2026
+# Last modified: 06-12-2026
 
 # Internal functions
 
@@ -74,34 +74,38 @@
 
 # This function translates the rstan names of the MCMC options: `iter`
 # counts the warmup too, `cores` sets the chains that run at once and
-# `control` holds adapt_delta and max_treedepth.
+# `control` holds adapt_delta and max_treedepth. The options are read by
+# their exact names: `dots$iter` would match `iter_sampling` or
+# `iter_warmup` when it is the only option that starts with `iter`.
 .rstan_aliases <- function(method, dots) {
   if (method != "mcmc") return(dots)
-  if (!is.null(dots$iter)) {
-    warmup <- if (is.null(dots$warmup)) dots$iter %/% 2 else dots$warmup
-    if (dots$iter <= warmup) {
+  iter <- dots[["iter"]]
+  warmup <- dots[["warmup"]]
+  if (!is.null(iter)) {
+    if (is.null(warmup)) warmup <- iter %/% 2
+    if (iter <= warmup) {
       .befa_stop("`iter` counts the warmup too, so it must exceed `warmup`.")
     }
-    dots$iter_warmup <- warmup
-    dots$iter_sampling <- dots$iter - warmup
-    dots$iter <- NULL
-    dots$warmup <- NULL
-  } else if (!is.null(dots$warmup)) {
-    dots$iter_warmup <- dots$warmup
-    dots$warmup <- NULL
+    dots[["iter_warmup"]] <- warmup
+    dots[["iter_sampling"]] <- iter - warmup
+  } else if (!is.null(warmup)) {
+    dots[["iter_warmup"]] <- warmup
   }
-  if (!is.null(dots$cores)) {
-    dots$parallel_chains <- dots$cores
-    dots$cores <- NULL
+  dots[["iter"]] <- NULL
+  dots[["warmup"]] <- NULL
+  if (!is.null(dots[["cores"]])) {
+    dots[["parallel_chains"]] <- dots[["cores"]]
+    dots[["cores"]] <- NULL
   }
-  if (!is.null(dots$control)) {
-    unknown <- setdiff(names(dots$control), c("adapt_delta", "max_treedepth"))
+  control <- dots[["control"]]
+  if (!is.null(control)) {
+    unknown <- setdiff(names(control), c("adapt_delta", "max_treedepth"))
     if (length(unknown)) {
       .befa_stop("`control` accepts `adapt_delta` and `max_treedepth`, not `",
                  unknown[1L], "`.")
     }
-    dots[names(dots$control)] <- dots$control
-    dots$control <- NULL
+    dots[names(control)] <- control
+    dots[["control"]] <- NULL
   }
   dots
 }

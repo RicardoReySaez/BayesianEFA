@@ -29,6 +29,17 @@ test_that("the rstan names of the MCMC options are understood", {
                "accepts `adapt_delta` and `max_treedepth`, not `stepsize`")
 })
 
+test_that("an option that starts with iter is not taken for the rstan iter", {
+  # Alone, iter_sampling or iter_warmup keeps the default of the other one.
+  s <- .sampler_settings("mcmc", list(iter_sampling = 40, seed = 1))
+  expect_identical(c(s$iter_warmup, s$iter_sampling), c(1000L, 40L))
+  s <- .sampler_settings("mcmc", list(iter_warmup = 30, seed = 1))
+  expect_identical(c(s$iter_warmup, s$iter_sampling), c(30L, 1000L))
+  s <- .sampler_settings("mcmc", list(iter_sampling = 40, warmup = 20,
+                                      seed = 1))
+  expect_identical(c(s$iter_warmup, s$iter_sampling), c(20L, 40L))
+})
+
 test_that("unknown or invalid options are errors", {
   expect_error(.sampler_settings("mcmc", list(chainz = 4)), "`chainz` is not an option of MCMC")
   expect_error(.sampler_settings("mcmc", list(chains = 0)), "positive whole number")

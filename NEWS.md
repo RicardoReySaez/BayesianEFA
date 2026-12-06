@@ -1,5 +1,9 @@
 # BayesianEFA (development version)
 
+* `befa(..., iter_sampling = n)` without `iter_warmup` (or `iter_warmup`
+  without `iter_sampling`) no longer fails with "`iter_sampling` must be a
+  positive whole number": the option was taken for the rstan `iter`.
+
 # BayesianEFA 0.2.0
 
 ## Breaking changes and migration
