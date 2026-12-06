@@ -8,13 +8,42 @@ test_that("omega follows the standardized loadings draw by draw", {
                    c("omega_total", "omega_F1", "omega_F2"))
   expect_identical(unname(dim(rel$omega_draws)), c(100L, 2L, 3L))
 
+  # The subscales follow the true loadings: items 1-3 and items 4-5.
+  expect_identical(rel$subscale_items,
+                   list(F1 = paste0("Item_", 1:3), F2 = paste0("Item_", 4:5)))
   std <- .metric_draws(object, "std")
   L <- matrix(.stacked_draws(std, "Lambda_std")[7, ], 5, 2)
-  psi <- sum(1 - rowSums(L^2))
+  psi <- 1 - rowSums(L^2)
   sums <- colSums(L)
-  omega <- .stacked_draws(rel$omega_draws, posterior::variables(rel$omega_draws))[7, ]
-  expect_equal(omega, c(sum(sums^2) / (sum(sums^2) + psi), sums^2 / (sums^2 + psi)))
+  # The cross-loadings of a subscale count in the variance of its sum only.
+  sub1 <- colSums(L[1:3, ])
+  sub2 <- colSums(L[4:5, ])
+  omega <- .stacked_draws(rel$omega_draws,
+                          posterior::variables(rel$omega_draws))[7, ]
+  expect_equal(omega, c(sum(sums^2) / (sum(sums^2) + sum(psi)),
+                        sub1[1]^2 / (sum(sub1^2) + sum(psi[1:3])),
+                        sub2[2]^2 / (sum(sub2^2) + sum(psi[4:5]))))
   expect_true(all(omega > 0 & omega < 1))
+})
+
+test_that("a factor on which no item loads mostly has no omega", {
+  # The third factor of .fake_befa() has loadings near zero.
+  object <- .fake_befa(M = 3L)
+  rel <- befa_reliability(object)
+  expect_identical(rel$subscale_items$F3, character(0))
+  expect_true(all(is.na(.stacked_draws(rel$omega_draws, "omega_F3"))))
+  expect_true(is.na(rel$subscales["F3", "Estimate"]))
+  expect_false(anyNA(rel$subscales[c("F1", "F2"), ]))
+  expect_false(anyNA(unlist(rel$total)))
+
+  object$reliability <- rel
+  s <- summary(object)
+  expect_true(all(is.na(unlist(s$tables$table5_reliability["F3", ]))))
+  out <- gsub("\\s+", " ", paste(utils::capture.output(print(s)),
+                                 collapse = " "))
+  expect_match(out, "F3 Total", fixed = TRUE)
+  expect_match(out, "Blank: no item loads mostly on that factor.",
+               fixed = TRUE)
 })
 
 test_that("omega is the same in every metric of the same solution", {

@@ -1,5 +1,15 @@
 # BayesianEFA (development version)
 
+* The omega of each factor (`befa_reliability()` and the summary) is now
+  the reliability of its subscale (Flora, 2020): the items whose largest
+  loading is on that factor, with the variance of their sum, cross-loadings
+  included, as denominator. It was the omega of the full scale as a measure
+  of that factor alone, which summed the loadings of every item on the
+  factor and counted the uniquenesses of all the items as error.
+  `$subscale_items` lists the items of each subscale; a factor on which no
+  item loads mostly has no omega (`NA`). Omega total is unchanged. Fits made
+  with earlier versions keep the coefficients they stored.
+
 * `befa(..., iter_sampling = n)` without `iter_warmup` (or `iter_warmup`
   without `iter_sampling`) no longer fails with "`iter_sampling` must be a
   positive whole number": the option was taken for the rstan `iter`.

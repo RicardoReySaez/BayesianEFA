@@ -20,27 +20,35 @@ A list of class \code{befa_reliability} with:
 \item \verb{$summary}: Their posterior summaries from \code{\link[posterior:summarise_draws]{posterior::summarise_draws()}}.
 \item \verb{$total}: The posterior mean, SD and credible interval of omega total.
 \item \verb{$subscales}: The same for each factor, one row per factor.
+\item \verb{$subscale_items}: The items of the subscale of each factor.
 }
 }
 \description{
-Computes McDonald's omega for the total score and for each factor at every
-posterior draw, so the coefficients come with their full posterior
-distribution.
+Computes McDonald's omega for the total score and for the subscale of each
+factor at every posterior draw, so the coefficients come with their full
+posterior distribution.
 }
 \details{
 Unlike Cronbach's \eqn{\alpha}, which assumes equal loadings, omega follows
 the congeneric structure of the factor model. The coefficients use the
 standardized solution (\eqn{\mathbf{\Lambda}} and \eqn{\mathbf{\Psi}} of
-standardized items, with orthogonal factors), so they describe the sum of
-the standardized items in every data model.
+standardized items, with orthogonal factors), so they describe sums of the
+standardized items in every data model.
 \itemize{
 \item Omega total, the share of the variance of the total score due to all the
 factors:
 \deqn{\omega_t = \frac{\sum_m (\sum_j \lambda_{jm})^2}
   {\sum_m (\sum_j \lambda_{jm})^2 + \sum_j \psi_j}}
-\item Omega of factor m, treating the uniquenesses as measurement error:
-\deqn{\omega_m = \frac{(\sum_j \lambda_{jm})^2}
-  {(\sum_j \lambda_{jm})^2 + \sum_j \psi_j}}
+\item Omega of factor m, the reliability of its subscale as a measure of that
+factor (Flora, 2020). The subscale \eqn{S_m} holds the items whose
+largest loading (in absolute value, posterior mean) is on factor m, as
+\code{\link[=summary.befa]{summary.befa()}} groups them. The numerator is the variance that factor
+m gives to the sum of those items, and the denominator the variance of
+that sum, cross-loadings included:
+\deqn{\omega_m = \frac{(\sum_{j \in S_m} \lambda_{jm})^2}
+  {\sum_k (\sum_{j \in S_m} \lambda_{jk})^2 + \sum_{j \in S_m} \psi_j}}
+A factor on which no item loads mostly has no subscale; its omega is
+\code{NA}.
 }
 }
 \examples{
@@ -51,6 +59,11 @@ befa_reliability(fit)$subscales
 
 }
 \references{
+Flora, D. B. (2020). Your coefficient alpha is probably wrong, but which
+coefficient omega is right? A tutorial on using R to obtain better
+reliability estimates. \emph{Advances in Methods and Practices in Psychological
+Science, 3}(4), 484--501. \doi{10.1177/2515245920951747}
+
 McDonald, R. P. (1999). \emph{Test Theory: A Unified Treatment}. Lawrence Erlbaum
 Associates.
 }

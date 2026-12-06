@@ -1,7 +1,7 @@
 # summary-befa.R
 # Summary and printed tables of a fitted model
 # Author: Ricardo Rey-Sáez
-# Last modified: 11-11-2026
+# Last modified: 06-12-2026
 
 # Public functions
 
@@ -144,8 +144,13 @@ print.summary.befa <- function(x, digits = 2, cutoff = NULL, sort = NULL,
     cat("\n")
     width <- .print_styled_table(
       out, title = sprintf("Table %d. Factor Reliability (Omega)", n_table))
-    .print_note(c("Total is the omega of the full scale. Omega coefficients",
-                  "use the standardized solution."), width)
+    .print_note(c("Total is the omega of the full scale, and that of each",
+                  "factor the omega of its subscale: the items whose largest",
+                  "loading is on it. Omega coefficients use the standardized",
+                  "solution.",
+                  if (anyNA(tab$Estimate)) {
+                    "Blank: no item loads mostly on that factor."
+                  }), width)
   }
 
   if (length(x$diagnostics$issues)) {
@@ -278,12 +283,15 @@ build_information_table <- function(fit_obj, probs = c(0.025, 0.975)) {
 
 # This function splits the omega coefficients of a befa_reliability object
 # into the total score and the factors, with their posterior mean, SD and
-# credible interval.
+# credible interval. A factor without a subscale has missing values.
 build_reliability_table <- function(rel_obj, probs = c(0.025, 0.975)) {
+  quantile <- function(x, p) {
+    if (anyNA(x)) return(NA_real_)
+    stats::quantile(x, probs = p, names = FALSE)
+  }
   s <- posterior::summarise_draws(
     rel_obj$omega_draws, Estimate = mean, SD = stats::sd,
-    CI_Low = ~ stats::quantile(.x, probs = probs[1L], names = FALSE),
-    CI_High = ~ stats::quantile(.x, probs = probs[2L], names = FALSE)
+    CI_Low = ~ quantile(.x, probs[1L]), CI_High = ~ quantile(.x, probs[2L])
   )
   subscales <- as.data.frame(s[-1L, -1L])
   rownames(subscales) <- sub("^omega_", "", s$variable[-1L])
