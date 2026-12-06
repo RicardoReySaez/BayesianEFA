@@ -26,6 +26,17 @@ test_that("omega follows the standardized loadings draw by draw", {
   expect_true(all(omega > 0 & omega < 1))
 })
 
+test_that("the subscales list the names of their items", {
+  object <- .fake_befa()
+  object$data$item_names <- c("v1", "v2", "v3", "w1", "w2")
+  expect_identical(befa_reliability(object)$subscale_items,
+                   list(F1 = c("v1", "v2", "v3"), F2 = c("w1", "w2")))
+  # Fits without item names number their items.
+  object$data$item_names <- NULL
+  expect_identical(befa_reliability(object)$subscale_items$F2,
+                   c("Item_4", "Item_5"))
+})
+
 test_that("a factor on which no item loads mostly has no omega", {
   # The third factor of .fake_befa() has loadings near zero.
   object <- .fake_befa(M = 3L)
