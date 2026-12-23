@@ -93,7 +93,7 @@ test_that("methods are checked and named", {
 test_that("the background probe reports what an installed backend lacks", {
   skip_on_cran()
   expect_identical(.probe_backends(character(0)), list())
-  skip_if_not_installed("stanli", "0.25.0")
+  skip_if_not_installed("stanli", "0.44.1")
   res <- .probe_backends("stanli")
   expect_named(res, "stanli")
   expect_true(is.null(res$stanli) || is.character(res$stanli))

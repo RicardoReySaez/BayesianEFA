@@ -59,7 +59,7 @@ test_that("starting values are built, reused or checked", {
 
 .skip_without_stanli <- function() {
   skip_on_cran()
-  skip_if_not_installed("stanli", "0.25.0")
+  skip_if_not_installed("stanli", "0.44.1")
   skip_if_not(stanli::stanli_available(), "the stanli runtime is not installed")
 }
 

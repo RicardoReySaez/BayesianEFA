@@ -24,7 +24,7 @@ test_that("the repulsion constant normalizes ||z||^xi exp(-||z||^2 / 2)", {
 
 for (label in names(.all_specs())) {
   test_that(paste("the log density of", label, "matches the reference"), {
-    skip_if_not_installed("stanli", "0.25.0")
+    skip_if_not_installed("stanli", "0.44.1")
     skip_if_not(stanli::stanli_available(), "the stanli runtime is not installed")
     spec <- .all_specs()[[label]]
     prep <- .prepared_for(spec)
@@ -46,7 +46,7 @@ for (label in names(.all_specs())) {
 }
 
 test_that("summary statistics give the same log density as the rows", {
-  skip_if_not_installed("stanli", "0.25.0")
+  skip_if_not_installed("stanli", "0.44.1")
   skip_if_not(stanli::stanli_available(), "the stanli runtime is not installed")
   Y <- .simulated_data()
   for (model_type in c("cor", "cov", "raw")) {

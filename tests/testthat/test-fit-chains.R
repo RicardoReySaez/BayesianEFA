@@ -132,7 +132,7 @@ test_that("chains are joined into one set of draws", {
 
 test_that("a stanli job samples, approximates and runs Pathfinder in this session", {
   skip_on_cran()
-  skip_if_not_installed("stanli", "0.25.0")
+  skip_if_not_installed("stanli", "0.44.1")
   skip_if_not(stanli::stanli_available(), "the stanli runtime is not installed")
   p <- .small_problem()
   file <- withr::local_tempfile(fileext = ".stan")
@@ -151,7 +151,7 @@ test_that("a stanli job samples, approximates and runs Pathfinder in this sessio
 
 test_that("stanli runs every method through the background processes", {
   skip_on_cran()
-  skip_if_not_installed("stanli", "0.25.0")
+  skip_if_not_installed("stanli", "0.44.1")
   skip_if_not(stanli::stanli_available(), "the stanli runtime is not installed")
   withr::local_options(BayesianEFA.cache_dir = withr::local_tempdir())
   p <- .small_problem()

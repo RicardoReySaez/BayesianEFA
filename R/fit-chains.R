@@ -1,7 +1,7 @@
 # fit-chains.R
 # Run Stan in background processes behind one progress display
 # Author: Ricardo Rey-Sáez
-# Last modified: 31-10-2026
+# Last modified: 23-12-2026
 
 # Internal functions
 
@@ -221,7 +221,7 @@
                                             seed = s$seed, init = q,
                                             refresh = s$refresh)
     )
-    all <- stanli::as_draws_array(fit, include_sampler = TRUE)
+    all <- posterior::as_draws_array(fit, include_sampler = TRUE)
     vars <- posterior::variables(all)
     diag <- c("accept_stat__", "stepsize__", "treedepth__", "n_leapfrog__",
               "divergent__", "energy__")

@@ -454,7 +454,7 @@ test_that("the functions of a fit work on the list or point to its models", {
 
 test_that("befa() fits one model per number of factors with stanli", {
   skip_on_cran()
-  skip_if_not_installed("stanli", "0.25.0")
+  skip_if_not_installed("stanli", "0.44.1")
   skip_if_not(stanli::stanli_available(), "the stanli runtime is not installed")
   withr::local_options(BayesianEFA.cache_dir = withr::local_tempdir())
   Y <- .simulated_data(N = 300)

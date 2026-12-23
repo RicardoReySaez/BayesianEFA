@@ -46,7 +46,7 @@ Suggests:
     knitr,
     rmarkdown,
     rstan (>= 2.26.0),
-    stanli (>= 0.25.0),
+    stanli (>= 0.44.1),
     stanr (>= 0.1.5),
     testthat (>= 3.0.0)
 Config/testthat/edition: 3

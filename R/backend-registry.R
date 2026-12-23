@@ -1,7 +1,7 @@
 # backend-registry.R
 # Which Stan backends the package can use and how one is chosen
 # Author: Ricardo Rey-Sáez
-# Last modified: 31-10-2026
+# Last modified: 23-12-2026
 
 # The backends never run in the R session of the user: they compile and sample
 # in background processes. rstan, for instance, fails to load on Windows in a
@@ -33,7 +33,7 @@
                     methods = all, compiles = TRUE),
     stanr = list(package = "stanr", version = "0.1.5",
                  methods = all, compiles = TRUE),
-    stanli = list(package = "stanli", version = "0.25.0",
+    stanli = list(package = "stanli", version = "0.44.1",
                   methods = all, compiles = FALSE)
   )
 }

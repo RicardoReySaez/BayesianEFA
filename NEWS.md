@@ -14,6 +14,9 @@
   without `iter_sampling`) no longer fails with "`iter_sampling` must be a
   positive whole number": the option was taken for the rstan `iter`.
 
+* The stanli backend needs stanli 0.44.1 or later. That version no longer
+  exports `as_draws_array()`, so its draws are now read with posterior.
+
 # BayesianEFA 0.2.0
 
 ## Breaking changes and migration
